@@ -1,0 +1,16 @@
+# A test of the program with a few real recordings (about 7 GB to fetch, about half an hour). Far too little for conclusions.
+name: quick
+challenge: [12, 6]
+few: 2
+test: 2
+check: 3
+pretrain_minutes: 2
+seeds: 1
+teach_minutes: 1.5
+braincodes_seeds: 1
+braincodes_minutes: 1.5
+card_steps: 100
+curve: {4: 1}
+curve_minutes: 0.5
+attacked: 2
+disturbed: 1

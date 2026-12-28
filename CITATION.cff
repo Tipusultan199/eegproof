@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use this code, please cite it, and please cite the datasets it is built on.
+title: "EEGProof: sleep stages from EEG with proofs that can be checked"
+type: software
+authors:
+  - given-names: Tipu
+    family-names: Sultan
+license: MIT
+repository-code: "https://github.com/Tipusultan199/eegproof"
+version: 0.1.0

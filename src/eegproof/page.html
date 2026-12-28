@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EEGProof: sleep stages with proofs you can check</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --plane: #f6f6f7; --surface: #ffffff; --ink: #191919; --muted: #666666; --grid: #e9e9ea; --axis: #c2c2c2; --edge: rgba(11,11,11,.10);
+  --yes: #257de0; --no: #f47230; --pale: #9b9b9b; --lane: #dfe3e8; --glow: rgba(37,125,224,.14); --trace: #30343b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --plane: #0b0b0b; --surface: #191919; --ink: #efefef; --muted: #9c9c9c; --grid: #2b2b2b; --axis: #474747; --edge: rgba(255,255,255,.10);
+    --yes: #338ced; --no: #e76624; --pale: #858585; --lane: #333841; --glow: rgba(51,140,237,.20); --trace: #d3d6da;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --plane: #0b0b0b; --surface: #191919; --ink: #efefef; --muted: #9c9c9c; --grid: #2b2b2b; --axis: #474747; --edge: rgba(255,255,255,.10);
+  --yes: #338ced; --no: #e76624; --pale: #858585; --lane: #333841; --glow: rgba(51,140,237,.20); --trace: #d3d6da;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--plane); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 30px 16px 48px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; font-weight: 680; letter-spacing: -.01em; }
+h2 { font-size: 17px; margin: 0 0 6px; font-weight: 620; }
+p { margin: 0; max-width: 80ch; }
+.muted { color: var(--muted); } .small { font-size: 13px; } .num { font-variant-numeric: tabular-nums; }
+.card { background: var(--surface); border: 1px solid var(--edge); border-radius: 16px; padding: 18px; margin-top: 14px; min-width: 0; }
+.two { display: grid; grid-template-columns: 1.12fr 1fr; gap: 14px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+button { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 9px; padding: 7px 13px; cursor: pointer; }
+button:hover { border-color: var(--ink); }
+button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px solid var(--yes); outline-offset: 2px; }
+button:disabled { opacity: .45; cursor: default; border-color: var(--axis); }
+input[type="range"] { accent-color: var(--ink); width: 100%; }
+canvas { display: block; width: 100%; }
+#night { height: 178px; cursor: pointer; }
+#wave { height: 420px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; margin-top: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.dot { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--yes); flex: none; }
+.dot.full { background: var(--yes); } .dot.bad { background: var(--no); border-color: var(--no); }
+.bar { width: 16px; height: 6px; border-radius: 3px; background: var(--axis); }
+.answer { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.answer b { font-size: 34px; line-height: 1.1; font-weight: 680; }
+.stamp { display: inline-flex; align-items: center; gap: 8px; font-weight: 650; padding: 5px 12px; border-radius: 999px; border: 2px solid var(--yes); }
+.stamp.yes { background: var(--yes); color: #fff; } .stamp.bad { background: var(--no); border-color: var(--no); color: #fff; }
+.why { display: grid; grid-template-columns: minmax(0, 1fr) auto 118px 3.2em; gap: 3px 10px; align-items: center; margin-top: 10px; font-size: 13.5px; }
+.why .line { padding: 3px 6px 3px 0; border-radius: 6px; overflow-wrap: anywhere; }
+.why .line[data-line] { cursor: pointer; text-decoration: underline dotted var(--axis); text-underline-offset: 3px; }
+.why .line[aria-pressed="true"] { text-decoration-color: var(--yes); text-decoration-style: solid; }
+.why .head { color: var(--muted); font-size: 12.5px; }
+.track { position: relative; height: 12px; }
+.track::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--axis); }
+.track i { position: absolute; top: 1px; height: 10px; }
+.right { text-align: right; }
+.sum { border-top: 1px solid var(--axis); margin-top: 8px; padding-top: 8px; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
+.try { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.try h3 { font-size: 14px; margin: 0 0 2px; font-weight: 620; }
+.try .row { margin-top: 8px; gap: 8px; }
+.slider { display: grid; grid-template-columns: 1fr 5.5em; gap: 10px; align-items: center; margin-top: 8px; }
+.note { border-left: 3px solid var(--no); padding: 2px 0 2px 12px; margin: 12px 0 0; }
+#said { min-height: 3em; margin-top: 10px; }
+a { color: inherit; }
+@media (max-width: 880px) { .two, .try { grid-template-columns: 1fr; } h1 { font-size: 25px; } #wave { height: 360px; } }
+@media (max-width: 520px) { .why { grid-template-columns: minmax(0, 1fr) auto 3em; } .why .track, .why .head:nth-child(3) { display: none; } }
+</style>
+</head>
+<body class="viz-root">
+<main>
+  <h1>Sleep stages with proofs you can check</h1>
+  <p>A neural network says "N2" and you have to believe it. Here every answer comes with a sheet of measurements and a card of points, and a small checker decides whether that proves the answer: it measures the signal again, adds the points again, works out whether the answer could change if the measurements were a little off, and asks whether the recording is of a kind that the card knows. All of it runs live in your browser.</p>
+  <p class="note small" id="remark" hidden></p>
+
+  <section class="card">
+    <h2 id="title"></h2>
+    <canvas id="night" tabindex="0" role="img" aria-label="Sleep stage of every 30 seconds: expert and EEGProof. Use the arrow keys to move."></canvas>
+    <div class="legend"><span><i class="bar"></i>expert</span><span><i class="dot full"></i>EEGProof, proven</span><span><i class="dot"></i>EEGProof, not proven: a person should look</span><span><i class="dot bad"></i>rejected</span><span class="muted" id="count"></span></div>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <h2 id="when"></h2>
+      <canvas id="wave" role="img" aria-label="Thirty seconds of the recording"></canvas>
+      <p class="small muted" id="place">Click a reason to see where it was measured.</p>
+    </section>
+    <section class="card">
+      <div class="answer"><b id="stage"></b><span class="stamp" id="stamp"></span><span class="small muted" id="second"></span></div>
+      <p class="small muted" id="verdict" style="margin-top:6px"></p>
+      <div class="why" id="why"></div>
+      <div class="sum small" id="sum"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Try to break it</h2>
+    <div class="try">
+      <div><h3>Change the recording</h3><p class="small muted">The page measures again and makes a new proof.</p>
+        <div class="row"><button type="button" data-do="spindles">Erase the spindles here</button><button type="button" data-do="noise">Add noise here</button><button type="button" data-do="lost">Lose the front electrodes here</button></div>
+        <label class="small" style="display:block;margin-top:12px">Amplifier setting, whole recording<span class="slider"><input id="gain" type="range" min="50" max="200" value="100" step="1"><span class="num" id="gainText"></span></span></label></div>
+      <div><h3>Change the sheet</h3><p class="small muted">The recording stays as it is, but the claim is forged.</p>
+        <div class="row"><button type="button" data-do="number">Raise the first number by 2%</button><button type="button" data-do="other">Use the sheet of another epoch</button><button type="button" data-do="claim">Claim another stage</button></div></div>
+      <div><h3>What must the guarantee cover?</h3>
+        <label class="small" style="display:block;margin-top:4px">Error of every single measurement<span class="slider"><input id="reading" type="range" min="0" max="50" value="10" step="1"><span class="num" id="readingText"></span></span></label>
+        <label class="small" style="display:block;margin-top:6px">Error of the amplifier<span class="slider"><input id="amplifier" type="range" min="0" max="50" value="20" step="2"><span class="num" id="amplifierText"></span></span></label></div>
+    </div>
+    <div class="row" style="margin-top:14px;justify-content:space-between"><p class="small" id="said" role="status"></p><button type="button" id="undo" disabled>Undo all changes</button></div>
+  </section>
+
+  <section class="card small">
+    <h2>What you see</h2>
+    <p id="origin">The recording is from the PhysioNet/CinC Challenge 2018 (Massachusetts General Hospital, license ODC-BY 1.0), from a person of whom nothing was used for learning. The night was picked by a rule, not by hand: its share of proven answers is the middle one of all test nights. EEGProof is a research project and not a medical device.</p>
+    <p style="margin-top:8px" id="same"></p>
+  </section>
+</main>
+<script>
+/*DATA*/
+"use strict";
+const $ = id => document.getElementById(id), N = 200, C = D.channels.length, E = D.expert.length, K = D.stages.length, L = D.card.lines.length, W = 29;
+const reach = (D.card.near.length - 1) / 2, stats = { mean: 0, max: 1, min: 2 };
+
+// ---- the ruler: two seconds of one channel ----
+const COS = new Float64Array(N), SIN = new Float64Array(N), HANN = new Float64Array(N);
+let hannPower = 0;
+for (let i = 0; i < N; i++) { COS[i] = Math.cos(2 * Math.PI * i / N); SIN[i] = Math.sin(2 * Math.PI * i / N); HANN[i] = .5 - .5 * Math.cos(2 * Math.PI * i / (N - 1)); hannPower += HANN[i] ** 2; }
+const density = 2 / (100 * hannPower), lf = new Float64Array(61);
+{ let m = 0; for (let k = 6; k <= 60; k++) m += lf[k] = Math.log10(k / 2); m /= 55; for (let k = 6; k <= 60; k++) lf[k] -= m; }
+const lfPower = lf.reduce((a, v) => a + v * v, 0);
+function level(w) {
+  let m = 0, s = 0, tt = 0;
+  for (let i = 0; i < N; i++) m += w[i];
+  m /= N;
+  for (let i = 0; i < N; i++) { const t = i - (N - 1) / 2; s += (w[i] - m) * t; tt += t * t; }
+  s /= tt;
+  const o = new Float64Array(N);
+  for (let i = 0; i < N; i++) o[i] = w[i] - m - s * (i - (N - 1) / 2);
+  return o;
+}
+function dft(w, lo, hi) {
+  const re = new Float64Array(101), im = new Float64Array(101);
+  for (let k = lo; k <= hi; k++) { let a = 0, b = 0; for (let i = 0, j = 0; i < N; i++) { a += w[i] * COS[j]; b -= w[i] * SIN[j]; j += k; if (j >= N) j -= N; } re[k] = a; im[k] = b; }
+  return [re, im];
+}
+function back([re, im], lo, hi) {
+  const y = new Float64Array(N);
+  for (let k = lo; k <= hi; k++) { const a = re[k] * 2 / N, b = im[k] * 2 / N; for (let i = 0, j = 0; i < N; i++) { y[i] += a * COS[j] - b * SIN[j]; j += k; if (j >= N) j -= N; } }
+  return y;
+}
+function height(y, a = 0, b = N) { let lo = Infinity, hi = -Infinity; for (let i = a; i < b; i++) { if (y[i] < lo) lo = y[i]; if (y[i] > hi) hi = y[i]; } return hi - lo; }
+function calmest(y) { let c = Infinity; for (let i = 0; i <= 150; i += 25) c = Math.min(c, height(y, i, i + 50)); return c; }
+function drawn(y) { let s = 0; for (let i = 1; i < N; i++) s += Math.abs(y[i] - y[i - 1]); return s / 2; }
+function burst(F, lo, hi) { const y = back(F, lo, hi); let best = 0; for (let a = 0; a <= 150; a += 10) { let s = 0; for (let i = a; i < a + 50; i++) s += y[i] * y[i]; best = Math.max(best, s); } return Math.sqrt(8 * best / 50); }
+const ratio = (a, b) => b > 1e-9 ? a / b : 0;
+function powers(w, lo, hi) {
+  const v = new Float64Array(N); let all = 0, even = 0, odd = 0;
+  for (let i = 0; i < N; i++) { v[i] = w[i] * HANN[i]; all += v[i] ** 2; even += v[i]; odd += i % 2 ? -v[i] : v[i]; }
+  const [re, im] = dft(v, lo, hi), p = new Float64Array(101);
+  for (let k = lo; k <= hi; k++) p[k] = (re[k] ** 2 + im[k] ** 2) * density;
+  return [p, (N * all + even * even + odd * odd) / 2 * density / 101];
+}
+const total = (p, a, b) => { let s = 0; for (let k = a; k <= b; k++) s += p[k]; return s / 2; };
+function brain(raw) {
+  const w = level(raw), F = dft(w, 1, 60), y = back(F, 1, 60), h = height(y), slow = height(back(F, 1, 4)), spindle = burst(F, 22, 32);
+  let jump = 0; for (let i = 5; i < N; i++) jump = Math.max(jump, Math.abs(y[i] - y[i - 5]));
+  const [p, mean] = powers(w, 1, 60), band = [[1, 7], [8, 15], [16, 23], [24, 31], [32, 60]].map(([a, b]) => total(p, a, b)), whole = band.reduce((a, b) => a + b);
+  const db = new Float64Array(61); let m = 0, s = 0;
+  for (let k = 6; k <= 60; k++) m += db[k] = 10 * Math.log10(ratio(p[k], mean) + 1e-4);
+  m /= 55; for (let k = 6; k <= 60; k++) { db[k] -= m; s += db[k] * lf[k]; }
+  let top = 6; for (let k = 6; k <= 60; k++) { db[k] -= s * lf[k] / lfPower; if (db[k] > db[top]) top = k; }
+  return [h, calmest(y), slow, drawn(y), jump, spindle, burst(F, 15, 22), ...band.map(Math.sqrt), ...band.map(b => 100 * ratio(b, whole)), 100 * ratio(slow, h), 100 * ratio(spindle, h), top / 2, db[top]];
+}
+function muscle(raw) {
+  const w = level(raw), y = back(dft(w, 20, 90), 20, 90), [p] = powers(w, 32, 90);
+  return [height(y), calmest(y), drawn(y), Math.sqrt(total(p, 32, 60)), Math.sqrt(total(p, 61, 90))];
+}
+function follow(eye, front) {
+  const [ar, ai] = dft(level(eye), 1, 60), [br, bi] = dft(level(front), 1, 60); let ab = 0, aa = 0, bb = 0;
+  for (let k = 1; k <= 60; k++) { ab += ar[k] * br[k] + ai[k] * bi[k]; aa += ar[k] ** 2 + ai[k] ** 2; bb += br[k] ** 2 + bi[k] ** 2; }
+  return ratio(ab, Math.sqrt(aa * bb));
+}
+
+// ---- the sheet of one epoch: average, largest and smallest value of the 29 windows, averaged over the electrodes ----
+function three(rows, there) {  // rows[electrode][window] = readings; windows without a signal do not count
+  const m = rows[0][0].length, out = Array.from({ length: m }, () => [0, 0, 0]), use = rows.map((r, c) => r.filter((_, i) => there[c][i])).filter(r => r.length);
+  for (const r of use) for (let j = 0; j < m; j++) { let s = 0, hi = -Infinity, lo = Infinity; for (const v of r) { s += v[j]; hi = Math.max(hi, v[j]); lo = Math.min(lo, v[j]); } out[j][0] += s / r.length / use.length; out[j][1] += hi / use.length; out[j][2] += lo / use.length; }
+  return out;
+}
+function windows(x, c, e) { const o = []; for (let i = 0; i < W; i++) o.push(x[c].subarray(e * 3000 + i * 100, e * 3000 + i * 100 + N)); return o; }
+function measure(x, e) {
+  const detail = {}, sheet = {}, alive = {};
+  for (const [place, wanted] of Object.entries(D.places)) {
+    const there = wanted.filter(c => D.channels.includes(c)).map(c => D.channels.indexOf(c));
+    if (there.length) { detail[place] = there.map(c => windows(x, c, e).map(place === "chin" ? muscle : brain)); alive[place] = detail[place].map(r => r.map(v => v[0] >= D.silent)); sheet[place] = three(detail[place], alive[place]); }
+  }
+  const front = D.places.front.map(c => D.channels.indexOf(c)).filter(c => c >= 0), eye = D.channels.indexOf("E1");
+  if (front.length && eye >= 0) {
+    const mix = new Float64Array(3000); for (const c of front) for (let i = 0; i < 3000; i++) mix[i] += x[c][e * 3000 + i] / front.length;
+    detail["eyes and front"] = [windows(x, eye, e).map((w, i) => [follow(w, mix.subarray(i * 100, i * 100 + N))])]; alive["eyes and front"] = [alive.eye[0].map((a, i) => a && alive.front.some(r => r[i]))]; sheet["eyes and front"] = three(detail["eyes and front"], alive["eyes and front"]);
+  }
+  const v = D.card.lines.map(([place, m, stat, times]) => { const j = D.measures[place].indexOf(m), a = sheet[place][j][stats[stat]]; return times ? (D.usual[place][j] > 1e-6 ? a / D.usual[place][j] / gain : 1) : a; });
+  return { v, detail, alive };
+}
+
+// ---- the points card and its worst case; whole numbers only ----
+const P = D.card.points, G = D.card.near, B = D.card.base;
+const step = (j, v) => { const e = D.card.edges[j]; let s = 0; while (s < e.length && v >= e[s]) s++; return s; };
+const own = v => { const o = Array(K).fill(0); for (let j = 0; j < L; j++) { const p = P[j][step(j, v[j])]; for (let k = 0; k < K; k++) o[k] += p[k]; } return o; };
+function totals(points, e) { const o = B.map(b => 100 * b); for (let i = -reach; i <= reach; i++) { const q = points[e + i]; if (q) for (let l = 0; l < K; l++) if (q[l]) for (let k = 0; k < K; k++) o[k] += q[l] * G[i + reach][l][k]; } return o; }
+const best = t => t.indexOf(Math.max(...t));
+const memory = {};
+function least(a, b) {  // smallest advantage of answer a over b between two steps of a line, for every neighbour
+  return memory[[a, b]] ??= P.map(p => { const k = p.length, r = []; for (let u = 0; u < k; u++) for (let w = 0; w < k; w++) { const o = new Int32Array(2 * reach + 1); if (w >= u) for (let i = 0; i <= 2 * reach; i++) { let m = Infinity; for (let s = u; s <= w; s++) { let d = 0; for (let l = 0; l < K; l++) d += p[s][l] * (G[i][l][a] - G[i][l][b]); m = Math.min(m, d); } o[i] = m; } r.push(o); } return r; });
+}
+function limits(readings, reading, amplifier) {  // for every slice of the amplifier error: first and last step that each reading can reach
+  const slices = Math.max(1, Math.round(2 * amplifier / .02)), out = [];
+  reading += 1e-9;  // rounding must not break the guarantee
+  for (let s = 0; s < slices; s++) {
+    const g0 = 1 - amplifier + 2 * amplifier * s / slices, g1 = 1 - amplifier + 2 * amplifier * (s + 1) / slices;
+    out.push(readings.map(v => { const o = new Uint8Array(2 * L); for (let j = 0; j < L; j++) { const lo = D.scales[j] === 1 ? v[j] * g0 : v[j], hi = D.scales[j] === 1 ? v[j] * g1 : v[j]; o[2 * j] = step(j, D.scales[j] < 0 ? lo - reading : lo - reading * Math.abs(lo)); o[2 * j + 1] = step(j, D.scales[j] < 0 ? hi + reading : hi + reading * Math.abs(hi)); } return o; }));
+  }
+  return out;
+}
+function lead(bounds, e, a) {
+  let worst = Infinity;
+  for (const slice of bounds) for (let b = 0; b < K; b++) if (b !== a) {
+    const t = least(a, b); let s = 100 * (B[a] - B[b]);
+    for (let i = -reach; i <= reach; i++) { const q = slice[e + i]; if (q) for (let j = 0; j < L; j++) s += t[j][q[2 * j] * 10 + q[2 * j + 1]][i + reach]; }
+    worst = Math.min(worst, s);
+  }
+  return worst;
+}
+
+// ---- is the recording of a kind that the card knows? ----
+const known = D.card.known, outside = (v, lo, hi) => v.reduce((n, a, j) => n + (a < lo[j] || a > hi[j]), 0);
+const nightly = () => known.night.map(([p, m]) => D.usual[p][D.measures[p].indexOf(m)] * (D.loud.includes(m) ? gain : 1));
+
+// ---- state ----
+let clean, x, seen, claim, bounds, verdicts = [], at = D.first, marked = null, gain = 1;
+const limit = () => [$("reading").value / 1000, $("amplifier").value / 100];
+const inside = e => e >= D.first && e < D.first + D.epochs;
+function judge() {  // the checker: compare readings, add points, work out the worst case
+  const readings = seen.map(s => s.v), points = readings.map(own);
+  bounds = limits(readings, ...limit());
+  const far = outside(nightly(), known.night_low, known.night_high);
+  const wrong = readings.map((v, e) => v.some((a, j) => !(Math.abs(claim.readings[e][j] - a) <= (D.scales[j] < 0 ? .005 : .005 * Math.abs(a)) + 1e-9)));
+  verdicts = readings.map((_, e) => {
+    const t = totals(points, e), a = best(t), second = t.map((v, k) => k === a ? -Infinity : v), l = inside(e) ? lead(bounds, e, a) : 0;
+    let bad = false; for (let i = -reach; i <= reach; i++) bad ||= !!wrong[e + i];
+    const odd = outside(readings[e], known.low, known.high), strange = far > known.night_most || odd > known.most;
+    return { t, a, b: best(second), lead: l, far, odd, strange, points: points[e], word: bad ? "a measurement is wrong" : claim.answers[e] !== a ? "the answer does not follow" : l > 0 && !strange ? "proven" : "not proven" };
+  });
+}
+function newClaim() { const r = seen.map(s => s.v.slice()), p = r.map(own); claim = { readings: r, answers: p.map((_, e) => best(totals(p, e))) }; }
+function setGain(g) { x = clean.map(c => { const o = new Float64Array(c.length); for (let i = 0; i < c.length; i++) o[i] = c[i] * g; return o; }); }
+
+// ---- drawing ----
+const css = n => getComputedStyle(document.body).getPropertyValue(n).trim();
+function canvas(id) { const c = $(id), r = c.getBoundingClientRect(), q = devicePixelRatio || 1; c.width = r.width * q; c.height = r.height * q; const g = c.getContext("2d"); g.scale(q, q); g.font = '12.5px system-ui, -apple-system, "Segoe UI", sans-serif'; return [g, r.width, r.height]; }
+const rows = [0, 4, 1, 2, 3], clock = e => { const s = (D.clock + e) * 30, h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return `${h}:${String(m).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
+function drawNight() {
+  const [g, w, h] = canvas("night"), left = 34, dx = (w - left - 6) / D.epochs, y = s => 12 + rows.indexOf(s) * (h - 46) / 4;
+  g.textBaseline = "middle"; g.lineWidth = 1;
+  D.stages.forEach((s, k) => { g.fillStyle = css("--muted"); g.fillText(s, 2, y(k)); g.strokeStyle = css("--grid"); g.beginPath(); g.moveTo(left, y(k)); g.lineTo(w, y(k)); g.stroke(); });
+  g.fillStyle = css("--glow"); g.fillRect(left + (at - D.first) * dx, 0, Math.max(dx, 3), h - 20);
+  for (let i = 0; i < D.epochs; i++) {
+    const e = D.first + i, v = verdicts[e], cx = left + (i + .5) * dx;
+    if (D.expert[e] >= 0) { g.fillStyle = css("--axis"); g.beginPath(); g.roundRect(left + i * dx, y(D.expert[e]) - 3, dx + .5, 6, 2); g.fill(); }
+    const bad = !v.word.includes("proven"), r = Math.min(5, Math.max(3, dx / 2.6));
+    g.beginPath(); g.arc(cx, y(claim.answers[e]), r, 0, 7); g.fillStyle = bad ? css("--no") : v.word === "proven" ? css("--yes") : css("--surface"); g.fill(); g.lineWidth = 2; g.strokeStyle = bad ? css("--no") : css("--yes"); g.stroke();
+  }
+  g.fillStyle = css("--muted"); g.textAlign = "center";
+  for (let i = 0; i <= D.epochs; i += 20) g.fillText(clock(D.first + i).slice(0, -3), Math.min(w - 16, Math.max(left + 14, left + i * dx)), h - 6);
+  const inside_ = verdicts.slice(D.first, D.first + D.epochs), p = inside_.filter(v => v.word === "proven").length, truth = D.expert.slice(D.first, D.first + D.epochs), right = inside_.filter((v, i) => v.word === "proven" && v.a === truth[i]).length, known = inside_.filter((v, i) => v.word === "proven" && truth[i] >= 0).length;
+  $("count").textContent = `${p} of ${D.epochs} proven; the expert agrees with ${right} of ${known}`;
+}
+function drawWave() {
+  const [g, w, h] = canvas("wave"), left = 42, right = w - 24, n = C, lane = (h - 22) / n, px = (right - left) / 3000;
+  g.textBaseline = "middle"; g.strokeStyle = css("--grid"); g.lineWidth = 1;
+  for (let s = 0; s <= 30; s += 5) { g.beginPath(); g.moveTo(left + s * 100 * px, 0); g.lineTo(left + s * 100 * px, h - 20); g.stroke(); }
+  const spot = marked !== null ? where(marked) : null;
+  if (spot) for (const c of spot.channels) { g.fillStyle = css("--glow"); if (spot.window >= 0) g.fillRect(left + spot.window * 100 * px, c * lane, N * px, lane); else g.fillRect(left, c * lane, right - left, lane); }
+  D.channels.forEach((name, c) => {
+    const half = name === "chin" ? 40 : 75, mid = (c + .5) * lane;
+    g.fillStyle = css("--muted"); g.textAlign = "left"; g.fillText(name === "E1" ? "eye" : name, 2, mid);
+    g.save(); g.beginPath(); g.rect(left, c * lane, right - left, lane); g.clip(); g.beginPath(); g.strokeStyle = css("--trace"); g.lineWidth = 1;
+    for (let i = 0; i < 3000; i++) { const v = mid - x[c][at * 3000 + i] / half * lane / 2; i ? g.lineTo(left + i * px, v) : g.moveTo(left, v); }
+    g.stroke(); g.restore();
+  });
+  g.fillStyle = css("--muted"); g.textAlign = "center"; for (let s = 5; s <= 25; s += 5) g.fillText(`${s} s`, left + s * 100 * px, h - 8);
+  g.strokeStyle = css("--ink"); g.lineWidth = 1.5; g.beginPath(); g.moveTo(w - 6, lane * .5 - 50 / 75 * lane / 2); g.lineTo(w - 6, lane * .5 + 50 / 75 * lane / 2); g.stroke();
+  g.save(); g.translate(w - 14, lane * .5); g.rotate(-Math.PI / 2); g.fillStyle = css("--ink"); g.font = '11px system-ui, sans-serif'; g.fillText("100 µV", 0, 0); g.restore();
+}
+function where(j) {  // where on the recording was this line measured?
+  const [place, m, stat] = D.card.lines[j], d = seen[at].detail[place], k = D.measures[place].indexOf(m), there = (D.places[place] || ["E1"]).map(c => D.channels.indexOf(c)).filter(c => c >= 0);
+  if (stat === "mean") return { channels: there, window: -1 };
+  let top = 0, value = stat === "max" ? -Infinity : Infinity;
+  for (let i = 0; i < W; i++) { const r_ = d.filter((_, c) => seen[at].alive[place][c][i]), v = r_.length ? r_.reduce((s, r) => s + r[i][k], 0) / r_.length : NaN; if (stat === "max" ? v > value : v < value) { value = v; top = i; } }
+  return { channels: there, window: top };
+}
+const signed = (v, d = 0) => (v < 0 ? "−" : "+") + Math.abs(v).toFixed(d), show = v => Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2);
+function drawProof() {
+  const v = verdicts[at], bad = !v.word.includes("proven"), a = v.a, b = v.b, [r, m] = limit();
+  $("when").textContent = `30 seconds at ${clock(at)} of the recording`;
+  $("stage").textContent = D.stages[claim.answers[at]];
+  $("second").textContent = `the neural network says ${D.stages[D.reader[at]]}` + (D.expert[at] >= 0 ? `, the expert ${D.stages[D.expert[at]]}` : "");
+  $("stamp").className = "stamp" + (bad ? " bad" : v.word === "proven" ? " yes" : ""); $("stamp").textContent = bad ? "✕ rejected" : v.word === "proven" ? "✓ proven" : "? not proven";
+  $("verdict").textContent = bad ? `Rejected: ${v.word}.` + (v.word.startsWith("a meas") ? " What the sheet claims is not what the checker measures in this recording." : ` The points say ${D.stages[a]}.`) : v.word === "proven" ? `Even if every measurement is off by ${(100 * r).toFixed(1)}% and the amplifier by ${(100 * m).toFixed(0)}%, ${D.stages[a]} stays at least ${(v.lead / 100).toFixed(0)} points ahead.` : v.far > known.night_most ? `This recording is unlike the nights that the card knows: ${v.far} of ${known.night.length} values that describe the whole night are outside of the known ranges (${known.night_most} may be). A person should look.` : v.strange ? `These 30 seconds are unlike those that the card knows: ${v.odd} of ${L} measurements are outside of the known ranges (${known.most} may be). A person should look.` : `${D.stages[a]} is ahead, but errors of ${(100 * r).toFixed(1)}% in the measurements and ${(100 * m).toFixed(0)}% in the amplifier could turn the answer around. A person should look.`;
+  const lines = claim.readings[at].map((c, j) => { const p = P[j][step(j, seen[at].v[j])]; return [j, p[a] - p[b], c]; }), top = lines.slice().sort((p, q) => Math.abs(q[1]) - Math.abs(p[1])).slice(0, 8).filter(l => l[1]), most = Math.max(20, ...top.map(l => Math.abs(l[1])));
+  $("why").innerHTML = `<span class="head">Why ${D.stages[a]} and not ${D.stages[b]}?</span><span class="head right">measured</span><span class="head" style="text-align:center">${D.stages[b]} ← → ${D.stages[a]}</span><span class="head right">points</span>` + top.map(([j, p, c]) => {
+    const forged = Math.abs(c - seen[at].v[j]) > .005 * Math.abs(seen[at].v[j]) + 1e-9, share = 50 * Math.abs(p) / most;
+    return `<span class="line" role="button" tabindex="0" data-line="${j}" aria-pressed="${marked === j}" title="${D.meaning[D.card.lines[j][1]]}">${D.texts[j]}</span><span class="num right" style="${forged ? "color:var(--no);font-weight:650" : ""}">${show(c)} ${D.units[j]}</span><span class="track"><i style="${p > 0 ? `left:50%;border-radius:0 4px 4px 0;background:var(--yes)` : `right:50%;border-radius:4px 0 0 4px;background:var(--pale)`};width:${share}%"></i></span><span class="num right">${signed(p)}</span>`;
+  }).join("");
+  const mine = B[a] - B[b] + v.points[a] - v.points[b], all = (v.t[a] - v.t[b]) / 100, rest = v.points[a] - v.points[b] - top.reduce((s, l) => s + l[1], 0);
+  $("sum").innerHTML = [["Other lines of the card and start value", signed(rest + B[a] - B[b])], [`Neighbouring epochs (${reach} before, ${reach} after)`, signed(all - mine)], [`<b>${D.stages[a]} is ahead by</b>`, `<b>${signed(all)}</b>`], ["In the worst case within the limits", signed(v.lead / 100)]].map(([t, n]) => `<span>${t}</span><span class="num right">${n}</span>`).join("");
+}
+function draw() { drawNight(); drawWave(); drawProof(); $("readingText").textContent = `±${($("reading").value / 10).toFixed(1)}%`; $("amplifierText").textContent = `±${$("amplifier").value}%`; $("gainText").textContent = `× ${(+$("gain").value / 100).toFixed(2)}`; }
+function refresh() { judge(); draw(); }
+function go(e) { at = Math.min(D.first + D.epochs - 1, Math.max(D.first, e)); marked = null; $("place").textContent = "Click a reason to see where it was measured."; draw(); }
+const say = t => { $("said").textContent = t; $("undo").disabled = !t; };
+
+// ---- things to try ----
+const tricks = {
+  spindles() { const f = D.channels.map((c, i) => i).filter(i => !["chin", "E1"].includes(D.channels[i])); for (const c of f) filterOut(c, 11, 16); again(); say(`Everything between 11 and 16 Hz was removed from these 30 seconds. New answer: ${D.stages[verdicts[at].a]}, ${verdicts[at].word}.`); },
+  noise() { let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let c = 0; c < C; c++) for (let i = 0; i < 3000; i++) { const v = 15 * Math.sqrt(-2 * Math.log(r())) * Math.cos(2 * Math.PI * r()); clean[c][at * 3000 + i] += v; } again(); say(`Noise of 15 µV was added to these 30 seconds. New answer: ${D.stages[verdicts[at].a]}, ${verdicts[at].word}.`); },
+  lost() { for (const n of D.places.front) { const c = D.channels.indexOf(n); if (c >= 0) clean[c].fill(0, at * 3000, at * 3000 + 3000); } again(); say(`The front electrodes record nothing in these 30 seconds. New answer: ${D.stages[verdicts[at].a]}, ${verdicts[at].word}.`); },
+  number() { const j = +document.querySelector("[data-line]").dataset.line; claim.readings[at][j] *= 1.02; refresh(); say(`"${D.texts[j]}" was raised by 2% on the sheet. The checker measures again and finds it. The neighbouring epochs use the same sheet, so they are rejected too.`); },
+  other() { const o = D.first + (at - D.first + Math.floor(D.epochs / 2)) % D.epochs; claim.readings[at] = seen[o].v.slice(); claim.answers[at] = verdicts[o].a; refresh(); say(`The sheet of the epoch at ${clock(o)} was handed in for this one.`); },
+  claim() { claim.answers[at] = (claim.answers[at] + 1) % K; refresh(); say(`The sheet is right, but it was handed in with the answer ${D.stages[claim.answers[at]]}. The points do not add up to that.`); },
+};
+function filterOut(c, lo, hi) {  // removes a band from one epoch
+  const n = 3000, a = at * 3000, y = clean[c].slice(a, a + n), m = y.reduce((p, q) => p + q) / n;
+  for (let k = lo * 30; k <= hi * 30; k++) { let re = 0, im = 0; for (let i = 0; i < n; i++) { const p = 2 * Math.PI * k * i / n; re += (y[i] - m) * Math.cos(p); im -= (y[i] - m) * Math.sin(p); } for (let i = 0; i < n; i++) { const p = 2 * Math.PI * k * i / n; clean[c][a + i] -= 2 / n * (re * Math.cos(p) - im * Math.sin(p)); } }
+}
+function again() { setGain(gain); seen[at] = measure(x, at); newClaim(); refresh(); }
+function turn() {  // measurements in microvolts grow exactly with the amplifier; shares, frequencies and "times usual" stay
+  const g = $("gain").value / 100, f = g / gain; gain = g; setGain(gain);
+  seen = seen.map(s => ({ v: s.v.map((v, j) => D.scales[j] === 1 ? v * f : v), detail: s.detail, alive: s.alive })); newClaim(); refresh();
+  const n = verdicts.slice(D.first, D.first + D.epochs).filter((v, i) => v.a !== start[i]).length;
+  say(g === 1 ? "" : `As if the whole night had been recorded with ${g.toFixed(2)} times the right amplifier setting: ${n} of ${D.epochs} answers changed, ${verdicts.slice(D.first, D.first + D.epochs).filter((v, i) => v.a !== start[i] && sure[i]).length} of them were proven before. The guarantee covers 0.80 to 1.20.` + (verdicts[at].far > known.night_most ? " The checker notices that this is no usual recording and proves nothing any more." : ""));
+}
+let start = [], sure = [];
+document.querySelectorAll("[data-do]").forEach(b => b.onclick = () => tricks[b.dataset.do]());
+$("undo").onclick = () => { load(); $("gain").value = 100; gain = 1; say(""); setGain(1); seen = original.map(s => ({ ...s, v: s.v.slice() })); newClaim(); refresh(); };
+$("gain").oninput = turn; $("reading").oninput = $("amplifier").oninput = refresh;
+$("why").addEventListener("click", e => { const l = e.target.closest("[data-line]"); if (!l) return; marked = +l.dataset.line; const s = where(marked); $("place").textContent = `${D.texts[marked]}: ${D.meaning[D.card.lines[marked][1]]}. ` + (s.window >= 0 ? `Measured in the two seconds from ${s.window} to ${s.window + 2} s.` : "Average over the 30 seconds."); drawWave(); drawProof(); });
+$("why").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.target.click(); } });
+$("night").onclick = e => { const r = $("night").getBoundingClientRect(); go(D.first + Math.floor((e.clientX - r.left - 34) / ((r.width - 40) / D.epochs))); };
+$("night").onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); go(at + d); } };
+addEventListener("resize", draw); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+
+let raw, original;
+function load() { clean = Array.from({ length: C }, (_, c) => Float64Array.from(raw.subarray(c * D.samples, (c + 1) * D.samples), v => v / 10)); }
+(async () => {
+  const b = Uint8Array.from(atob(D.signals), c => c.charCodeAt(0)), d = new Int16Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+  raw = new Int16Array(d.length); for (let c = 0; c < C; c++) { let s = 0; for (let i = 0; i < D.samples; i++) { s = (s + d[c * D.samples + i]) << 16 >> 16; raw[c * D.samples + i] = s; } }
+  if (D.note) { $("remark").hidden = false; $("remark").textContent = D.note; $("origin").textContent = "EEGProof is a research project and not a medical device."; }
+  $("title").textContent = `${D.epochs / 2} minutes of a ${D.note ? "" : "real "}night`;
+  load(); setGain(1);
+  const t = performance.now(); seen = []; for (let e = 0; e < E; e++) seen.push(measure(x, e));
+  const ms = performance.now() - t; original = seen.map(s => ({ ...s, v: s.v.slice() })); newClaim(); judge();
+  start = verdicts.slice(D.first, D.first + D.epochs).map(v => v.a); sure = verdicts.slice(D.first, D.first + D.epochs).map(v => v.word === "proven");
+  let off = 0, agree = 0, same = 0;
+  for (let e = 0; e < E; e++) { D.truth.readings[e].forEach((v, j) => { off = Math.max(off, Math.abs(v - seen[e].v[j]) / Math.max(Math.abs(v), D.scales[j] < 0 ? 1 : .01)); }); if (inside(e)) { agree += best(D.truth.points[e]) === verdicts[e].a; same += (D.truth.lead[e] > 0 && D.truth.known[e]) === (verdicts[e].word === "proven"); } }
+  $("same").textContent = `Your browser measured ${E * W * C} windows in ${(ms / 1000).toFixed(1)} s. Compared with the Python program: largest difference of a measurement ${(100 * off).toPrecision(2)}%, ${agree} of ${D.epochs} answers and ${same} of ${D.epochs} verdicts are the same.`;
+  window.eegproof = { off, agree, same, epochs: D.epochs, ms, tricks, go, verdicts: () => verdicts, state: () => ({ at, seen, claim }) };
+  const n = verdicts.findIndex((v, e) => inside(e) && v.word === "proven" && v.a === 2); go(n > 0 ? n : D.first);
+  document.body.dataset.ready = "1";
+})();
+</script>
+</body>
+</html>

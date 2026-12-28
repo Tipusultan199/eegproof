@@ -1,0 +1,33 @@
+# The study as planned in docs/ANALYSIS_PLAN.md: every recording of all eight datasets.
+name: main
+challenge: null            # nights from Boston with and without sleep stages; null: all 994 and 989
+few: null                  # recordings of every other dataset; null: all
+test: 100                  # nights from Boston that nothing is learned from
+check: 100                 # nights from Boston for choosing settings
+
+# the reader: a foundation model that first learns without labels
+size: {width: 256, blocks: 5, heads: 8, wide: 3}
+pretrain_minutes: 150      # the number of steps follows from the time
+pretrain_batch: 64         # pieces of five minutes
+gigabytes: 12              # GPU memory for recordings; the others wait on the disk
+seeds: 3                   # separately trained copies
+teach_minutes: 30          # for each copy, at most
+teach_steps: 10000
+teach_batch: 8             # stretches of 40 minutes
+probe_steps: 400           # for the small readouts on top of the frozen models
+
+# Microsoft's BrainCodes, trained further with the recipe from its paper
+braincodes_seeds: 2
+braincodes_minutes: 60     # for each copy, at most
+braincodes_steps: 16000
+
+# the points cards
+keep: 100                  # lines
+smooth: [0.01, 0.03, 0.1, 0.3]
+card_steps: 300
+
+# further questions
+curve: {10: 2, 30: 2, 100: 1, 300: 1}   # labelled nights: how many random choices of them
+curve_minutes: 8
+attacked: 20               # nights for each test
+disturbed: 40              # nights from Boston and from The Hague

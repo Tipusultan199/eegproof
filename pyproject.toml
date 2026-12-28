@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eegproof"
+version = "0.1.0"
+description = "Sleep stages from EEG with proofs that anyone can check, and 'not proven' where there is none"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Tipu Sultan" }]
+dependencies = ["numpy>=1.26", "scipy>=1.11", "scikit-learn>=1.4", "matplotlib>=3.8", "PyYAML>=6", "torch>=2.4", "h5py>=3.10", "einops>=0.7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff==0.17.7"]
+
+[project.urls]
+Repository = "https://github.com/Tipusultan199/eegproof"
+
+[project.scripts]
+eegproof = "eegproof.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+eegproof = ["*.html", "*.txt", "cards/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "E702", "E741", "B905"]
