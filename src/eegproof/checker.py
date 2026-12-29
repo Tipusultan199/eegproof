@@ -1,12 +1,13 @@
 """The checker: decides whether an answer is proven. NumPy and whole numbers only; there is no model in here.
 
-An answer is a claim about 30 seconds of a recording. Its proof is the sheet (what the ruler reads) and the points card. The checker
+An answer is a claim about 30 seconds of a recording. Its proof is the sheet (what the ruler reads) and the points card.
+The checker
 
-1. measures the recording again and compares every reading with the claim,
-2. adds the points again and looks whether the answer follows,
-3. works out the worst case: could the answer change if every reading were a little off, and the amplifier too high or too low?
-4. looks whether the recording is of the kind that the card knows: are the readings, and what is usual in this night, inside the ranges
-   that the card has seen? With strong noise, a lost electrode or a wrong unit they are not.
+1. measures the recording again and compares every reading with the claim, 2. adds the points again and looks whether
+the answer follows, 3. works out the worst case: could the answer change if every reading were a little off, and the
+amplifier too high or too low? 4. looks whether the recording is of the kind that the card knows: are the readings, and
+what is usual in this night, inside the ranges that the card has seen? With strong noise, a lost electrode or a wrong
+unit they are not.
 
 Only an answer that survives all four is called proven.
 """
@@ -23,14 +24,17 @@ import numpy as np
 from . import sheet
 from .sheet import Value
 
-READING, AMPLIFIER, SLICE = 0.01, 0.20, 0.02  # errors the guarantee covers (1 % of every reading, 20 % of the amplifier); fineness of the search
+# errors the guarantee covers (1 % of every reading, 20 % of the amplifier); fineness of the search
+READING, AMPLIFIER, SLICE = 0.01, 0.20, 0.02
 SAME = 0.005  # a claimed reading must agree with the new one within half a percent
 
 
 @dataclass
 class Known:
-    """What a card has seen: the range that holds 99 % of the epochs for every line, and the range that holds 99 % of the nights for what is
-    usual in a night. ``most`` and ``night_most``: how many values may lie outside before a recording counts as unusual."""
+    """What a card has seen: the range that holds 99 % of the epochs for every line, and the range that holds 99 % of
+    the nights for what is usual in a night. ``most`` and ``night_most``: how many values may lie outside before a
+    recording counts as unusual.
+    """
 
     low: np.ndarray  # (lines,)
     high: np.ndarray
@@ -52,16 +56,34 @@ class Known:
         return self.epochs(v) & self.whole(u)
 
     def dump(self) -> dict:
-        return dict(low=self.low.tolist(), high=self.high.tolist(), most=self.most, night=[list(p) for p in self.night], night_low=self.night_low.tolist(), night_high=self.night_high.tolist(), night_most=self.night_most)
+        return dict(
+            low=self.low.tolist(),
+            high=self.high.tolist(),
+            most=self.most,
+            night=[list(p) for p in self.night],
+            night_low=self.night_low.tolist(),
+            night_high=self.night_high.tolist(),
+            night_most=self.night_most,
+        )
 
     @staticmethod
     def of(d: dict) -> Known:
-        return Known(np.array(d["low"], float), np.array(d["high"], float), d["most"], [tuple(p) for p in d["night"]], np.array(d["night_low"], float), np.array(d["night_high"], float), d["night_most"])
+        return Known(
+            np.array(d["low"], float),
+            np.array(d["high"], float),
+            d["most"],
+            [tuple(p) for p in d["night"]],
+            np.array(d["night_low"], float),
+            np.array(d["night_high"], float),
+            d["night_most"],
+        )
 
 
 @dataclass
 class Card:
-    """Points for each answer: whole numbers for every step of every line, and how much the neighbouring epochs count (in percent)."""
+    """Points for each answer: whole numbers for every step of every line, and how much the neighbouring epochs count
+    (in percent).
+    """
 
     answers: tuple[str, ...]
     lines: list[Value]
@@ -78,12 +100,30 @@ class Card:
         return len(self.near) // 2
 
     def dump(self) -> dict:
-        return dict(answers=list(self.answers), lines=[v.dump() for v in self.lines], edges=self.edges.tolist(), points=self.points.tolist(), base=self.base.tolist(), near=self.near.tolist(), unit=round(self.unit, 4), known=self.known and self.known.dump())
+        return dict(
+            answers=list(self.answers),
+            lines=[v.dump() for v in self.lines],
+            edges=self.edges.tolist(),
+            points=self.points.tolist(),
+            base=self.base.tolist(),
+            near=self.near.tolist(),
+            unit=round(self.unit, 4),
+            known=self.known and self.known.dump(),
+        )
 
     @staticmethod
     def of(d: dict) -> Card:
-        whole = lambda k: np.array(d[k], np.int64)  # noqa: E731
-        return Card(tuple(d["answers"]), [Value(*v) for v in d["lines"]], np.array(d["edges"], float), whole("points"), whole("base"), whole("near"), d["unit"], Known.of(d["known"]) if d.get("known") else None)
+        whole = lambda k: np.array(d[k], np.int64)
+        return Card(
+            tuple(d["answers"]),
+            [Value(*v) for v in d["lines"]],
+            np.array(d["edges"], float),
+            whole("points"),
+            whole("base"),
+            whole("near"),
+            d["unit"],
+            Known.of(d["known"]) if d.get("known") else None,
+        )
 
     @staticmethod
     def load(path: str | Path) -> Card:
@@ -99,10 +139,15 @@ class Card:
     # ---- adding points ----
     def steps(self, v: np.ndarray) -> np.ndarray:
         """(epochs, lines) readings -> the step of the points curve each reading is on."""
-        return np.stack([np.searchsorted(e, column, side="right") for e, column in zip(self.edges, np.asarray(v, float).T)], 1)
+        return np.stack(
+            [np.searchsorted(e, column, side="right") for e, column in zip(self.edges, np.asarray(v, float).T)], 1
+        )
 
     def totals(self, v: np.ndarray) -> np.ndarray:
-        """(epochs, answers): points of every answer for each epoch of one recording, times 100. Whole-number arithmetic."""
+        """(epochs, answers): points of every answer for each epoch of one recording, times 100.
+
+        Whole-number arithmetic.
+        """
         own = self.points[np.arange(len(self.lines)), self.steps(v)].sum(1)
         n, reach = len(own), self.reach
         padded = np.zeros((n + 2 * reach, own.shape[1]), np.int64)
@@ -111,7 +156,9 @@ class Card:
 
     # ---- worst case ----
     def _least(self, a: int, b: int) -> np.ndarray:
-        """(lines, first step, last step, neighbours): the smallest advantage of answer a over b between two steps of a line."""
+        """(lines, first step, last step, neighbours): the smallest advantage of answer a over b between two steps of a
+        line.
+        """
         if (a, b) not in self._worst:
             d = np.einsum("jsc,lc->jsl", self.points, self.near[:, :, a] - self.near[:, :, b])
             k = d.shape[1]
@@ -124,14 +171,16 @@ class Card:
         return self._worst[a, b]
 
     def lead(self, v: np.ndarray, reading: float = READING, amplifier: float = AMPLIFIER) -> np.ndarray:
-        """(epochs,): the smallest lead (points times 100) that the answer of each epoch can have over any other answer, when at the same time
+        """(epochs,): the smallest lead (points times 100) that the answer of each epoch can have over any other answer,
+        when at the same time
 
-        * every single reading of the epoch and its neighbours may be off by the share ``reading`` (correlations by that amount), and
-        * all readings in microvolts may be too high or too low together by up to the share ``amplifier``.
+        * every single reading of the epoch and its neighbours may be off by the share ``reading`` (correlations by that
+        amount), and * all readings in microvolts may be too high or too low together by up to the share ``amplifier``.
 
-        The range of the amplifier is cut into thin slices. Within a slice each reading can be anywhere in a small interval, and each
-        line takes its worst step there. The real lead can never be smaller than this number, so a lead above 0 is a guarantee.
-        (docs/METHODS.md has the proof.) The intervals are one part in a billion wider than they need to be, so that rounding cannot break it.
+        The range of the amplifier is cut into thin slices. Within a slice each reading can be anywhere in a small
+        interval, and each line takes its worst step there. The real lead can never be smaller than this number, so a
+        lead above 0 is a guarantee. (docs/METHODS.md has the proof.) The intervals are one part in a billion wider than
+        they need to be, so that rounding cannot break it.
         """
         v, reading = np.asarray(v, float), reading + 1e-9
         n, reach, lines = len(v), self.reach, np.arange(len(self.lines))
@@ -145,7 +194,11 @@ class Card:
             last = self.steps(high + np.where(scale < 0, reading, reading * np.abs(high)))
             for a in np.unique(answer):
                 mine = np.flatnonzero(answer == a)
-                near = np.flatnonzero(np.convolve(answer == a, np.ones(2 * reach + 1), "same") > 0) if n > 2 * reach else np.arange(n)
+                near = (
+                    np.flatnonzero(np.convolve(answer == a, np.ones(2 * reach + 1), "same") > 0)
+                    if n > 2 * reach
+                    else np.arange(n)
+                )
                 for b in range(len(self.answers)):
                     if b == a:
                         continue
@@ -157,7 +210,9 @@ class Card:
 
 
 def reread(x: np.ndarray, channels: tuple[str, ...], card: Card) -> tuple[np.ndarray, np.ndarray]:
-    """What the ruler reads in this recording (microvolts at 100 Hz): (epochs, lines) for the lines of this card, and what is usual in this night."""
+    """What the ruler reads in this recording (microvolts at 100 Hz): (epochs, lines) for the lines of this card, and
+    what is usual in this night.
+    """
     night = sheet.measure(x, channels)
     return sheet.values(night, card.lines), sheet.nightly(night, card.known.night if card.known else [])
 
@@ -169,24 +224,46 @@ def proof(x: np.ndarray, channels: tuple[str, ...], card: Card) -> dict:
 
 
 PROVEN, OPEN, UNUSUAL = "proven", "not proven: a small error could change it", "not proven: unusual recording"
-FALSE_READING, FALSE_ANSWER, FALSE_CARD = "rejected: a reading is wrong", "rejected: the answer does not follow", "rejected: another card"
+FALSE_READING, FALSE_ANSWER, FALSE_CARD = (
+    "rejected: a reading is wrong",
+    "rejected: the answer does not follow",
+    "rejected: another card",
+)
 
 
-def verdicts(claim: dict, again: np.ndarray, usual: np.ndarray, card: Card, reading: float = READING, amplifier: float = AMPLIFIER) -> list[str]:
+def verdicts(
+    claim: dict,
+    again: np.ndarray,
+    usual: np.ndarray,
+    card: Card,
+    reading: float = READING,
+    amplifier: float = AMPLIFIER,
+) -> list[str]:
     """One verdict for every epoch, given a claim and what the checker has read itself (see ``reread``)."""
     v = np.asarray(claim["readings"], float)
     if claim["card"] != card.name() or v.shape != again.shape or len(claim["answers"]) != len(again):
         return [FALSE_CARD] * len(again)
     scale = np.array([line.scale for line in card.lines])
-    wrong = ~(np.abs(v - again) <= np.where(scale < 0, SAME, SAME * np.abs(again)) + 1e-9)  # "not within" also catches missing numbers
+    # "not within" also catches missing numbers
+    wrong = ~(np.abs(v - again) <= np.where(scale < 0, SAME, SAME * np.abs(again)) + 1e-9)
     touched = np.convolve(wrong.any(1), np.ones(2 * card.reach + 1), "full")[card.reach : card.reach + len(again)] > 0
     totals, safe = card.totals(again), card.lead(again, reading, amplifier) > 0
     follows = totals.argmax(1) == np.asarray(claim["answers"])
     ordinary = card.known(again, usual) if card.known else np.ones(len(again), bool)
-    return [FALSE_READING if t else FALSE_ANSWER if not f else UNUSUAL if not o else PROVEN if s else OPEN for t, f, o, s in zip(touched, follows, ordinary, safe)]
+    return [
+        FALSE_READING if t else FALSE_ANSWER if not f else UNUSUAL if not o else PROVEN if s else OPEN
+        for t, f, o, s in zip(touched, follows, ordinary, safe)
+    ]
 
 
-def check(claim: dict, x: np.ndarray, channels: tuple[str, ...], card: Card, reading: float = READING, amplifier: float = AMPLIFIER) -> list[str]:
+def check(
+    claim: dict,
+    x: np.ndarray,
+    channels: tuple[str, ...],
+    card: Card,
+    reading: float = READING,
+    amplifier: float = AMPLIFIER,
+) -> list[str]:
     """Measures the recording again and gives one verdict for every epoch."""
     return verdicts(claim, *reread(x, channels, card), card, reading, amplifier)
 
@@ -205,5 +282,15 @@ def reasons(v: np.ndarray, epoch: int, card: Card, most: int = 6) -> dict:
         lead=int(totals[first] - totals[second]) / 100,
         this_epoch=int(own),
         neighbours=int(totals[first] - totals[second]) / 100 - int(own),
-        lines=[dict(line=str(card.lines[j]), measure=card.lines[j].measure, reading=float(v[epoch, j]), unit=card.lines[j].unit, points=int(lead[j])) for j in order[:most] if lead[j]],
+        lines=[
+            dict(
+                line=str(card.lines[j]),
+                measure=card.lines[j].measure,
+                reading=float(v[epoch, j]),
+                unit=card.lines[j].unit,
+                points=int(lead[j]),
+            )
+            for j in order[:most]
+            if lead[j]
+        ],
     )

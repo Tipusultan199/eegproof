@@ -1,4 +1,7 @@
-"""Fetches the recordings, brings them to microvolts at 100 Hz, and reads them with the ruler. Can be stopped and started again."""
+"""Fetches the recordings, brings them to microvolts at 100 Hz, and reads them with the ruler.
+
+Can be stopped and started again.
+"""
 
 from __future__ import annotations
 
@@ -44,7 +47,8 @@ def _one(source: str, item: str, root: str | None, folder: str) -> list[str]:
         names.append(r.name)
         if source in NIGHTS:
             table = sheet.measure(r.volts(), r.channels)
-            r.y[..., sheet.silent(table)] = -1  # nothing was recorded on the head: nobody could tell the stage from this recording
+            # nothing was recorded on the head: nobody could tell the stage from this recording
+            r.y[..., sheet.silent(table)] = -1
             _save(home / "sheets", r.name, **table, y=r.y, person=np.array(r.person))
         r.save(home / "signals")
         if source == "challenge":  # the same nights once more, as if recorded between two electrodes on the head
@@ -57,11 +61,19 @@ def _quiet() -> None:
     os.environ["OMP_NUM_THREADS"] = "1"
 
 
-def fetch(source: str, folder: Path, root: str | None = None, workers: int | None = None, some: Callable[[list[str]], list[str]] | None = None) -> None:
-    """All recordings of one source, or those that ``some`` picks. Finished ones are listed in done.txt and never fetched twice.
+def fetch(
+    source: str,
+    folder: Path,
+    root: str | None = None,
+    workers: int | None = None,
+    some: Callable[[list[str]], list[str]] | None = None,
+) -> None:
+    """All recordings of one source, or those that ``some`` picks.
 
-    A file that arrived but cannot be read, for example because a channel is missing, is listed in left_out.txt. If these are more than
-    4 % of the source, the run stops, because then something else is wrong.
+    Finished ones are listed in done.txt and never fetched twice.
+
+    A file that arrived but cannot be read, for example because a channel is missing, is listed in left_out.txt. If
+    these are more than 4 % of the source, the run stops, because then something else is wrong.
     """
     home = folder / source
     home.mkdir(parents=True, exist_ok=True)
@@ -77,7 +89,8 @@ def fetch(source: str, folder: Path, root: str | None = None, workers: int | Non
     todo = [i for i in items if i not in done]
     print(f"  {time.strftime('%H:%M:%S')}  {source}: {len(items)} recordings, {len(todo)} to fetch", flush=True)
     if todo:
-        # waiting for the server takes longer than the work, so there are more processes than cores; the files from Dreem are very big
+        # waiting for the server takes longer than the work, so there are more processes than cores; the files from
+        # Dreem are very big
         n = workers or (3 if source == "dod" else max(1, min(2 * cpus(), 16, int(memory_gb() / 3))))
         t, last, failed, unreadable, in_a_row = time.time(), time.time(), [], [], 0
         with pool(min(n, len(todo)), _quiet) as helpers, note.open("a") as log:
@@ -97,13 +110,22 @@ def fetch(source: str, folder: Path, root: str | None = None, workers: int | Non
                     unreadable.append(f"{jobs[job]}: {type(e).__name__} {e}")
                 if time.time() - last > 120 or k == len(todo):
                     left = (time.time() - t) / k * (len(todo) - k) / 60
-                    print(f"  {time.strftime('%H:%M:%S')}  {source}: {k} of {len(todo)}" + (f", about {left:.0f} more minutes" if k < len(todo) else ""), flush=True)
+                    print(
+                        f"  {time.strftime('%H:%M:%S')}  {source}: {k} of {len(todo)}"
+                        + (f", about {left:.0f} more minutes" if k < len(todo) else ""),
+                        flush=True,
+                    )
                     last = time.time()
-        first = lambda rows: "\n    ".join(["", *rows[:5]])  # noqa: E731
+        first = lambda rows: "\n    ".join(["", *rows[:5]])
         if len(unreadable) > len(items) // 25:
-            raise SystemExit(f"{len(unreadable)} recordings of {source} could not be read. The first ones:{first(unreadable)}")
+            raise SystemExit(
+                f"{len(unreadable)} recordings of {source} could not be read. The first ones:{first(unreadable)}"
+            )
         if failed:
-            raise NotNow(f"{'Many' if in_a_row == DOWN else len(failed)} recordings of {source} could not be fetched. The first ones:{first(failed)}")
+            raise NotNow(
+                f"{'Many' if in_a_row == DOWN else len(failed)} recordings of {source} could not be fetched. The first"
+                f" ones:{first(failed)}"
+            )
         if unreadable:
             print(f"  {source}: {len(unreadable)} recordings could not be read and are left out ({odd})", flush=True)
         odd.write_text("".join(f"{r}\n" for r in sorted(unreadable)), encoding="utf-8")
@@ -114,11 +136,16 @@ def names(folder: Path, source: str) -> list[str]:
     """Names of all stored recordings of a source, or none if it was never completed."""
     if not (folder / source / "complete.txt").exists():
         return []
-    return sorted({n for line in (folder / source / "done.txt").read_text().splitlines() for n in line.split("\t")[1].split()})
+    return sorted(
+        {n for line in (folder / source / "done.txt").read_text().splitlines() for n in line.split("\t")[1].split()}
+    )
 
 
 def split(folder: Path, test: int, check: int) -> dict[str, list[str]]:
-    """The nights from Boston: test, check (for settings), train, and unlabelled. The 90 nights that the method was designed with always train."""
+    """The nights from Boston: test, check (for settings), train, and unlabelled.
+
+    The 90 nights that the method was designed with always train.
+    """
     labelled, unlabelled = [], []
     for line in (folder / "challenge" / "done.txt").read_text().splitlines():
         item, name = line.split("\t")
@@ -126,15 +153,26 @@ def split(folder: Path, test: int, check: int) -> dict[str, list[str]]:
     design = set(files("eegproof").joinpath("design_nights.txt").read_text().split())
     free = sorted(set(labelled) - design)
     order = [free[i] for i in np.random.default_rng(2018).permutation(len(free))]
-    return dict(test=sorted(order[:test]), check=sorted(order[test : test + check]), train=sorted(set(labelled) - set(order[: test + check])), unlabelled=sorted(set(unlabelled)))
+    return dict(
+        test=sorted(order[:test]),
+        check=sorted(order[test : test + check]),
+        train=sorted(set(labelled) - set(order[: test + check])),
+        unlabelled=sorted(set(unlabelled)),
+    )
 
 
 def one_opinion(y: np.ndarray) -> np.ndarray:
-    """One label per epoch. Where several experts scored: the most frequent one; a tie goes to the expert who agrees most with the others that night."""
+    """One label per epoch.
+
+    Where several experts scored: the most frequent one; a tie goes to the expert who agrees most with the others that
+    night.
+    """
     if y.ndim == 1:
         return y
     votes = np.stack([(y == k).sum(0) for k in range(5)])  # (answers, epochs)
-    agree = [np.mean([(a == b)[(a >= 0) & (b >= 0)].mean() for j, b in enumerate(y) if j != i]) for i, a in enumerate(y)]
+    agree = [
+        np.mean([(a == b)[(a >= 0) & (b >= 0)].mean() for j, b in enumerate(y) if j != i]) for i, a in enumerate(y)
+    ]
     out = np.where(votes.max(0) > 0, votes.argmax(0), -1)
     tied = (votes == votes.max(0)).sum(0) > 1
     for i in np.argsort(agree):  # the best expert last, so that this opinion stays
@@ -143,7 +181,9 @@ def one_opinion(y: np.ndarray) -> np.ndarray:
     return out.astype(np.int8)
 
 
-def sheets(folder: Path, source: str, names_: list[str], kind: str = "sheets") -> tuple[list[dict], list[np.ndarray], list[str]]:
+def sheets(
+    folder: Path, source: str, names_: list[str], kind: str = "sheets"
+) -> tuple[list[dict], list[np.ndarray], list[str]]:
     """Stored sheets, labels and persons."""
     out, y, person = [], [], []
     for n in names_:
@@ -167,7 +207,9 @@ def ahead(items: Iterable, load: Callable, threads: int = 4, most: int = 8) -> I
 
 
 def use_card(card: str, file: str) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """Runs in a worker process, for one stored sheet: points of every answer, the guaranteed lead, the readings, and what is usual in the night."""
+    """Runs in a worker process, for one stored sheet: points of every answer, the guaranteed lead, the readings, and
+    what is usual in the night.
+    """
     c = Card.load(card)
     with np.load(file) as z:
         night = {k: z[k] for k in z.files if k not in ("y", "person")}

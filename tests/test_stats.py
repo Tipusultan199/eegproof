@@ -17,7 +17,12 @@ def answers():
 def test_scores_agree_with_scikit_learn(answers):
     y, p = answers
     got, use = S.scores(S.table(y, p)), y >= 0
-    want = ((y == p)[use].mean(), cohen_kappa_score(y[use], p[use]), f1_score(y[use], p[use], average="macro"), balanced_accuracy_score(y[use], p[use]))
+    want = (
+        (y == p)[use].mean(),
+        cohen_kappa_score(y[use], p[use]),
+        f1_score(y[use], p[use], average="macro"),
+        balanced_accuracy_score(y[use], p[use]),
+    )
     np.testing.assert_allclose(got, want)
 
 
@@ -30,13 +35,17 @@ def test_area_agrees_with_scikit_learn():
 
 def test_people_and_not_nights_are_the_unit():
     rng = np.random.default_rng(0)
-    c = rng.multinomial(400, np.full(25, 1 / 25), 40).reshape(40, 5, 5).astype(float) + 200 * np.eye(5) * rng.random((40, 1, 1))
-    width = lambda who: np.ptp(S.score(who, c, n=2000)["interval"])  # noqa: E731
+    c = rng.multinomial(400, np.full(25, 1 / 25), 40).reshape(40, 5, 5).astype(float) + 200 * np.eye(5) * rng.random(
+        (40, 1, 1)
+    )
+    width = lambda who: np.ptp(S.score(who, c, n=2000)["interval"])
     many, few = [str(i) for i in range(40)], [str(i // 8) for i in range(40)]
     assert S.score(many, c)["value"] == pytest.approx(S.score(few, c)["value"])
     assert width(few) != width(many)
     same = np.repeat(c[:10], 4, 0)  # four equal nights of ten people tell no more than one night of each
-    assert np.ptp(S.score([str(i // 4) for i in range(40)], same, n=2000)["interval"]) == pytest.approx(np.ptp(S.score([str(i) for i in range(10)], c[:10], n=2000)["interval"]))
+    assert np.ptp(S.score([str(i // 4) for i in range(40)], same, n=2000)["interval"]) == pytest.approx(
+        np.ptp(S.score([str(i) for i in range(10)], c[:10], n=2000)["interval"])
+    )
 
 
 def test_differences():

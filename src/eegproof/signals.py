@@ -21,7 +21,13 @@ def to_100hz(x: np.ndarray, rate: float) -> np.ndarray:
     g = gcd(rate, RATE)
     up, down = RATE // g, rate // g
     n = 40 * max(up, down) + 1
-    return resample_poly(x, up, down, axis=-1, window=firwin(n, 0.96 / max(up, down), window=("kaiser", 6.0)) if down > up else ("kaiser", 5.0)).astype(np.float32)
+    return resample_poly(
+        x,
+        up,
+        down,
+        axis=-1,
+        window=firwin(n, 0.96 / max(up, down), window=("kaiser", 6.0)) if down > up else ("kaiser", 5.0),
+    ).astype(np.float32)
 
 
 @dataclass
@@ -50,18 +56,28 @@ class Recording:
     def load(path: str | Path) -> Recording:
         with np.load(path) as z:
             known = {"x", "y", "channels", "person"}
-            return Recording(Path(path).stem, str(z["person"]), tuple(z["channels"].tolist()), z["x"], z["y"], {k: z[k] for k in z.files if k not in known})
+            return Recording(
+                Path(path).stem,
+                str(z["person"]),
+                tuple(z["channels"].tolist()),
+                z["x"],
+                z["y"],
+                {k: z[k] for k in z.files if k not in known},
+            )
 
 
 def recorded(r: Recording, least: float = 0.05) -> tuple[str, ...]:
-    """The channels that recorded something (at least half a microvolt high) in at least 5 % of the time; all of them if none is left."""
+    """The channels that recorded something (at least half a microvolt high) in at least 5 % of the time; all of them if
+    none is left.
+    """
     n = r.x.shape[1] // (2 * RATE)
     w = r.x[:, : n * 2 * RATE].reshape(len(r.x), n, -1)
     alive = ((w.max(-1).astype(np.int32) - w.min(-1)) * UNIT >= 0.5).mean(-1) >= least
     return tuple(c for c, a in zip(r.channels, alive) if a) or r.channels
 
 
-# Some laboratories record between two electrodes on the head instead of against the ear. From a full recording the same can be made:
+# Some laboratories record between two electrodes on the head instead of against the ear. From a full recording the same
+# can be made:
 # front minus middle, and middle minus back, on both sides. The pairs keep the name of their outer electrode.
 PAIRS = {"F3": ("F3", "C3"), "F4": ("F4", "C4"), "O1": ("C3", "O1"), "O2": ("C4", "O2")}
 

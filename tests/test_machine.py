@@ -35,7 +35,10 @@ while not os.path.exists(sys.argv[2]):
 
 @pytest.mark.skipif(not hasattr(os, "killpg"), reason="process groups exist on Linux and macOS only")
 def test_a_helper_and_its_worker_end_with_the_run(tmp_path):
-    """The run starts a helper and ends at once. The worker of the helper writes a number 50 times per second, for a minute if nobody stops it."""
+    """The run starts a helper and ends at once.
+
+    The worker of the helper writes a number 50 times per second, for a minute if nobody stops it.
+    """
     helper, file = tmp_path / "helper.py", tmp_path / "beat.txt"
     helper.write_text(HELPER)
     subprocess.run([sys.executable, "-c", STARTER, str(helper), str(file)], timeout=120, check=True)

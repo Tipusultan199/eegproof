@@ -14,10 +14,27 @@ def random_card(seed, lines=12, steps=6, answers=4, reach=2):
     rng = np.random.default_rng(seed)
     pick = [LINES[i] for i in rng.choice(len(LINES), lines, replace=False)]
     pick[0] = sheet.Value("eyes and front", "follow", "mean")
-    edges = np.sort(np.where(np.array([v.scale for v in pick])[:, None] < 0, rng.uniform(-1, 1, (lines, steps - 1)), rng.lognormal(3, 0.6, (lines, steps - 1))), 1)
+    edges = np.sort(
+        np.where(
+            np.array([v.scale for v in pick])[:, None] < 0,
+            rng.uniform(-1, 1, (lines, steps - 1)),
+            rng.lognormal(3, 0.6, (lines, steps - 1)),
+        ),
+        1,
+    )
     near = rng.integers(-15, 40, (2 * reach + 1, answers, answers))
     near[reach] = 100 * np.eye(answers, dtype=int)
-    return Card(tuple("ABCDE"[:answers]), pick, edges, rng.integers(-20, 21, (lines, steps, answers)), rng.integers(-20, 21, answers), near), rng
+    return (
+        Card(
+            tuple("ABCDE"[:answers]),
+            pick,
+            edges,
+            rng.integers(-20, 21, (lines, steps, answers)),
+            rng.integers(-20, 21, answers),
+            near,
+        ),
+        rng,
+    )
 
 
 def random_readings(card, rng, epochs=60):
@@ -133,7 +150,12 @@ def test_a_wrong_answer_is_found(case):
 
 def test_another_card_and_wrong_sizes_are_rejected(case):
     _, v, claim = case
-    for bad in (dict(card="0" * 12), dict(readings=v[:-1]), dict(readings=v[:, :-1]), dict(answers=claim["answers"][:-1])):
+    for bad in (
+        dict(card="0" * 12),
+        dict(readings=v[:-1]),
+        dict(readings=v[:, :-1]),
+        dict(answers=claim["answers"][:-1]),
+    ):
         assert set(ask(case, **bad)) == {checker.FALSE_CARD}
 
 
@@ -154,7 +176,9 @@ def test_unusual_recordings_are_not_proven(case):
 # ---- the file ----
 def test_a_card_survives_the_file(tmp_path, case):
     card, v, _ = case
-    k = Known(v.min(0), v.max(0), 2, [("front", "height"), ("back", "peak")], np.array([1.0, 2.0]), np.array([3.0, 4.0]), 1)
+    k = Known(
+        v.min(0), v.max(0), 2, [("front", "height"), ("back", "peak")], np.array([1.0, 2.0]), np.array([3.0, 4.0]), 1
+    )
     for c in (card, dataclasses.replace(card, known=k)):
         c.save(tmp_path / "card.json")
         again = Card.load(tmp_path / "card.json")
@@ -179,11 +203,19 @@ def test_from_a_recording_to_a_verdict(night):
     rng = np.random.default_rng(0)
     lines = [v for v in LINES if v.place != "chin" or v.scale != 1][::40]
     v = sheet.values(sheet.measure(x, channels), lines)
-    card = Card(tuple("ABC"), lines, np.quantile(v, [0.25, 0.5, 0.75], axis=0).T, rng.integers(-20, 21, (len(lines), 4, 3)), np.zeros(3, int), 100 * np.eye(3, dtype=int)[None])
+    card = Card(
+        tuple("ABC"),
+        lines,
+        np.quantile(v, [0.25, 0.5, 0.75], axis=0).T,
+        rng.integers(-20, 21, (len(lines), 4, 3)),
+        np.zeros(3, int),
+        100 * np.eye(3, dtype=int)[None],
+    )
     claim = checker.proof(x, channels, card)
     assert not any(t.startswith("rejected") for t in checker.check(claim, x, channels, card))
     found = tamper.caught(claim, checker.proof(1.7 * x[:, ::-1], channels, card), x, channels, card, rng)
     assert set(found) == set(tamper.FORGERIES)
     assert all(caught >= 0.8 * forged for caught, forged in found.values())
     assert found["another answer"][0] == found["another answer"][1]
-    assert tamper.caught(claim, None, x, channels, card, rng)["the sheet of another person"] == (0, 0)  # nobody else in this test
+    # nobody else in this test
+    assert tamper.caught(claim, None, x, channels, card, rng)["the sheet of another person"] == (0, 0)

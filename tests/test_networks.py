@@ -40,8 +40,9 @@ def test_the_number_of_inputs():
     powers, shape = R.look(w, torch.tensor([False, False, True]))
     assert powers.shape == (3, 5, R.POWERS) and shape.shape == (3, 5, R.SHAPE)
     assert R.INPUTS == 2 * R.POWERS + R.SHAPE == 438
-    assert (shape[2] == 0).all() and (powers[2, :, :18] == 0).all()  # the chin has no slow waves and nothing below 10 Hz
-    assert (powers[0, :, :R.LOW] != 0).all()
+    # the chin has no slow waves and nothing below 10 Hz
+    assert (shape[2] == 0).all() and (powers[2, :, :18] == 0).all()
+    assert (powers[0, :, : R.LOW] != 0).all()
 
 
 def test_any_set_of_electrodes_can_be_read(model, recordings):
@@ -77,7 +78,9 @@ def test_training_without_labels_can_be_stopped(model, recordings):
     log = json.loads((out / "reader.json").read_text())
     assert log["steps"] == 4 and np.isfinite(log["log"][-1]["held_out"])
     again = training.pretrain(recordings[:4], recordings[4:], out, SIZE, "cpu", 1, 4, 2)  # is only loaded
-    assert all(torch.equal(a, b) for a, b in zip(again.state_dict().values(), R.load(out / "reader.pt").state_dict().values()))
+    assert all(
+        torch.equal(a, b) for a, b in zip(again.state_dict().values(), R.load(out / "reader.pt").state_dict().values())
+    )
     assert not (out / "reader_unfinished.pt").exists()
     assert (m.spread[0][: R.LOW] != 1).any()
 
@@ -105,13 +108,17 @@ def test_it_goes_on_after_a_stop(recordings, tmp_path, monkeypatch, capsys):
 
 def test_the_reader_learns_from_labels(model, recordings):
     r = [Recording.load(f) for f in recordings]
-    right = lambda j: float(np.mean([(j.answers(v, v.channels, "cpu").argmax(1) == v.y).mean() for v in r[4:]]))  # noqa: E731
-    j, log = training.teach_reader(model[0], recordings[:4], [v.y for v in r[:4]], "cpu", 24, 2, right, batch=2, gigabytes=0.1)
+    right = lambda j: float(np.mean([(j.answers(v, v.channels, "cpu").argmax(1) == v.y).mean() for v in r[4:]]))
+    j, log = training.teach_reader(
+        model[0], recordings[:4], [v.y for v in r[:4]], "cpu", 24, 2, right, batch=2, gigabytes=0.1
+    )
     assert right(j) > 0.9
     assert len(log["log"]) == 4 and log["steps"] == 24
     before = copy.deepcopy(model[0].state_dict())
-    assert all(torch.equal(a, b) for a, b in zip(before.values(), model[0].state_dict().values()))  # the reader itself is not touched
-    training.teach_reader(model[0], recordings[:4], [v.y for v in r[:4]], "cpu", 3, 2, None, batch=2, gigabytes=0.1)  # and without a check
+    # the reader itself is not touched
+    assert all(torch.equal(a, b) for a, b in zip(before.values(), model[0].state_dict().values()))
+    # and without a check
+    training.teach_reader(model[0], recordings[:4], [v.y for v in r[:4]], "cpu", 3, 2, None, batch=2, gigabytes=0.1)
 
 
 def test_half_precision_as_on_a_gpu(model, recordings, monkeypatch):
@@ -126,7 +133,9 @@ def test_half_precision_as_on_a_gpu(model, recordings, monkeypatch):
 def test_electrode_pairs(recordings):
     shelf = training.Shelf(recordings[:2], "cpu", 0.1, pairs=True)
     x, normal, y = shelf.crops(3, 10, True)
-    assert x.shape == (3, len(PAIRS), 10 * 3000 + 100) and normal.shape == (3, len(PAIRS), R.POWERS) and y.shape == (3, 10)
+    assert (
+        x.shape == (3, len(PAIRS), 10 * 3000 + 100) and normal.shape == (3, len(PAIRS), R.POWERS) and y.shape == (3, 10)
+    )
     x, normal, y = shelf.crops(2)
     assert x.shape == (2, 8, 30100) and y is None
     shelf.close()
@@ -162,7 +171,12 @@ def test_rare_answers_count_more():
 def test_a_readout_on_frozen_numbers():
     rng = np.random.default_rng(0)
     y = [rng.integers(-1, 3, 60) for _ in range(12)]
-    h = [np.concatenate([(v[:, None] == np.arange(3)) * 2.0 + rng.normal(0, 0.5, (60, 3)), rng.normal(5, 1, (60, 2))], 1).astype(np.float16) for v in y]
+    h = [
+        np.concatenate(
+            [(v[:, None] == np.arange(3)) * 2.0 + rng.normal(0, 0.5, (60, 3)), rng.normal(5, 1, (60, 2))], 1
+        ).astype(np.float16)
+        for v in y
+    ]
     m, setting = probe.best(h[:8], y[:8], h[8:], y[8:], 3, "cpu", steps=60)
     assert setting["validation_kappa"] > 0.9 and setting["decay"] in probe.GRID["decay"]
     fewer = h[9].copy()

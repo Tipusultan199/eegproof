@@ -8,7 +8,10 @@ NAMES, MUSCLE = list(ruler.BRAIN), list(ruler.MUSCLE)
 
 
 def wave(f, height):
-    """A steady wave; its height is the distance from the lowest to the highest point. It is symmetric, so there is no straight line in it."""
+    """A steady wave; its height is the distance from the lowest to the highest point.
+
+    It is symmetric, so there is no straight line in it.
+    """
     return (height / 2 * np.cos(2 * np.pi * f * (T - T.mean()))).astype(np.float32)
 
 
@@ -53,7 +56,9 @@ def test_offset_and_slope_do_not_matter():
     rng = np.random.default_rng(0)
     w = rng.normal(0, 20, (30, ruler.WINDOW)).astype(np.float32)
     for tool in (ruler.brain, ruler.muscle):
-        np.testing.assert_allclose(tool(w), tool(w + 300 - 0.7 * np.arange(ruler.WINDOW, dtype=np.float32)), rtol=0.01, atol=0.02)
+        np.testing.assert_allclose(
+            tool(w), tool(w + 300 - 0.7 * np.arange(ruler.WINDOW, dtype=np.float32)), rtol=0.01, atol=0.02
+        )
 
 
 def test_only_microvolts_change_with_the_amplifier():
@@ -74,7 +79,9 @@ def test_nothing_recorded_gives_numbers_and_not_errors():
 def test_the_chin_only_counts_above_10_hz():
     loud, slow = (dict(zip(MUSCLE, ruler.muscle(wave(f, 20)[None])[0].tolist())) for f in (12, 4))
     assert loud["tone"] == pytest.approx(20, rel=0.05)
-    assert dict(zip(MUSCLE, ruler.muscle(wave(20, 20)[None])[0].tolist()))["low"] == pytest.approx(20 / 8**0.5, rel=0.005)
+    assert dict(zip(MUSCLE, ruler.muscle(wave(20, 20)[None])[0].tolist()))["low"] == pytest.approx(
+        20 / 8**0.5, rel=0.005
+    )
     assert slow["tone"] < 0.1
 
 

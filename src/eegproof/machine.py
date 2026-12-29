@@ -49,9 +49,11 @@ def memory_gb() -> float:
 
 
 def end_with(parent: int, every: float = 3) -> threading.Thread | None:
-    """For a helper process in a session of its own: it ends, with its workers, when the program ``parent`` that started it has ended for any reason.
+    """For a helper process in a session of its own: it ends, with its workers, when the program ``parent`` that started
+    it has ended for any reason.
 
-    Without this, a stopped run would leave its helper behind, and the next run would start a second one for the same work.
+    Without this, a stopped run would leave its helper behind, and the next run would start a second one for the same
+    work.
     """
     if not hasattr(os, "killpg") or os.getppid() != parent:
         return None
@@ -69,5 +71,8 @@ def end_with(parent: int, every: float = 3) -> threading.Thread | None:
 
 
 def pool(workers: int, start: Callable | None = None, args: tuple = ()) -> ProcessPoolExecutor:
-    """Fresh worker processes. If one is killed (for example out of memory) the run stops with an error and does not hang."""
+    """Fresh worker processes.
+
+    If one is killed (for example out of memory) the run stops with an error and does not hang.
+    """
     return ProcessPoolExecutor(max(workers, 1), multiprocessing.get_context("spawn"), start, args)

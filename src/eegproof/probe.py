@@ -1,4 +1,5 @@
-"""Reads sleep stages from the frozen numbers of a foundation model: a linear layer (or one hidden layer) and a table for the neighbouring epochs.
+"""Reads sleep stages from the frozen numbers of a foundation model: a linear layer (or one hidden layer) and a table
+for the neighbouring epochs.
 
 Every frozen model gets the same probe, with the same choice of settings on the same validation nights.
 """
@@ -23,7 +24,11 @@ class Probe(nn.Module):
         super().__init__()
         self.register_buffer("middle", torch.zeros(inputs))
         self.register_buffer("spread", torch.ones(inputs))
-        self.enter = nn.Sequential(nn.Dropout(0.2), nn.Linear(inputs, hidden), nn.GELU(), nn.Dropout(0.2)) if hidden else nn.Identity()
+        self.enter = (
+            nn.Sequential(nn.Dropout(0.2), nn.Linear(inputs, hidden), nn.GELU(), nn.Dropout(0.2))
+            if hidden
+            else nn.Identity()
+        )
         self.points = nn.Linear(hidden or inputs, answers)
         nn.init.normal_(self.points.weight, std=1e-3)
         near = 0.1 * torch.eye(answers).repeat(2 * REACH + 1, 1, 1)
@@ -36,7 +41,18 @@ class Probe(nn.Module):
         return torch.einsum("nekl,lkj->nej", F.pad(s, (0, 0, REACH, REACH)).unfold(1, 2 * REACH + 1, 1), self.near)
 
 
-def train(h: list[np.ndarray], y: list[np.ndarray], answers: int, decay: float, hidden: int, device: str, steps: int = 400, batch: int = 24, long: int = 200, seed: int = 0) -> Probe:
+def train(
+    h: list[np.ndarray],
+    y: list[np.ndarray],
+    answers: int,
+    decay: float,
+    hidden: int,
+    device: str,
+    steps: int = 400,
+    batch: int = 24,
+    long: int = 200,
+    seed: int = 0,
+) -> Probe:
     torch.manual_seed(seed)
     m = Probe(h[0].shape[1], answers, hidden).to(device)
     some = torch.from_numpy(np.concatenate([v[::5] for v in h]).astype(np.float32))
@@ -44,7 +60,13 @@ def train(h: list[np.ndarray], y: list[np.ndarray], answers: int, decay: float, 
     data = [(torch.from_numpy(a).to(device), torch.from_numpy(b.astype(np.int64)).to(device)) for a, b in zip(h, y)]
     counts = np.bincount(np.concatenate([v[v >= 0] for v in y]), minlength=answers)
     weight = torch.tensor(np.sqrt(counts.sum() / (answers * np.maximum(counts, 1))), dtype=torch.float32, device=device)
-    opt = torch.optim.AdamW([dict(params=[p for p in m.parameters() if p.dim() == 2], weight_decay=decay * 100), dict(params=[p for p in m.parameters() if p.dim() != 2], weight_decay=0.0)], 3e-3)
+    opt = torch.optim.AdamW(
+        [
+            dict(params=[p for p in m.parameters() if p.dim() == 2], weight_decay=decay * 100),
+            dict(params=[p for p in m.parameters() if p.dim() != 2], weight_decay=0.0),
+        ],
+        3e-3,
+    )
     plan, pick = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps), np.random.default_rng(seed)
     m.train()
     for _ in range(steps):
@@ -54,7 +76,9 @@ def train(h: list[np.ndarray], y: list[np.ndarray], answers: int, decay: float, 
             s = int(pick.integers(0, max(1, len(b) - long + 1)))
             x.append(F.pad(a[s : s + long].float(), (0, 0, 0, max(0, long - len(b) + s))))
             t.append(F.pad(b[s : s + long], (0, max(0, long - len(b) + s)), value=-1))
-        loss = F.cross_entropy(m(torch.stack(x)).flatten(0, 1), torch.stack(t).flatten(), weight=weight, ignore_index=-1)
+        loss = F.cross_entropy(
+            m(torch.stack(x)).flatten(0, 1), torch.stack(t).flatten(), weight=weight, ignore_index=-1
+        )
         opt.zero_grad(set_to_none=True)
         loss.backward()
         opt.step()

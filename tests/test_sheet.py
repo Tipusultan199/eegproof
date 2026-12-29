@@ -76,7 +76,10 @@ def test_lines():
     assert not any(v.usual and v.measure not in ruler.SCALES for v in everything)
     assert "eyes and front" not in {v.place for v in sheet.lines(("front", "middle"))}
     assert str(sheet.Value("back", "spindle", "max")) == "largest spindle height, back"
-    assert sheet.Value("back", "spindle", "max").unit == "µV" and sheet.Value("back", "spindle", "max", True).unit == "× usual"
+    assert (
+        sheet.Value("back", "spindle", "max").unit == "µV"
+        and sheet.Value("back", "spindle", "max", True).unit == "× usual"
+    )
 
 
 def test_what_is_usual_in_a_night(night):

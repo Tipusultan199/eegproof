@@ -48,6 +48,7 @@ LOG=logs/second-$(hostname | cut -d. -f1)-$(date +%m%d-%H%M%S)
 cat > "$LOG.py" << 'PROGRAM'
 """The parts of the study that do not need BrainCodes after its training, on a second machine that sees the same folder.
 usage: python second.py SETTINGS RECORDINGS RESULTS LOG_OF_THE_FIRST_MACHINE"""
+
 import json
 import sys
 import time
@@ -94,7 +95,9 @@ class Nets(dict):
         elif name.endswith(", frozen"):
             net = s._load_probe({"reader, frozen": "reader", "BrainCodes, frozen": "braincodes"}[name])
         else:
-            net = {"reader": lambda k: load_judge(s.models / f"judge_{k}.pt", s.device), "BrainCodes": s._load_tuned}[kind[0]](int(kind[1]))
+            net = {"reader": lambda k: load_judge(s.models / f"judge_{k}.pt", s.device), "BrainCodes": s._load_tuned}[
+                kind[0]
+            ](int(kind[1]))
         self[name] = net
         return net
 
@@ -111,13 +114,19 @@ class Second(Study):
 
 def main(settings: str, data: Path, out: Path, first: Path) -> None:
     cfg = Config.load(settings)
-    if json.loads((out / "config.json").read_text(encoding="utf-8")) != json.loads(json.dumps({**cfg.dump(), "code": cli.code_id()})):
+    if json.loads((out / "config.json").read_text(encoding="utf-8")) != json.loads(
+        json.dumps({**cfg.dump(), "code": cli.code_id()})
+    ):
         raise SystemExit("Error: the results on the first machine come from another version or other settings.")
     np.save, np.savez = whole(np.save), whole(np.savez)
     torch.cuda.set_per_process_memory_fraction(0.93)
     study, note = Second(cfg, data, out, "cuda"), out / "logs" / "second_machine.json"
     spent = json.loads(note.read_text(encoding="utf-8"))["seconds"] if note.exists() else {}
-    seeds, probe, trained = cfg.braincodes_seeds, out / "logs" / "probe_braincodes.json", study.models / "braincodes_0.pt"
+    seeds, probe, trained = (
+        cfg.braincodes_seeds,
+        out / "logs" / "probe_braincodes.json",
+        study.models / "braincodes_0.pt",
+    )
     last = f"BrainCodes learns sleep stages from {len(study.split['train'])} nights ({seeds} of {seeds})"
 
     def there(text: str) -> bool:

@@ -1,8 +1,8 @@
 """The ruler: measures two seconds of one channel in microvolts and hertz. Plain NumPy, nothing in it is learned.
 
-Signals come in at 100 Hz, in microvolts. Every measurement looks at its own two seconds only, after the straight line through them
-is removed. Brain and eye channels are measured between 0.5 and 30 Hz, the chin muscle between 10 and 45 Hz, because these are the
-ranges that every sleep laboratory keeps.
+Signals come in at 100 Hz, in microvolts. Every measurement looks at its own two seconds only, after the straight line
+through them is removed. Brain and eye channels are measured between 0.5 and 30 Hz, the chin muscle between 10 and 45
+Hz, because these are the ranges that every sleep laboratory keeps.
 """
 
 from __future__ import annotations
@@ -42,10 +42,13 @@ MUSCLE = {
     "low": ("uV", "muscle strength at 16-30 Hz", "strength at 16-30 Hz"),
     "high": ("uV", "muscle strength at 30-45 Hz", "strength at 30-45 Hz"),
 }
-FOLLOW = {"follow": ("r", "eyes move like the front", "correlation of the eye channel with the front of the head (-1 to 1)")}
+FOLLOW = {
+    "follow": ("r", "eyes move like the front", "correlation of the eye channel with the front of the head (-1 to 1)")
+}
 _all = BRAIN | MUSCLE | FOLLOW
 UNIT, LABEL, MEANING = ({k: v[i] for k, v in _all.items()} for i in range(3))
-SCALES = {k for k, u in UNIT.items() if u.startswith("uV")}  # these change when the amplifier is set too high or too low
+# these change when the amplifier is set too high or too low
+SCALES = {k for k, u in UNIT.items() if u.startswith("uV")}
 
 _f = np.fft.rfftfreq(WINDOW, 1 / RATE)
 _t = (np.arange(WINDOW) - (WINDOW - 1) / 2).astype(np.float32)
@@ -116,10 +119,29 @@ def brain(w: np.ndarray) -> np.ndarray:
     top = db.argmax(-1)
     return np.concatenate(
         [
-            np.stack([height, _calmest(y), slow, np.abs(np.diff(y, axis=-1)).sum(-1) / 2, np.abs(y[..., 5:] - y[..., :-5]).max(-1), spindle, _burst(F, _rhythm)], -1),
+            np.stack(
+                [
+                    height,
+                    _calmest(y),
+                    slow,
+                    np.abs(np.diff(y, axis=-1)).sum(-1) / 2,
+                    np.abs(y[..., 5:] - y[..., :-5]).max(-1),
+                    spindle,
+                    _burst(F, _rhythm),
+                ],
+                -1,
+            ),
             np.sqrt(band),
             share,
-            np.stack([100 * _ratio(slow, height), 100 * _ratio(spindle, height), _f[_seen][top], np.take_along_axis(db, top[..., None], -1)[..., 0]], -1),
+            np.stack(
+                [
+                    100 * _ratio(slow, height),
+                    100 * _ratio(spindle, height),
+                    _f[_seen][top],
+                    np.take_along_axis(db, top[..., None], -1)[..., 0],
+                ],
+                -1,
+            ),
         ],
         -1,
     ).astype(np.float32)
@@ -131,7 +153,9 @@ def muscle(w: np.ndarray) -> np.ndarray:
     y = np.fft.irfft(np.fft.rfft(w, axis=-1) * _muscle, WINDOW, axis=-1)
     p = _power(w)
     lo, hi = p[..., (_f >= 16) & (_f <= 30)].sum(-1) / 2, p[..., (_f > 30) & (_f <= 45)].sum(-1) / 2
-    return np.stack([_height(y), _calmest(y), np.abs(np.diff(y, axis=-1)).sum(-1) / 2, np.sqrt(lo), np.sqrt(hi)], -1).astype(np.float32)
+    return np.stack(
+        [_height(y), _calmest(y), np.abs(np.diff(y, axis=-1)).sum(-1) / 2, np.sqrt(lo), np.sqrt(hi)], -1
+    ).astype(np.float32)
 
 
 def follow(eye: np.ndarray, front: np.ndarray) -> np.ndarray:

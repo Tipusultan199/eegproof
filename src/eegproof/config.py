@@ -39,7 +39,8 @@ class Config:
     smooth: list[float] = field(default_factory=lambda: [0.01, 0.03, 0.1, 0.3])
     card_steps: int = 300
     # further questions
-    curve: dict = field(default_factory=lambda: {10: 2, 30: 2, 100: 1, 300: 1})  # labelled nights -> how many random choices of them
+    # labelled nights -> how many random choices of them
+    curve: dict = field(default_factory=lambda: {10: 2, 30: 2, 100: 1, 300: 1})
     curve_minutes: float = 8
     attacked: int = 20  # nights per test for the attacks within the limits and the forged sheets
     disturbed: int = 40  # nights from Boston and from The Hague

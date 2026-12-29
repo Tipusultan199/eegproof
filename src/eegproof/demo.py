@@ -1,4 +1,6 @@
-"""The demo page: one HTML file with a real excerpt in which the ruler, the points card and the checker run in the browser."""
+"""The demo page: one HTML file with a real excerpt in which the ruler, the points card and the checker run in the
+browser.
+"""
 
 from __future__ import annotations
 
@@ -19,8 +21,10 @@ EPOCHS = 60  # half an hour
 
 
 def pick(proven: dict[str, float], stages: dict[str, np.ndarray], margin: int) -> tuple[str, int, int]:
-    """A rule instead of a choice: the test night whose share of proven answers is closest to the middle value of all test nights, and in it
-    the half hour in which the rarest of the five stages is as frequent as possible. Returns name, first epoch, number of epochs."""
+    """A rule instead of a choice: the test night whose share of proven answers is closest to the middle value of all
+    test nights, and in it the half hour in which the rarest of the five stages is as frequent as possible. Returns
+    name, first epoch, number of epochs.
+    """
     middle = float(np.median(list(proven.values())))
     name = min(sorted(proven), key=lambda n: abs(proven[n] - middle))
     y = stages[name]
@@ -42,7 +46,23 @@ def clip(data: Path, out: Path, names: list[str], y: list[np.ndarray], proven: l
     v = sheet.values(sheet.measure(x.astype(np.float32) * 0.1, r.channels), card.lines, base)
     with np.load(out / "raw" / "answers" / "reader 0" / "boston.npz") as z:
         reader = z[name][a:b].argmax(1)
-    np.savez_compressed(out / "demo_clip.npz", x=x, y=r.y[a:b], channels=np.array(r.channels), name=np.array(name), first=np.array(first - a), epochs=np.array(n), clock=np.array(a), reader=reader, readings=v, points=card.totals(v), lead=card.lead(v), known=card.known(v, sheet.nightly(night[0], card.known.night)), card=np.array(json.dumps(card.dump())), **{f"usual/{p}": u for p, u in base.items()})
+    np.savez_compressed(
+        out / "demo_clip.npz",
+        x=x,
+        y=r.y[a:b],
+        channels=np.array(r.channels),
+        name=np.array(name),
+        first=np.array(first - a),
+        epochs=np.array(n),
+        clock=np.array(a),
+        reader=reader,
+        readings=v,
+        points=card.totals(v),
+        lead=card.lead(v),
+        known=card.known(v, sheet.nightly(night[0], card.known.night)),
+        card=np.array(json.dumps(card.dump())),
+        **{f"usual/{p}": u for p, u in base.items()},
+    )
 
 
 def _packed(x: np.ndarray) -> str:
@@ -59,13 +79,43 @@ def build(source: Path, where: Path, note: str = "") -> dict:
     card = json.loads(str(d["card"]))
     lines = [checker.Value(*v) for v in card["lines"]]
     info = dict(
-        signals=_packed(d["x"]), samples=int(d["x"].shape[1]), channels=d["channels"].tolist(), stages=STAGES, expert=d["y"].tolist(), reader=d["reader"].tolist(), first=int(d["first"]), epochs=int(d["epochs"]),
-        clock=int(d["clock"]), name=str(d["name"]), card=card, texts=[str(v) for v in lines], units=[v.unit for v in lines], scales=[v.scale for v in lines], meaning=ruler.MEANING,
-        usual={k[6:]: [float(f"{u:.7g}") for u in v] for k, v in d.items() if k.startswith("usual/")}, places={k: list(v) for k, v in sheet.PLACES.items()}, measures={k: list(v) for k, v in sheet.MEASURES.items()},
-        reading=checker.READING, amplifier=checker.AMPLIFIER, silent=sheet.SILENT, loud=sorted(ruler.SCALES), note=note,
-        truth=dict(readings=[[float(f"{u:.6g}") for u in row] for row in d["readings"]], points=d["points"].tolist(), lead=d["lead"].tolist(), known=d["known"].tolist()),
-    )  # fmt: skip
+        signals=_packed(d["x"]),
+        samples=int(d["x"].shape[1]),
+        channels=d["channels"].tolist(),
+        stages=STAGES,
+        expert=d["y"].tolist(),
+        reader=d["reader"].tolist(),
+        first=int(d["first"]),
+        epochs=int(d["epochs"]),
+        clock=int(d["clock"]),
+        name=str(d["name"]),
+        card=card,
+        texts=[str(v) for v in lines],
+        units=[v.unit for v in lines],
+        scales=[v.scale for v in lines],
+        meaning=ruler.MEANING,
+        usual={k[6:]: [float(f"{u:.7g}") for u in v] for k, v in d.items() if k.startswith("usual/")},
+        places={k: list(v) for k, v in sheet.PLACES.items()},
+        measures={k: list(v) for k, v in sheet.MEASURES.items()},
+        reading=checker.READING,
+        amplifier=checker.AMPLIFIER,
+        silent=sheet.SILENT,
+        loud=sorted(ruler.SCALES),
+        note=note,
+        truth=dict(
+            readings=[[float(f"{u:.6g}") for u in row] for row in d["readings"]],
+            points=d["points"].tolist(),
+            lead=d["lead"].tolist(),
+            known=d["known"].tolist(),
+        ),
+    )
     page = files("eegproof").joinpath("page.html").read_text(encoding="utf-8")
     where.parent.mkdir(parents=True, exist_ok=True)
-    where.write_text(page.replace("/*DATA*/", "const D = " + json.dumps(info, separators=(",", ":")).replace("</", "<\\/") + ";"), encoding="utf-8", newline="\n")
-    return dict(page=str(where), megabytes=round(where.stat().st_size / 1e6, 2), epochs=info["epochs"], recording=info["name"])
+    where.write_text(
+        page.replace("/*DATA*/", "const D = " + json.dumps(info, separators=(",", ":")).replace("</", "<\\/") + ";"),
+        encoding="utf-8",
+        newline="\n",
+    )
+    return dict(
+        page=str(where), megabytes=round(where.stat().st_size / 1e6, 2), epochs=info["epochs"], recording=info["name"]
+    )

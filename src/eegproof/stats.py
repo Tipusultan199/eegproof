@@ -1,4 +1,7 @@
-"""Scores and honest error bars. People are the unit: all epochs of a person stay together when the uncertainty is worked out."""
+"""Scores and honest error bars.
+
+People are the unit: all epochs of a person stay together when the uncertainty is worked out.
+"""
 
 from __future__ import annotations
 
@@ -54,7 +57,10 @@ def score(people: list[str], tables: np.ndarray, which: int = 1, n: int = 10_000
     """One score with a 95 % interval over people."""
     per = summed(people, tables)
     times = draws(people, n)[1]
-    return dict(value=float(scores(per.sum(0))[which]), interval=interval(scores(np.einsum("np,pab->nab", times, per))[:, which]))
+    return dict(
+        value=float(scores(per.sum(0))[which]),
+        interval=interval(scores(np.einsum("np,pab->nab", times, per))[:, which]),
+    )
 
 
 def difference(people: list[str], a: np.ndarray, b: np.ndarray, which: int = 1, n: int = 10_000) -> dict:
@@ -62,7 +68,9 @@ def difference(people: list[str], a: np.ndarray, b: np.ndarray, which: int = 1, 
     A, B, times = summed(people, a), summed(people, b), draws(people, n)[1]
     d = scores(np.einsum("np,pab->nab", times, A))[:, which] - scores(np.einsum("np,pab->nab", times, B))[:, which]
     p = 2 * min((np.sum(d <= 0) + 1) / (n + 1), (np.sum(d >= 0) + 1) / (n + 1))
-    return dict(value=float(scores(A.sum(0))[which] - scores(B.sum(0))[which]), interval=interval(d), p=float(min(1, p)))
+    return dict(
+        value=float(scores(A.sum(0))[which] - scores(B.sum(0))[which]), interval=interval(d), p=float(min(1, p))
+    )
 
 
 def ratio(people: list[str], up: np.ndarray, down: np.ndarray, n: int = 10_000) -> dict:

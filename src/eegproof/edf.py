@@ -13,7 +13,9 @@ class Edf:
         table = raw[256 : 256 * (n + 1)]
 
         def column(start: int, width: int) -> list[str]:
-            return [table[start * n + i * width : start * n + (i + 1) * width].decode("latin-1").strip() for i in range(n)]
+            return [
+                table[start * n + i * width : start * n + (i + 1) * width].decode("latin-1").strip() for i in range(n)
+            ]
 
         self.labels, self.units = column(0, 16), column(96, 8)
         lo, hi, dlo, dhi = (np.array([float(v or 0) for v in column(s, 8)]) for s in (104, 112, 120, 128))
@@ -38,7 +40,9 @@ class Edf:
         """One channel in microvolts (channels in millivolts or volts are converted)."""
         i = self.labels.index(label)
         factor = {"mV": 1e3, "V": 1e6}.get(self.units[i], 1.0)
-        return ((self._blocks()[:, self.at[i] : self.at[i + 1]].reshape(-1) * self.gain[i] + self.offset[i]) * factor).astype(np.float32)
+        return (
+            (self._blocks()[:, self.at[i] : self.at[i + 1]].reshape(-1) * self.gain[i] + self.offset[i]) * factor
+        ).astype(np.float32)
 
     def notes(self) -> list[tuple[float, float, str]]:
         """EDF+ annotations: start (s), length (s), text."""
@@ -46,6 +50,8 @@ class Edf:
         for i, name in enumerate(self.labels):
             if name == "EDF Annotations":
                 text = self._blocks()[:, self.at[i] : self.at[i + 1]].tobytes().decode("utf-8", "replace")
-                for start, long, words in re.findall(r"([+-]\d+(?:\.\d*)?)(?:\x15(\d+(?:\.\d*)?))?\x14([^\x00]*)\x14\x00", text):
+                for start, long, words in re.findall(
+                    r"([+-]\d+(?:\.\d*)?)(?:\x15(\d+(?:\.\d*)?))?\x14([^\x00]*)\x14\x00", text
+                ):
                     out += [(float(start), float(long or 0), w) for w in words.split("\x14") if w]
         return out

@@ -1,8 +1,10 @@
-"""Does the proof point at the right place? When it says that a spindle speaks for stage N2, did an expert mark a spindle there?
+"""Does the proof point at the right place?
 
-The recordings are eight nights in which two experts marked every spindle in ten pieces of three minutes. The card looks for the strongest
-place itself (the two seconds with the largest reading). For the reader the most important two seconds are found by hiding every place in
-turn. Both are compared with a place picked at random in the same epoch.
+When it says that a spindle speaks for stage N2, did an expert mark a spindle there?
+
+The recordings are eight nights in which two experts marked every spindle in ten pieces of three minutes. The card looks
+for the strongest place itself (the two seconds with the largest reading). For the reader the most important two seconds
+are found by hiding every place in turn. Both are compared with a place picked at random in the same epoch.
 """
 
 from __future__ import annotations
@@ -20,7 +22,7 @@ N2 = 2
 
 
 def marked(r: Recording, who: str) -> np.ndarray:
-    """(seconds - 1,) True where the two seconds that start there contain the middle of a spindle marked by this expert."""
+    """(seconds - 1,) True where the two seconds that start there hold the middle of a spindle marked by this expert."""
     n = r.x.shape[1] // ruler.RATE - 1
     middle = r.extra[f"spindles_{who}"].mean(1)
     start = np.arange(n)[:, None]
@@ -35,7 +37,9 @@ def scored(r: Recording) -> np.ndarray:
 
 
 def named(v: np.ndarray, card: Card, epochs: np.ndarray) -> dict[int, str]:
-    """Epochs that the card calls N2 and where a spindle reading is among the six strongest reasons for it -> the measure of the strongest one."""
+    """Epochs that the card calls N2 and where a spindle reading is among the six strongest reasons for it
+    -> the measure of the strongest one.
+    """
     out = {}
     for e in epochs:
         why = reasons(v, int(e), card)
@@ -47,7 +51,9 @@ def named(v: np.ndarray, card: Card, epochs: np.ndarray) -> dict[int, str]:
 
 
 def hidden_one_by_one(j: Judge, r: Recording, channels: tuple[str, ...], epochs: np.ndarray, device: str) -> np.ndarray:
-    """(epochs, 29): how much the chance of N2 falls (in natural units of the odds) when the reader may not see the two seconds that start there."""
+    """(epochs, 29): how much the chance of N2 falls (in natural units of the odds) when the reader may not see the two
+    seconds that start there.
+    """
     from . import reader as R
 
     kind, area = R.places(channels, device)
@@ -85,7 +91,9 @@ def night(r: Recording, v: np.ndarray, card: Card, j: Judge, device: str) -> dic
     readings = ruler.brain(ruler.windows(r.volts()[0]))[inside]  # (epochs, 29, measures)
     why = named(v, card, epochs)
     names = list(ruler.BRAIN)
-    place = np.array([readings[i, :, names.index(why[int(e)])].argmax() if int(e) in why else -1 for i, e in enumerate(epochs)])
+    place = np.array(
+        [readings[i, :, names.index(why[int(e)])].argmax() if int(e) in why else -1 for i, e in enumerate(epochs)]
+    )
     return dict(
         epochs=epochs,
         card_points_at=place,
@@ -98,7 +106,10 @@ def night(r: Recording, v: np.ndarray, card: Card, j: Judge, device: str) -> dic
 
 
 def summary(nights: list[dict[str, np.ndarray]]) -> dict:
-    """Hit rates: the place is right when at least one expert (or both) marked a spindle there. Intervals over the eight nights."""
+    """Hit rates: the place is right when at least one expert (or both) marked a spindle there.
+
+    Intervals over the eight nights.
+    """
     from .stats import area, ratio
 
     people, out = [str(i) for i in range(len(nights))], {}
@@ -112,10 +123,20 @@ def summary(nights: list[dict[str, np.ndarray]]) -> dict:
             hits["reader"].append(there[rows, d["reader_points_at"][rows]].sum())
             hits["chance"].append(there[rows].mean(1).sum())
             hits["epochs"].append(len(rows))
-        out[name] = {k: ratio(people, hits[k], hits["epochs"]) for k in ("card", "reader", "chance")} | dict(epochs=int(sum(hits["epochs"])))
-    pick = lambda k: np.concatenate([d[k].ravel() for d in nights])  # noqa: E731
+        out[name] = {k: ratio(people, hits[k], hits["epochs"]) for k in ("card", "reader", "chance")} | dict(
+            epochs=int(sum(hits["epochs"]))
+        )
+    pick = lambda k: np.concatenate([d[k].ravel() for d in nights])
     truth = np.concatenate([d["marks"].any(0).ravel() for d in nights])
-    out["area under the curve"] = {"spindle reading in microvolts": area(pick("spindle"), truth), "spindle share of the height": area(pick("spindle_part"), truth), "reader, hiding each place": area(pick("reader_drop"), truth)}
+    out["area under the curve"] = {
+        "spindle reading in microvolts": area(pick("spindle"), truth),
+        "spindle share of the height": area(pick("spindle_part"), truth),
+        "reader, hiding each place": area(pick("reader_drop"), truth),
+    }
     a, b = (np.concatenate([d["marks"][i].ravel() for d in nights]) for i in (0, 1))
-    out["experts"] = dict(places=int(len(truth)), marked=float(truth.mean()), second_marks_what_first_marks=float(b[a].mean()) if a.any() else np.nan)
+    out["experts"] = dict(
+        places=int(len(truth)),
+        marked=float(truth.mean()),
+        second_marks_what_first_marks=float(b[a].mean()) if a.any() else np.nan,
+    )
     return out

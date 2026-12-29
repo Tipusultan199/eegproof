@@ -15,7 +15,10 @@ AGENT = {"User-Agent": "research-script/1.0"}
 
 
 def _ask(url: str, part: tuple[int, int] | None, use: Callable, tries: int = 7):
-    """Opens an address (or only the bytes ``part`` of it) and gives the answer to ``use``. Several attempts, with longer and longer pauses."""
+    """Opens an address (or only the bytes ``part`` of it) and gives the answer to ``use``.
+
+    Several attempts, with longer and longer pauses.
+    """
     headers = AGENT | ({"Range": f"bytes={part[0]}-{part[1]}"} if part else {})
     for attempt in range(tries):
         try:

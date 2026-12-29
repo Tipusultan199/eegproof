@@ -1,7 +1,8 @@
-"""The open datasets: where they are and how each one becomes a Recording (microvolts, 100 Hz, one label per 30 seconds).
+"""The open datasets: where they are and how each one becomes a Recording (microvolts, 100 Hz, one label per 30
+seconds).
 
-Every source is a class with ``items()``, the list of its recordings, and ``read(item)``. No account or signed agreement is needed for
-any of them. ``root`` is a web address, or a folder with the same files (the tests use that).
+Every source is a class with ``items()``, the list of its recordings, and ``read(item)``. No account or signed agreement
+is needed for any of them. ``root`` is a web address, or a folder with the same files (the tests use that).
 """
 
 from __future__ import annotations
@@ -50,15 +51,30 @@ class Source:
 
 
 class Challenge(Source):
-    """Massachusetts General Hospital: nights of people examined for sleep disorders. 994 with sleep stages, 989 without."""
+    """Massachusetts General Hospital: nights of people examined for sleep disorders. 994 with sleep stages, 989
+    without.
+    """
 
     name, title = "challenge", "PhysioNet/CinC Challenge 2018 (Boston, USA)"
     root = f"{PHYSIONET}/challenge-2018/1.0.0"
     licence, link = "ODC-BY 1.0", "https://physionet.org/content/challenge-2018/1.0.0/"
-    wanted = {"F3": "F3-M2", "F4": "F4-M1", "C3": "C3-M2", "C4": "C4-M1", "O1": "O1-M2", "O2": "O2-M1", "E1": "E1-M2", "chin": "Chin1-Chin2"}
+    wanted = {
+        "F3": "F3-M2",
+        "F4": "F4-M1",
+        "C3": "C3-M2",
+        "C4": "C4-M1",
+        "O1": "O1-M2",
+        "O2": "O2-M1",
+        "E1": "E1-M2",
+        "chin": "Chin1-Chin2",
+    }
 
     def items(self) -> list[str]:
-        return [f"{part}/{r.strip('/').split('/')[0]}" for part in ("training", "test") for r in fetch(f"{self.root}/{part}/RECORDS").decode().split()]
+        return [
+            f"{part}/{r.strip('/').split('/')[0]}"
+            for part in ("training", "test")
+            for r in fetch(f"{self.root}/{part}/RECORDS").decode().split()
+        ]
 
     @staticmethod
     def notes(raw: bytes) -> list[tuple[int, str]]:
@@ -105,7 +121,14 @@ class Haaglanden(Source):
     name, title = "hmc", "HMC Sleep Staging Database (The Hague, Netherlands)"
     root = f"{PHYSIONET}/hmc-sleep-staging/1.1"
     licence, link = "CC BY 4.0", "https://physionet.org/content/hmc-sleep-staging/1.1/"
-    wanted = {"F4": "EEG F4-M1", "C3": "EEG C3-M2", "C4": "EEG C4-M1", "O2": "EEG O2-M1", "E1": "EOG E1-M2", "chin": "EMG chin"}
+    wanted = {
+        "F4": "EEG F4-M1",
+        "C3": "EEG C3-M2",
+        "C4": "EEG C4-M1",
+        "O2": "EEG O2-M1",
+        "E1": "EOG E1-M2",
+        "chin": "EMG chin",
+    }
 
     def items(self) -> list[str]:
         return [r.split("/")[-1][:-4] for r in fetch(f"{self.root}/RECORDS").decode().split()]
@@ -114,7 +137,10 @@ class Haaglanden(Source):
         e = Edf(fetch(f"{self.root}/recordings/{item}.edf"))
         x = np.stack([pack(to_100hz(e.signal(w), e.rate(w))) for w in self.wanted.values()])
         code, spans = {f"Sleep stage {s}": i for i, s in enumerate(STAGES)}, []
-        for row in csv.reader(io.StringIO(fetch(f"{self.root}/recordings/{item}_sleepscoring.txt").decode("utf-8-sig")), skipinitialspace=True):
+        for row in csv.reader(
+            io.StringIO(fetch(f"{self.root}/recordings/{item}_sleepscoring.txt").decode("utf-8-sig")),
+            skipinitialspace=True,
+        ):
             if len(row) > 4 and row[4].strip() in code:
                 spans.append((float(row[2]), float(row[2]) + float(row[3]), code[row[4].strip()]))
         return [Recording(item, item, tuple(self.wanted), x, _epochs(x.shape[1] / RATE, spans))]
@@ -126,7 +152,15 @@ class Bitbrain(Source):
     name, title = "boas", "BOAS (Zaragoza, Spain)"
     root = "https://s3.amazonaws.com/openneuro.org/ds005555"
     licence, link = "CC0", "https://openneuro.org/datasets/ds005555"
-    lab = {"F3": "PSG_F3", "F4": "PSG_F4", "C3": "PSG_C3", "C4": "PSG_C4", "O1": "PSG_O1", "O2": "PSG_O2", "chin": "PSG_EMG"}
+    lab = {
+        "F3": "PSG_F3",
+        "F4": "PSG_F4",
+        "C3": "PSG_C3",
+        "C4": "PSG_C4",
+        "O1": "PSG_O1",
+        "O2": "PSG_O2",
+        "chin": "PSG_EMG",
+    }
     band = {"AF7": "HB_1", "AF8": "HB_2"}
 
     @cached_property
@@ -142,17 +176,28 @@ class Bitbrain(Source):
         for kind, wanted in (("psg", self.lab), ("headband", self.band)):
             e = Edf(fetch(f"{where}{kind}_eeg.edf"))
             x = np.stack([pack(to_100hz(e.signal(w), e.rate(w))) for w in wanted.values()])
-            spans = [(float(r["onset"]), float(r["onset"]) + float(r["duration"]), int(float(r["stage_hum"]))) for r in rows if r["stage_hum"] in ("0", "1", "2", "3", "4")]
-            out.append(Recording(f"{item}_{kind}", f"p{self.people[item]}", tuple(wanted), x, _epochs(x.shape[1] / RATE, spans)))
+            spans = [
+                (float(r["onset"]), float(r["onset"]) + float(r["duration"]), int(float(r["stage_hum"])))
+                for r in rows
+                if r["stage_hum"] in ("0", "1", "2", "3", "4")
+            ]
+            out.append(
+                Recording(
+                    f"{item}_{kind}", f"p{self.people[item]}", tuple(wanted), x, _epochs(x.shape[1] / RATE, spans)
+                )
+            )
         return out
 
 
 class Dreem(Source):
-    """Dreem Open Datasets: 25 healthy sleepers and 55 people with sleep apnea; every night was scored by five experts."""
+    """Dreem Open Datasets: 25 healthy sleepers and 55 people with sleep apnea. Five experts scored every night."""
 
     name, title = "dod", "Dreem Open Datasets (France and USA)"
     root = f"{ZENODO}/15900394/files"
-    marks = "https://codeload.github.com/Dreem-Organization/dreem-learning-evaluation/tar.gz/1e4c142d84634b60898845243b01b81d7eb4acec"
+    marks = (
+        "https://codeload.github.com/Dreem-Organization/dreem-learning-evaluation/tar.gz/"
+        "1e4c142d84634b60898845243b01b81d7eb4acec"
+    )
     licence, link, connections = "MIT", "https://zenodo.org/records/15900394", 12
     # what each electrode against the ear is made of, in the order of preference: (first channel, sign, second channel)
     made_of = {
@@ -192,7 +237,9 @@ class Dreem(Source):
         part, name = item.split("/")
         with h5py.File(io.BytesIO(member(self._url(part), self._members[part][item + ".h5"], self.connections))) as f:
             there = {f"{k}": g for g in ("eeg", "emg") for k in f["signals"][g]}
-            get = lambda k: to_100hz(f["signals"][there[k]][k][:], 250)  # noqa: E731  (the numbers are microvolts, although the file says mV)
+            get = lambda k: to_100hz(
+                f["signals"][there[k]][k][:], 250
+            )  # (the numbers are microvolts, although the file says mV)
             x = {}
             for place, ways in self.made_of.items():
                 way = next((w for w in ways if set(w[::2]) <= set(there)), None)
@@ -208,7 +255,9 @@ class Dreem(Source):
 
 
 class SleepEdf(Source):
-    """The best known open set: 153 nights of 78 healthy people from 1987 to 1991, recorded on tape between two head electrodes."""
+    """The best known open set: 153 nights of 78 healthy people from 1987 to 1991, recorded on tape between two head
+    electrodes.
+    """
 
     name, title = "sleepedf", "Sleep-EDF Expanded, cassette part (Leiden, Netherlands)"
     root = f"{PHYSIONET}/sleep-edfx/1.0.0"
@@ -218,24 +267,43 @@ class SleepEdf(Source):
     @cached_property
     def _files(self) -> list[str]:
         rows = [r.split() for r in fetch(f"{self.root}/SHA256SUMS.txt").decode().splitlines()]
-        return sorted(r[1].split("/")[-1] for r in rows if len(r) == 2 and r[1].startswith("sleep-cassette/") and r[1].endswith(".edf"))
+        return sorted(
+            r[1].split("/")[-1]
+            for r in rows
+            if len(r) == 2 and r[1].startswith("sleep-cassette/") and r[1].endswith(".edf")
+        )
 
     def items(self) -> list[str]:
         return [f[:-8] for f in self._files if f.endswith("-PSG.edf")]
 
     def read(self, item: str) -> list[Recording]:
         e = Edf(fetch(f"{self.root}/sleep-cassette/{item}-PSG.edf"))
-        marks = Edf(fetch(f"{self.root}/sleep-cassette/" + next(f for f in self._files if f.startswith(item[:6]) and "Hypnogram" in f))).notes()
-        code = {"Sleep stage W": 0, "Sleep stage 1": 1, "Sleep stage 2": 2, "Sleep stage 3": 3, "Sleep stage 4": 3, "Sleep stage R": 4}
+        marks = Edf(
+            fetch(
+                f"{self.root}/sleep-cassette/"
+                + next(f for f in self._files if f.startswith(item[:6]) and "Hypnogram" in f)
+            )
+        ).notes()
+        code = {
+            "Sleep stage W": 0,
+            "Sleep stage 1": 1,
+            "Sleep stage 2": 2,
+            "Sleep stage 3": 3,
+            "Sleep stage 4": 3,
+            "Sleep stage R": 4,
+        }
         x = np.stack([pack(to_100hz(e.signal(w), e.rate(w))) for w in self.wanted.values()])
         y = _epochs(x.shape[1] / RATE, [(t, t + long, code[s]) for t, long, s in marks if s in code])
-        asleep = np.flatnonzero(y > 0)  # these tapes run for 20 hours: the night plus half an hour on each side is kept, as is usual
+        # these tapes run for 20 hours: the night plus half an hour on each side is kept, as is usual
+        asleep = np.flatnonzero(y > 0)
         a, b = max(0, asleep[0] - 60), min(len(y), asleep[-1] + 61)
         return [Recording(item, item[:5], tuple(self.wanted), x[:, a * 30 * RATE : b * 30 * RATE], y[a:b])]
 
 
 class Headband(Source):
-    """prefSLEEP-8: eight nights at home with a headband; two experts marked every sleep spindle in ten pieces of three minutes."""
+    """prefSLEEP-8: eight nights at home with a headband; two experts marked every sleep spindle in ten pieces of three
+    minutes.
+    """
 
     name, title = "prefsleep", "prefSLEEP-8 (home recordings)"
     root = f"{ZENODO}/22975566/files/prefSLEEP-8_v1_3.zip/content"
@@ -253,17 +321,42 @@ class Headband(Source):
 
     def read(self, item: str) -> list[Recording]:
         e, rate = Edf(self._get(f"eeg/{item}.edf")), 256
-        scored = next(r["scored_channel_label"] for r in _table(self._get("metadata/recordings.csv")) if r["recording_id"] == item)
+        scored = next(
+            r["scored_channel_label"] for r in _table(self._get("metadata/recordings.csv")) if r["recording_id"] == item
+        )
         code = {"0": 0, "1": 1, "2": 2, "3": 3, "5": 4}
-        spans = [(30.0 * (int(r["epoch"]) - 1), 30.0 * int(r["epoch"]), code[r["sleep_stage"]]) for r in _table(self._get(f"annotations/sleep_stages/{item}_sleep_stages.csv")) if r["sleep_stage"] in code]
+        spans = [
+            (30.0 * (int(r["epoch"]) - 1), 30.0 * int(r["epoch"]), code[r["sleep_stage"]])
+            for r in _table(self._get(f"annotations/sleep_stages/{item}_sleep_stages.csv"))
+            if r["sleep_stage"] in code
+        ]
         x = pack(to_100hz(e.signal(scored), e.rate(scored)))[None]  # only the channel that the experts looked at
-        seconds = lambda rows: np.array([[(int(r["start_sample"]) - 1) / rate, int(r["end_sample"]) / rate] for r in rows], np.float64).reshape(-1, 2)  # noqa: E731
-        spindles = {f"spindles_{who}": seconds(_table(self._get(f"annotations/spindles/events/{item}_spindles_{who}.csv"))) for who in ("at", "js")}
-        return [Recording(item, item, ("AF7",), x, _epochs(x.shape[1] / RATE, spans), {"pieces": seconds(_table(self._get(f"annotations/spindles/n2_segments/{item}_n2_segments.csv"))), **spindles})]
+        seconds = lambda rows: np.array(
+            [[(int(r["start_sample"]) - 1) / rate, int(r["end_sample"]) / rate] for r in rows], np.float64
+        ).reshape(-1, 2)
+        spindles = {
+            f"spindles_{who}": seconds(_table(self._get(f"annotations/spindles/events/{item}_spindles_{who}.csv")))
+            for who in ("at", "js")
+        }
+        return [
+            Recording(
+                item,
+                item,
+                ("AF7",),
+                x,
+                _epochs(x.shape[1] / RATE, spans),
+                {
+                    "pieces": seconds(_table(self._get(f"annotations/spindles/n2_segments/{item}_n2_segments.csv"))),
+                    **spindles,
+                },
+            )
+        ]
 
 
 class Newborn(Source):
-    """Cork University Maternity Hospital: 169 hours of 53 newborns after a lack of oxygen, graded from 1 (normal or mild) to 4 (inactive)."""
+    """Cork University Maternity Hospital: 169 hours of 53 newborns after a lack of oxygen, graded from 1 (normal or
+    mild) to 4 (inactive).
+    """
 
     name, title = "newborn", "Neonatal EEG graded for background abnormalities (Cork, Ireland)"
     root = f"{ZENODO}/7477575/files"
@@ -291,7 +384,10 @@ class Newborn(Source):
 
 
 class Arithmetic(Source):
-    """EEGMAT: 36 people at rest and while they subtract numbers in their head. One of the tests in the BrainCodes paper."""
+    """EEGMAT: 36 people at rest and while they subtract numbers in their head.
+
+    One of the tests in the BrainCodes paper.
+    """
 
     name, title = "eegmat", "EEG During Mental Arithmetic Tasks (Kyiv, Ukraine)"
     root = f"{PHYSIONET}/eegmat/1.0.0"

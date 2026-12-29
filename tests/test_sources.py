@@ -1,4 +1,6 @@
-"""Every dataset in its original file format, made up in small: does it arrive as microvolts at 100 Hz with the right labels?"""
+"""Every dataset in its original file format, made up in small: does it arrive as microvolts at 100 Hz with the right
+labels?
+"""
 
 import io
 import zipfile
@@ -34,7 +36,8 @@ CHANNELS = {
     "sleepedf": [("Fpz", "Oz")],
     "prefsleep": [("AF7",)],
     "newborn": [("F3", "F4", "C3", "C4", "O1", "O2", "T3", "T4", "Cz")],
-    "dod": [("F3", "F4", "C3", "O1", "O2", "chin"), ("F3", "F4", "C3", "C4", "O1", "O2", "chin")],  # healthy sleepers, sleep apnea
+    # healthy sleepers, sleep apnea
+    "dod": [("F3", "F4", "C3", "O1", "O2", "chin"), ("F3", "F4", "C3", "C4", "O1", "O2", "chin")],
 }
 
 
@@ -112,7 +115,14 @@ def test_resampling_keeps_what_matters(rate):
 def test_storage(tmp_path):
     x = np.array([[0.04, -3.26, 9000, -9000] * 2000])
     assert pack(x)[0, :4].tolist() == [0, -33, 32767, -32767]
-    r = Recording("n", "p", ("F3", "C3", "F4", "C4", "O1", "O2"), np.arange(6 * 6000, dtype=np.int16).reshape(6, -1), np.zeros(2, np.int8), {"more": np.ones(3)})
+    r = Recording(
+        "n",
+        "p",
+        ("F3", "C3", "F4", "C4", "O1", "O2"),
+        np.arange(6 * 6000, dtype=np.int16).reshape(6, -1),
+        np.zeros(2, np.int8),
+        {"more": np.ones(3)},
+    )
     r.save(tmp_path)
     again = Recording.load(tmp_path / "n.npz")
     assert (again.name, again.person, again.channels) == ("n", "p", r.channels)
@@ -136,7 +146,11 @@ def test_dead_channels():
 def test_one_file_out_of_an_archive_on_a_server(tmp_path):
     rng, raw = np.random.default_rng(0), {}
     with zipfile.ZipFile(tmp_path / "a.zip", "w") as z:
-        for name, how in (("one.bin", zipfile.ZIP_DEFLATED), ("two.bin", zipfile.ZIP_STORED), ("empty/", zipfile.ZIP_STORED)):
+        for name, how in (
+            ("one.bin", zipfile.ZIP_DEFLATED),
+            ("two.bin", zipfile.ZIP_STORED),
+            ("empty/", zipfile.ZIP_STORED),
+        ):
             raw[name] = b"" if name == "empty/" else rng.integers(0, 9, 300_000, np.uint8).tobytes()
             z.writestr(name, raw[name], how)
     url = str(tmp_path / "a.zip")
@@ -158,7 +172,9 @@ def test_an_unreliable_server(tmp_path, monkeypatch):
 
     class Answer(BaseHTTPRequestHandler):
         def do_GET(self):
-            a, b = (int(v) for v in self.headers["Range"][6:].split("-")) if "Range" in self.headers else (0, len(raw) - 1)
+            a, b = (
+                (int(v) for v in self.headers["Range"][6:].split("-")) if "Range" in self.headers else (0, len(raw) - 1)
+            )
             what = trouble.pop(0) if trouble else "fine"
             if what == "busy":
                 self.send_response(429)
@@ -248,7 +264,10 @@ def test_a_few_unreadable_files_do_not_stop_the_study(tmp_path, monkeypatch, bro
     else:
         prepare.fetch("some", tmp_path)
         assert len(prepare.names(tmp_path, "some")) == 48
-        assert (tmp_path / "some" / "left_out.txt").read_text().splitlines() == ["n00: KeyError 'EMG'", "n01: KeyError 'EMG'"]
+        assert (tmp_path / "some" / "left_out.txt").read_text().splitlines() == [
+            "n00: KeyError 'EMG'",
+            "n01: KeyError 'EMG'",
+        ]
 
 
 def one_second(item):
@@ -315,7 +334,9 @@ def test_a_recording_counts_once(tmp_path):
         (tmp_path / source).mkdir()
         (tmp_path / source / "complete.txt").touch()
     (tmp_path / "hmc" / "done.txt").write_text("SN1\tSN1\nSN2\tSN2\nSN1\tSN1\n")
-    (tmp_path / "challenge" / "done.txt").write_text("test/te1\tte1\ntest/te1\tte1\ntraining/tr1\ttr1\ntraining/tr1\ttr1\n")
+    (tmp_path / "challenge" / "done.txt").write_text(
+        "test/te1\tte1\ntest/te1\tte1\ntraining/tr1\ttr1\ntraining/tr1\ttr1\n"
+    )
     assert prepare.names(tmp_path, "hmc") == ["SN1", "SN2"]
     assert prepare.split(tmp_path, 0, 0) == dict(test=[], check=[], train=["tr1"], unlabelled=["te1"])
 
@@ -338,7 +359,9 @@ def test_the_check_asks_only_servers_that_are_needed(tmp_path, monkeypatch, caps
     assert {f"ok  {n} answers" for n in ("PhysioNet", "OpenNeuro", "Zenodo", "GitHub")} <= set(said())
     down |= {"zenodo"}
     rows = said()
-    assert any(r.startswith("--  Zenodo does not answer right now") for r in rows) and not any("no server answers" in r for r in rows)
+    assert any(r.startswith("--  Zenodo does not answer right now") for r in rows) and not any(
+        "no server answers" in r for r in rows
+    )
     down |= {"amazonaws", "github"}
     assert any(r.startswith("NO  no server answers") for r in said())
     for s in SOURCES:

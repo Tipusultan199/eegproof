@@ -3,7 +3,9 @@ import pytest
 
 from eegproof import card, sheet
 
-LINES = [sheet.Value("front", m, "mean") for m in ("slow", "spindle", "beta share", "peak")] + [sheet.Value("front", m, "max") for m in ("slow", "spindle", "beta share", "peak")]
+LINES = [sheet.Value("front", m, "mean") for m in ("slow", "spindle", "beta share", "peak")] + [
+    sheet.Value("front", m, "max") for m in ("slow", "spindle", "beta share", "peak")
+]
 ANSWERS = ("W", "N2", "N3")
 
 
@@ -46,7 +48,9 @@ def test_a_card_is_learned_from_labels(data):
 
 def test_a_card_is_learned_from_a_teachers_opinion(data):
     tables, labels = data
-    soft = [np.where(y[:, None] < 0, 1 / 3, 0.9 * (np.arange(3) == y[:, None]) + 0.05).astype(np.float32) for y in labels]
+    soft = [
+        np.where(y[:, None] < 0, 1 / 3, 0.9 * (np.arange(3) == y[:, None]) + 0.05).astype(np.float32) for y in labels
+    ]
     c = card.fit(tables[:16], soft[:16], LINES, ANSWERS, keep=8, steps_=120)
     assert right(c, tables[16:], labels[16:], list(range(8))) > 0.93
 
@@ -69,7 +73,11 @@ def sheet_values():
 
 
 def test_cards_without_microvolts_do_not_look_at_them():
-    ratios = [sheet.Value("front", "beta share", "mean"), sheet.Value("front", "slow", "mean", True), sheet.Value("chin", "tone", "mean", True)]
+    ratios = [
+        sheet.Value("front", "beta share", "mean"),
+        sheet.Value("front", "slow", "mean", True),
+        sheet.Value("chin", "tone", "mean", True),
+    ]
     assert {m for _, m in card.night_values(ratios)} & {"height", "slow"} == set()
     assert ("front", "height") in card.night_values(LINES)
     assert {p for p, _ in card.night_values(ratios)} == {"front"}

@@ -10,24 +10,37 @@ from . import ruler
 
 EPOCH = 30  # seconds
 SILENT = 0.5  # microvolts: a window that is flatter than this has recorded nothing
-PLACES = {"front": ("F3", "F4", "AF7", "AF8", "Fpz"), "middle": ("C3", "C4"), "back": ("O1", "O2", "Oz"), "eye": ("E1",), "chin": ("chin",)}
+PLACES = {
+    "front": ("F3", "F4", "AF7", "AF8", "Fpz"),
+    "middle": ("C3", "C4"),
+    "back": ("O1", "O2", "Oz"),
+    "eye": ("E1",),
+    "chin": ("chin",),
+}
 STATS = {"mean": "average", "max": "largest", "min": "smallest"}
-MEASURES = {p: tuple(ruler.MUSCLE if p == "chin" else ruler.BRAIN) for p in PLACES} | {"eyes and front": tuple(ruler.FOLLOW)}
+MEASURES = {p: tuple(ruler.MUSCLE if p == "chin" else ruler.BRAIN) for p in PLACES} | {
+    "eyes and front": tuple(ruler.FOLLOW)
+}
 
 
 def by_epoch(m: np.ndarray, epochs: int) -> np.ndarray:
-    """(channels, windows, ...) -> (channels, epochs, 29, ...): only the windows that lie completely inside the 30 seconds."""
+    """(channels, windows, ...)
+    -> (channels, epochs, 29, ...): only the windows that lie completely inside the 30 seconds.
+    """
     return m[:, np.arange(epochs)[:, None] * EPOCH + np.arange(EPOCH - 1)]
 
 
 def three(m: np.ndarray, there: np.ndarray) -> np.ndarray:
-    """(channels, epochs, 29, measures) -> (epochs, measures, 3): average, largest and smallest value of the windows, averaged over the electrodes.
+    """(channels, epochs, 29, measures)
+    -> (epochs, measures, 3): average, largest and smallest value of the windows, averaged over the electrodes.
 
-    ``there`` (channels, epochs, 29) says where something was recorded. Other windows do not count, and an electrode without any such
-    window in an epoch is left out of its average. If no electrode is left, all values are 0.
+    ``there`` (channels, epochs, 29) says where something was recorded. Other windows do not count, and an electrode
+    without any such window in an epoch is left out of its average. If no electrode is left, all values are 0.
     """
     w, n = there[..., None], there.sum(2)[..., None]
-    rows = np.stack([np.where(w, m, 0).sum(2) / np.maximum(n, 1), np.where(w, m, -np.inf).max(2), np.where(w, m, np.inf).min(2)], -1)
+    rows = np.stack(
+        [np.where(w, m, 0).sum(2) / np.maximum(n, 1), np.where(w, m, -np.inf).max(2), np.where(w, m, np.inf).min(2)], -1
+    )
     use = (n > 0)[..., None]
     return (np.where(use, rows, 0).sum(0, dtype=np.float64) / np.maximum(use.sum(0), 1)).astype(np.float32)
 
@@ -38,7 +51,9 @@ def _in_parts(tool, *w: np.ndarray, size: int = 1024) -> np.ndarray:
 
 
 def measure(x: np.ndarray, channels: tuple[str, ...]) -> dict[str, np.ndarray]:
-    """Whole recording (channels, samples) in microvolts at 100 Hz -> one table (epochs, measures, 3) for every place that has an electrode."""
+    """Whole recording (channels, samples) in microvolts at 100 Hz
+    -> one table (epochs, measures, 3) for every place that has an electrode.
+    """
     n = x.shape[1] // (EPOCH * ruler.RATE)
     w = dict(zip(channels, ruler.windows(np.asarray(x[:, : n * EPOCH * ruler.RATE], np.float32))))
     out, there = {}, {}
@@ -49,7 +64,9 @@ def measure(x: np.ndarray, channels: tuple[str, ...]) -> dict[str, np.ndarray]:
             there[place] = m[..., 0] >= SILENT  # the first measure is the height
             out[place] = three(m, there[place])
     if "front" in out and "E1" in w:
-        front = np.mean([x[channels.index(c), : n * EPOCH * ruler.RATE] for c in PLACES["front"] if c in w], 0, np.float32)
+        front = np.mean(
+            [x[channels.index(c), : n * EPOCH * ruler.RATE] for c in PLACES["front"] if c in w], 0, np.float32
+        )
         r = by_epoch(_in_parts(ruler.follow, w["E1"], ruler.windows(front))[None, :, None], n)
         out["eyes and front"] = three(r, there["eye"] & there["front"].any(0, keepdims=True))
     return out
@@ -76,10 +93,16 @@ class Value:
 
     @property
     def unit(self) -> str:
-        return "× usual" if self.usual else {"uV": "µV", "uV/s": "µV/s"}.get(ruler.UNIT[self.measure], ruler.UNIT[self.measure])
+        return (
+            "× usual"
+            if self.usual
+            else {"uV": "µV", "uV/s": "µV/s"}.get(ruler.UNIT[self.measure], ruler.UNIT[self.measure])
+        )
 
     def __str__(self) -> str:
-        return f"{STATS[self.stat]} {ruler.LABEL[self.measure]}" + ("" if self.place in ("chin", "eyes and front") else f", {self.place}")
+        return f"{STATS[self.stat]} {ruler.LABEL[self.measure]}" + (
+            "" if self.place in ("chin", "eyes and front") else f", {self.place}"
+        )
 
     def dump(self) -> list:
         return [self.place, self.measure, self.stat, self.usual]
@@ -101,7 +124,10 @@ def lines(places: tuple[str, ...] = tuple(PLACES), usual: bool = True, absolute:
 
 
 def usual(table: np.ndarray, place: str) -> np.ndarray:
-    """What is usual in this night: the middle value of all epochs with a signal. For the chin: the calmest tenth, because muscle tone is judged against it."""
+    """What is usual in this night: the middle value of all epochs with a signal.
+
+    For the chin: the calmest tenth, because muscle tone is judged against it.
+    """
     rows = table[table[:, 0, 0] >= SILENT, :, 0]
     return np.percentile(rows, 10 if place == "chin" else 50, axis=0) if len(rows) else np.zeros(table.shape[1])
 
@@ -113,7 +139,10 @@ def nightly(night: dict[str, np.ndarray], wanted: list[tuple[str, str]]) -> np.n
 
 
 def values(night: dict[str, np.ndarray], wanted: list[Value], base: dict[str, np.ndarray] | None = None) -> np.ndarray:
-    """(epochs, lines) for the wanted lines. ``base``: what is usual, if it is already known from the whole night and this is only a part."""
+    """(epochs, lines) for the wanted lines.
+
+    ``base``: what is usual, if it is already known from the whole night and this is only a part.
+    """
     base = base or {p: usual(t, p) for p, t in night.items() if p in PLACES}
     out = []
     for v in wanted:

@@ -1,7 +1,10 @@
-"""The reader: a transformer for sleep recordings with any set of electrodes. It is first trained without labels, to fill in hidden pieces.
+"""The reader: a transformer for sleep recordings with any set of electrodes.
 
-Two seconds of one channel (a new piece starts every second) become 438 numbers in physical units: power at 0.5-20 Hz, power in seven
-half-second pieces, the shape of the slow waves, and how the powers differ from what is usual for this channel in this recording.
+It is first trained without labels, to fill in hidden pieces.
+
+Two seconds of one channel (a new piece starts every second) become 438 numbers in physical units: power at 0.5-20 Hz,
+power in seven half-second pieces, the shape of the slow waves, and how the powers differ from what is usual for this
+channel in this recording.
 """
 
 from __future__ import annotations
@@ -18,7 +21,20 @@ POWERS = LOW + SHORT
 INPUTS = 2 * POWERS + SHAPE
 KIND = {"brain": 0, "eye": 1, "muscle": 2}
 # electrode -> (kind of signal, area of the head)
-PLACE = {"F3": (0, 0), "F4": (0, 0), "AF7": (0, 0), "AF8": (0, 0), "Fpz": (0, 0), "C3": (0, 1), "C4": (0, 1), "O1": (0, 2), "O2": (0, 2), "Oz": (0, 2), "E1": (1, 3), "chin": (2, 4)}
+PLACE = {
+    "F3": (0, 0),
+    "F4": (0, 0),
+    "AF7": (0, 0),
+    "AF8": (0, 0),
+    "Fpz": (0, 0),
+    "C3": (0, 1),
+    "C4": (0, 1),
+    "O1": (0, 2),
+    "O2": (0, 2),
+    "Oz": (0, 2),
+    "E1": (1, 3),
+    "chin": (2, 4),
+}
 
 
 @dataclass
@@ -35,10 +51,11 @@ def cut(x: torch.Tensor) -> torch.Tensor:
 
 
 def look(w: torch.Tensor, muscle: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-    """(channels, ..., 200) microvolts -> powers (channels, ..., 194) as logarithms, and slow wave form (channels, ..., 50).
+    """(channels, ..., 200) microvolts
+    -> powers (channels, ..., 194) as logarithms, and slow wave form (channels, ..., 50).
 
-    Brain and eye channels keep 0.5-30 Hz and muscle channels 10-45 Hz, like the ruler, because every laboratory records these ranges.
-    ``muscle`` says for every channel (first axis) which of the two it is.
+    Brain and eye channels keep 0.5-30 Hz and muscle channels 10-45 Hz, like the ruler, because every laboratory records
+    these ranges. ``muscle`` says for every channel (first axis) which of the two it is.
     """
     t = torch.arange(WINDOW, device=w.device, dtype=w.dtype) - (WINDOW - 1) / 2
     w = w - w.mean(-1, keepdim=True)
@@ -46,7 +63,9 @@ def look(w: torch.Tensor, muscle: torch.Tensor) -> tuple[torch.Tensor, torch.Ten
     long, short = torch.hann_window(WINDOW, False, device=w.device), torch.hann_window(50, False, device=w.device)
     whole = torch.fft.rfft(w, dim=-1)
     low = torch.fft.rfft(w * long, dim=-1)[..., 1 : LOW + 1].abs().square() * (2 / (RATE * long.square().sum()))
-    pieces = torch.fft.rfft(w.unfold(-1, 50, 25) * short, dim=-1)[..., 1:23].abs().square() * (2 / (RATE * short.square().sum()))
+    pieces = torch.fft.rfft(w.unfold(-1, 50, 25) * short, dim=-1)[..., 1:23].abs().square() * (
+        2 / (RATE * short.square().sum())
+    )
     powers = torch.cat([torch.log10(low + 1e-2), torch.log10(pieces + 1e-2).flatten(-2)], -1)
     keep = torch.zeros(2, POWERS, device=w.device)
     f_low, f_short = torch.arange(1, LOW + 1, device=w.device) / 2, (torch.arange(1, 23, device=w.device) * 2).repeat(7)
@@ -88,12 +107,16 @@ class Block(nn.Module):
         super().__init__()
         self.norms = nn.ModuleList(nn.LayerNorm(s.width) for _ in range(3))
         self.time, self.across = Attention(s.width, s.heads), Attention(s.width, s.heads)
-        self.think = nn.Sequential(nn.Linear(s.width, s.wide * s.width), nn.GELU(), nn.Linear(s.wide * s.width, s.width))
+        self.think = nn.Sequential(
+            nn.Linear(s.width, s.wide * s.width), nn.GELU(), nn.Linear(s.wide * s.width, s.width)
+        )
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         n, c, t, d = x.shape
         x = x + self.time(self.norms[0](x).reshape(n * c, t, d), True).view(n, c, t, d)
-        x = x + self.across(self.norms[1](x).transpose(1, 2).reshape(n * t, c, d), False).view(n, t, c, d).transpose(1, 2)
+        x = x + self.across(self.norms[1](x).transpose(1, 2).reshape(n * t, c, d), False).view(n, t, c, d).transpose(
+            1, 2
+        )
         return x + self.think(self.norms[2](x))
 
 
@@ -112,10 +135,14 @@ class Reader(nn.Module):
         self.register_buffer("middle", torch.zeros(3, POWERS))
         self.register_buffer("spread", torch.ones(3, POWERS))
 
-    def numbers(self, powers: torch.Tensor, shape: torch.Tensor, normal: torch.Tensor, kind: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-        """Input numbers (recordings, channels, windows, 438) and, for the training without labels, the numbers to fill in.
+    def numbers(
+        self, powers: torch.Tensor, shape: torch.Tensor, normal: torch.Tensor, kind: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        """Input numbers (recordings, channels, windows, 438) and, for the training without labels, the numbers to fill
+        in.
 
-        The loudness of the chin muscle depends on how the electrodes are glued on, so it only counts relative to its usual level.
+        The loudness of the chin muscle depends on how the electrodes are glued on, so it only counts relative to its
+        usual level.
         """
         m, s = self.middle[kind][None, :, None], self.spread[kind][None, :, None]
         powers = powers - normal[:, :, None] * (kind == 2)[None, :, None, None]
@@ -123,7 +150,9 @@ class Reader(nn.Module):
         z = ((powers - m) / s).clamp(-6, 6)
         return torch.cat([z, ((powers - normal[:, :, None]) / s).clamp(-6, 6), shape], -1), z
 
-    def forward(self, numbers: torch.Tensor, kind: torch.Tensor, area: torch.Tensor, hide: torch.Tensor | None = None) -> torch.Tensor:
+    def forward(
+        self, numbers: torch.Tensor, kind: torch.Tensor, area: torch.Tensor, hide: torch.Tensor | None = None
+    ) -> torch.Tensor:
         h = self.enter(numbers)
         if hide is not None:
             h = torch.where(hide[..., None], self.hidden.to(h.dtype), h)
@@ -138,10 +167,14 @@ def places(channels: tuple[str, ...], device) -> tuple[torch.Tensor, torch.Tenso
     return torch.tensor(kind, device=device), torch.tensor(area, device=device)
 
 
-def hidden_pieces(n: int, c: int, t: int, rng: torch.Generator, device, together: float = 0.5) -> tuple[torch.Tensor, torch.Tensor]:
-    """Hides blocks of 4 to 16 seconds, 40 to 60 % of the time; half the recordings in all channels at once, the others in each channel alone.
+def hidden_pieces(
+    n: int, c: int, t: int, rng: torch.Generator, device, together: float = 0.5
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Hides blocks of 4 to 16 seconds, 40 to 60 % of the time; half the recordings in all channels at once, the others
+    in each channel alone.
 
-    Returns what is hidden, and what can be judged: pieces that share no sample with a visible one (they overlap by one second).
+    Returns what is hidden, and what can be judged: pieces that share no sample with a visible one (they overlap by one
+    second).
     """
     share = torch.empty(n, c, 1).uniform_(0.4, 0.6, generator=rng)
     # starts of blocks are drawn so that the wanted share is hidden on average: 1 - (1 - p)^(mean length) = share
@@ -159,23 +192,46 @@ def hidden_pieces(n: int, c: int, t: int, rng: torch.Generator, device, together
 
 
 def averages(h: torch.Tensor, group: torch.Tensor, groups: int = 3) -> torch.Tensor:
-    """(recordings, channels, windows, width), 30 windows per epoch -> (recordings, epochs, groups, width): averages over each epoch and over
-    the channels of each group (brain, eyes, muscle). A group without a channel is NaN."""
+    """(recordings, channels, windows, width), 30 windows per epoch
+    -> (recordings, epochs, groups, width): averages over each epoch and over the channels of each group (brain, eyes,
+    muscle). A group without a channel is NaN.
+    """
     n, c, t, d = h.shape
     e = h.view(n, c, t // 30, 30, d)[:, :, :, :29].mean(3)  # the last window of an epoch reaches into the next one
-    return torch.stack([e[:, group == k].mean(1) if bool((group == k).any()) else e.new_full((n, t // 30, d), float("nan")) for k in range(groups)], 2)
+    return torch.stack(
+        [
+            e[:, group == k].mean(1) if bool((group == k).any()) else e.new_full((n, t // 30, d), float("nan"))
+            for k in range(groups)
+        ],
+        2,
+    )
 
 
 class Night(nn.Module):
-    """A small transformer along the night: from the averages of each 30 seconds to an answer. It sits on top of either foundation model."""
+    """A small transformer along the night: from the averages of each 30 seconds to an answer.
 
-    def __init__(self, inputs: int, groups: int = 3, width: int = 256, heads: int = 8, answers: int = 5, blocks: int = 2, drop: float = 0.1):
+    It sits on top of either foundation model.
+    """
+
+    def __init__(
+        self,
+        inputs: int,
+        groups: int = 3,
+        width: int = 256,
+        heads: int = 8,
+        answers: int = 5,
+        blocks: int = 2,
+        drop: float = 0.1,
+    ):
         super().__init__()
         self.none = nn.Parameter(torch.zeros(groups, inputs))  # stands in for a group without a channel
         self.enter = nn.Linear(groups * inputs, width)
         self.norms = nn.ModuleList(nn.LayerNorm(width) for _ in range(2 * blocks))
         self.time = nn.ModuleList(Attention(width, heads) for _ in range(blocks))
-        self.think = nn.ModuleList(nn.Sequential(nn.Linear(width, 2 * width), nn.GELU(), nn.Dropout(drop), nn.Linear(2 * width, width)) for _ in range(blocks))
+        self.think = nn.ModuleList(
+            nn.Sequential(nn.Linear(width, 2 * width), nn.GELU(), nn.Dropout(drop), nn.Linear(2 * width, width))
+            for _ in range(blocks)
+        )
         self.drop, self.norm, self.answer = nn.Dropout(drop), nn.LayerNorm(width), nn.Linear(width, answers)
 
     def forward(self, e: torch.Tensor) -> torch.Tensor:  # (recordings, epochs, groups, inputs)
@@ -187,7 +243,17 @@ class Night(nn.Module):
 
 
 def save(model: Reader, path, **more) -> None:
-    torch.save(dict(size=asdict(model.size), weights={k: v.half() if v.is_floating_point() and k not in ("middle", "spread") else v for k, v in model.state_dict().items()}, **more), path)
+    torch.save(
+        dict(
+            size=asdict(model.size),
+            weights={
+                k: v.half() if v.is_floating_point() and k not in ("middle", "spread") else v
+                for k, v in model.state_dict().items()
+            },
+            **more,
+        ),
+        path,
+    )
 
 
 def load(path, device="cpu") -> Reader:

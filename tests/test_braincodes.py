@@ -13,7 +13,8 @@ from eegproof import cli
 
 def test_the_filter_is_the_one_that_its_authors_suggest():
     rng = np.random.default_rng(0)
-    x = resample_poly(rng.normal(0, 20, (2, 3000)), 2, 1, axis=1)  # nothing above 25 Hz, so that both ways of resampling agree
+    # nothing above 25 Hz, so that both ways of resampling agree
+    x = resample_poly(rng.normal(0, 20, (2, 3000)), 2, 1, axis=1)
     got = B.BrainCodes.prepare(None, torch.from_numpy(x.astype(np.float32))).numpy()
     want = sosfiltfilt(B.FILTER, resample_poly(x, 5, 2, axis=1), axis=1)
     assert got.shape == want.shape == (2, 15000)
@@ -30,7 +31,10 @@ def test_drift_is_removed_and_waves_stay():
 
 
 def test_room_is_made_before_every_night(monkeypatch):
-    """PyTorch keeps a plan in GPU memory for every length of a Fourier transform. The first full run stopped because of that."""
+    """PyTorch keeps a plan in GPU memory for every length of a Fourier transform.
+
+    The first full run stopped because of that.
+    """
     done = []
     monkeypatch.setattr(torch.backends.cuda, "cufft_plan_cache", SimpleNamespace(clear=lambda: done.append("plans")))
     monkeypatch.setattr(torch.cuda, "empty_cache", lambda: done.append("reserve"))
@@ -65,14 +69,25 @@ class Clock(torch.nn.Module):
 
     def forward(self, n, device, dtype):
         if self._cached_T < n:
-            self._cached_T, self.table = n, torch.einsum("i,j->ij", torch.arange(n, dtype=torch.float32), torch.tensor([1.0, 0.1]))
+            self._cached_T, self.table = n, torch.einsum(
+                "i,j->ij", torch.arange(n, dtype=torch.float32), torch.tensor([1.0, 0.1])
+            )
         return self.table[:n].to(dtype)
 
 
 def test_the_table_of_positions_is_exact(monkeypatch):
-    """On a GPU, einsum is one of the operations that half precision rounds. On a processor it is not, so this is imitated here."""
+    """On a GPU, einsum is one of the operations that half precision rounds.
+
+    On a processor it is not, so this is imitated here.
+    """
     real, device = torch.einsum, torch.device("cpu")
-    monkeypatch.setattr(torch, "einsum", lambda how, *x: real(how, *(v.to(torch.bfloat16) for v in x)) if torch.is_autocast_enabled("cpu") else real(how, *x))
+    monkeypatch.setattr(
+        torch,
+        "einsum",
+        lambda how, *x: (
+            real(how, *(v.to(torch.bfloat16) for v in x)) if torch.is_autocast_enabled("cpu") else real(how, *x)
+        ),
+    )
     with torch.autocast("cpu", torch.bfloat16):
         rounded = Clock()
         assert rounded(625, device, torch.float32)[301, 0] == 300  # what would happen
