@@ -1,5 +1,6 @@
 """The whole study in small, on made-up recordings (some minutes). Its numbers mean nothing; what counts is that every step works."""
 
+import inspect
 import json
 import os
 import subprocess
@@ -11,6 +12,7 @@ import pytest
 
 from eegproof import cli, fake
 from eegproof.config import Config
+from eegproof.study import Study
 
 
 @pytest.fixture(scope="module")
@@ -174,6 +176,16 @@ def test_the_study_starts_again_after_an_error(tmp_path, fails, code):
     assert r.returncode == code, r.stdout + r.stderr
     assert len((tmp_path / "starts.txt").read_text().split()) == min(fails + 1, 3)
     assert ("finished at" in r.stdout) == (code == 0)
+
+
+def test_the_program_for_a_second_machine_fits_to_the_study():
+    """It stands inside of a shell script and does three stages with a class that is built on Study."""
+    text = (Path(__file__).parents[1] / "hpc" / "second_machine.sh").read_text(encoding="utf-8")
+    names = {"__name__": "second"}
+    exec(compile(text.split("<< 'PROGRAM'\n")[1].split("\nPROGRAM\n")[0], "second_machine.sh", "exec"), names)
+    assert issubclass(names["Second"], Study) and callable(names["main"])
+    assert """self._nets["BrainCodes frozen body"]""" in inspect.getsource(Study._described)  # the only network that it makes itself
+    assert "_nets" not in inspect.getsource(Study.cards) + inspect.getsource(Study.more)
 
 
 def test_recordings_of_another_version_are_refused(tmp_path):

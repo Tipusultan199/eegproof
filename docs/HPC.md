@@ -24,6 +24,12 @@ It starts with a test: about 7 GB are fetched, every step runs with a few real r
 
 It runs in the background, so you can close the browser tab. In a JupyterLab or Open OnDemand session, the study stops when the session's time runs out. Start a new session and run the same command again: it continues where it stopped.
 
+If you have a second GPU machine that sees the same folder, it can take over the points cards, the learning curve and the further questions. This saves about two hours. Start it there while the first machine is in stage 4:
+
+```bash
+bash hpc/second_machine.sh
+```
+
 On a SLURM cluster, from the project folder:
 
 ```bash
