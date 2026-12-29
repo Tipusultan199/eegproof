@@ -39,7 +39,11 @@ if [ "$CONFIG" = configs/main.yaml ] && [ ! -f results_quick.zip ]; then
     echo
     echo "==== The test went through. Now the study. ===="
 fi
-.venv/bin/eegproof run -c "$CONFIG" ${EXTRA:-}
-echo "finished at $(date)"
-exit
+# If it stops with an error, it starts again by itself, up to two times: the cause may be gone, and finished parts are kept.
+for TRY in 1 2 3; do
+    if .venv/bin/eegproof run -c "$CONFIG" ${EXTRA:-}; then echo "finished at $(date)"; exit; fi
+    echo "==== stopped with an error at $(date), attempt $TRY of 3 ===="
+    [ $TRY = 3 ] || sleep "${PAUSE:-60}"
+done
+exit 1
 }

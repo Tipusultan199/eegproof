@@ -67,6 +67,15 @@ def get(folder: Path) -> Path:
     return folder
 
 
+def make_room(x: torch.Tensor) -> None:
+    """Before the Fourier transform of a whole night on a GPU. PyTorch keeps a plan for every length that it has seen in GPU memory, up to 4,096 of
+    them, and every night has a length of its own: the memory would be full after some hundred nights. Memory that PyTorch only holds in reserve is
+    given back too, because plans are not made from it."""
+    if x.is_cuda:
+        torch.backends.cuda.cufft_plan_cache.clear()
+        torch.cuda.empty_cache()
+
+
 class BrainCodes:
     def __init__(self, folder: Path, device: str = "cpu"):
         folder = get(Path(folder)).resolve()
@@ -91,6 +100,7 @@ class BrainCodes:
 
     def prepare(self, x: torch.Tensor, rate: int = 100) -> torch.Tensor:
         """(channels, samples) in microvolts -> 250 Hz, 0.5-40 Hz. The same filter that BrainCodes suggests, applied forwards and backwards, as one step."""
+        make_room(x)
         n = x.shape[1]
         out = n * RATE // rate
         extra = 4 * rate  # mirrored ends, so that the filter does not ring at the start and the end

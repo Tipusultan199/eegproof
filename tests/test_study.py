@@ -2,7 +2,9 @@
 
 import json
 import os
+import subprocess
 import zipfile
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -134,6 +136,44 @@ def test_earlier_results_are_kept_when_something_changed(tmp_path):
     cli._settle(out, Config(keep=50))
     assert not (out / "RESULTS.md").exists()
     assert [p.read_text() for p in tmp_path.glob("main.before-*/RESULTS.md")] == ["first"]
+
+
+def test_finished_work_is_kept_when_a_change_makes_the_same_numbers(tmp_path, monkeypatch):
+    out = tmp_path / "main"
+    cli._settle(out, Config())
+    (out / "RESULTS.md").write_text("first")
+    note = json.loads((out / "config.json").read_text())
+    older = json.dumps(note | {"code": "older"})
+    monkeypatch.setattr(cli, "SAME", {"older": note["code"]})
+    (out / "config.json").write_text(older)
+    cli._settle(out, Config())
+    assert (out / "RESULTS.md").exists() and json.loads((out / "config.json").read_text()) == note
+    (out / "config.json").write_text(older)
+    cli._settle(out, Config(keep=50))  # other settings are never the same
+    assert not (out / "RESULTS.md").exists()
+
+
+def test_the_main_run_goes_on_with_this_version():
+    """It was started with the first of these two. If the study code changes again without a new line in SAME, everything would start from the beginning."""
+    assert cli.SAME["f0ba4ac110"] == cli.code_id()
+
+
+@pytest.mark.skipif(os.name == "nt", reason="needs a shell")
+@pytest.mark.parametrize(("fails", "code"), [(0, 0), (2, 0), (9, 1)])
+def test_the_study_starts_again_after_an_error(tmp_path, fails, code):
+    """With a program that fails so many times before it works."""
+    program = tmp_path / ".venv" / "bin" / "eegproof"
+    for folder in (program.parent, tmp_path / "configs"):
+        folder.mkdir(parents=True)
+    (tmp_path / "configs" / "main.yaml").write_text("name: main\n")
+    (tmp_path / "results_quick.zip").write_text("")  # the test with a few recordings is done
+    program.write_text(f'#!/usr/bin/env bash\n[ "$1" = run ] || exit 0\necho start >> starts.txt\n[ "$(wc -l < starts.txt)" -gt {fails} ]\n')
+    program.chmod(0o755)
+    more = {"PAUSE": "0", "SLURM_SUBMIT_DIR": str(tmp_path)}
+    r = subprocess.run(["bash", str(Path(__file__).parents[1] / "hpc" / "run.sbatch")], env=os.environ | more, capture_output=True, text=True, timeout=60)
+    assert r.returncode == code, r.stdout + r.stderr
+    assert len((tmp_path / "starts.txt").read_text().split()) == min(fails + 1, 3)
+    assert ("finished at" in r.stdout) == (code == 0)
 
 
 def test_recordings_of_another_version_are_refused(tmp_path):

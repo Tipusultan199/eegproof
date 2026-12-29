@@ -1,11 +1,14 @@
 """What can be tested without the weights of BrainCodes. ``eegproof try --braincodes`` uses the real ones."""
 
+from types import SimpleNamespace
+
 import numpy as np
 import pytest
 import torch
 from scipy.signal import resample_poly, sosfiltfilt
 
 from eegproof import braincodes as B
+from eegproof import cli
 
 
 def test_the_filter_is_the_one_that_its_authors_suggest():
@@ -24,6 +27,25 @@ def test_drift_is_removed_and_waves_stay():
     y = B.BrainCodes.prepare(None, torch.from_numpy(x)).numpy()[:, 2500:-2500]
     assert y[0].std() == pytest.approx(10 / 2**0.5, rel=0.01)
     assert np.abs(y[1]).max() < 0.1
+
+
+def test_room_is_made_before_every_night(monkeypatch):
+    """PyTorch keeps a plan in GPU memory for every length of a Fourier transform. The first full run stopped because of that."""
+    done = []
+    monkeypatch.setattr(torch.backends.cuda, "cufft_plan_cache", SimpleNamespace(clear=lambda: done.append("plans")))
+    monkeypatch.setattr(torch.cuda, "empty_cache", lambda: done.append("reserve"))
+    B.make_room(torch.zeros(1))
+    assert done == []
+    B.make_room(SimpleNamespace(is_cuda=True))
+    assert done == ["plans", "reserve"]
+    monkeypatch.setattr(B, "make_room", lambda x: done.append(tuple(x.shape)))
+    B.BrainCodes.prepare(None, torch.zeros(2, 3000))
+    assert done[2:] == [(2, 3000)]
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="needs a GPU")
+def test_nights_of_many_lengths_do_not_fill_the_gpu():
+    assert cli._left_behind() < 1
 
 
 def test_electrodes_are_averaged_by_area():

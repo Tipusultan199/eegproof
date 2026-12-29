@@ -21,6 +21,7 @@ DATA_CODE = ("edf", "prepare", "ruler", "sheet", "signals", "sources", "web")
 SLOW = ("prefsleep", "newborn", "dod")  # these come from Zenodo, the slowest server: they are fetched in the background, small ones first
 PAUSES = (60, 300, 900)  # seconds to wait when a server does not answer, before the next attempt
 STUDY_CODE = (*DATA_CODE, "braincodes", "card", "checker", "config", "evidence", "probe", "reader", "small", "speed", "stats", "study", "tamper", "training")
+SAME = {"f0ba4ac110": "f3086a2dc3"}  # an earlier version of the study code: a later one that makes the same numbers (docs/ANALYSIS_PLAN.md, changes)
 
 
 def code_id(names: tuple[str, ...] = STUDY_CODE) -> str:
@@ -39,7 +40,12 @@ def _settle(out: Path, cfg) -> None:
     """Results made with other settings or other code are never mixed: the older folder is renamed, not overwritten."""
     mine, path = json.loads(json.dumps({**cfg.dump(), "code": code_id()})), out / "config.json"
     if path.exists():
-        if json.loads(path.read_text(encoding="utf-8")) == mine:
+        before = json.loads(path.read_text(encoding="utf-8"))
+        if before == mine:
+            return
+        if SAME.get(before["code"]) == mine["code"] and before | {"code": mine["code"]} == mine:
+            print(f"  started with version {before['code']} of the study code; version {mine['code']} makes the same numbers, so everything finished is kept")
+            path.write_text(json.dumps(mine, indent=1), encoding="utf-8")
             return
         old = out.with_name(f"{out.name}.before-{time.strftime('%m%d-%H%M%S')}")
         out.rename(old)
@@ -141,6 +147,8 @@ def _study(a, cfg, folder: Path, out: Path, todo, helper) -> None:
         cards="5/8 the points cards", answers="6/8 all systems on all tests", attacks="7/8 attacks on the proofs", more="7/8 spindles, newborns, mental arithmetic, speed", curve="7/8 how many labelled nights are needed?",
     )  # fmt: skip
     study = Study(cfg, folder, out, device)
+    if device != "cpu":
+        torch.cuda.set_per_process_memory_fraction(0.93)  # Fourier transforms need a little memory that does not come from PyTorch
     for name, title in titles.items():
         if name not in todo:
             continue
@@ -156,7 +164,9 @@ def _study(a, cfg, folder: Path, out: Path, todo, helper) -> None:
         clock.write_text(json.dumps(spent))
         (out / "machine.json").write_text(json.dumps(_machine(spent), indent=1), encoding="utf-8")
         if device != "cpu":
+            print(f"  {time.strftime('%H:%M:%S')}  done, with at most {torch.cuda.max_memory_allocated() / 1e9:.0f} GB of GPU memory", flush=True)
             torch.cuda.empty_cache()
+            torch.cuda.reset_peak_memory_stats()
 
 
 def _machine(spent: dict) -> dict:
@@ -196,6 +206,20 @@ def _gpu_in_session() -> bool:
         return False
 
 
+def _left_behind(nights: int = 40) -> float:
+    """GB of GPU memory that stay in use when nights of many different lengths are filtered one after the other. This must not add up."""
+    import torch
+
+    from .braincodes import BrainCodes
+
+    used = []
+    for i in range(nights):
+        BrainCodes.prepare(None, torch.zeros(6, 2_600_000 + 7013 * i, device="cuda"))
+        free, whole = torch.cuda.mem_get_info()
+        used.append((whole - free - torch.cuda.memory_reserved()) / 1e9)
+    return max(used[nights // 2 :]) - max(used[: nights // 2])
+
+
 def check(a) -> None:
     """Is everything ready? One line per item; nothing is changed, and only a few megabytes are read to test the connections."""
     import torch
@@ -215,6 +239,9 @@ def check(a) -> None:
         free, whole = (v / 1e9 for v in torch.cuda.mem_get_info())
         x = torch.randn(512, 512, device="cuda")
         line(bool(torch.isfinite(x @ x).all()) and free > 30, f"GPU {torch.cuda.get_device_name(0)}, {free:.0f} of {whole:.0f} GB free (about 30 needed), PyTorch {torch.__version__}")
+        if free > 30:
+            more = _left_behind()
+            line(more < 1, f"nights of 40 different lengths, one after the other, leave {max(more, 0):.1f} GB behind in the GPU")
     elif _gpu_in_session():
         line(False, f"PyTorch {torch.__version__} cannot use this machine's GPU. Install another build, for example:  TORCH_INDEX=https://download.pytorch.org/whl/cu126 bash hpc/setup_env.sh")
     else:

@@ -64,6 +64,7 @@ The run ends by writing `results_main.zip` in the project folder: `RESULTS.md`, 
 | `... could not be fetched` and `the next attempt is in ...` | Nothing: a server did not answer, and the program tries again by itself. If it gives up after four attempts, run the same command again later. It fetches only what is missing. |
 | `not complete and left out: dod` | Zenodo did not answer. Everything else is there. Run the same command again later: it adds what is missing. |
 | `CUDA out of memory` | Another program uses the GPU, or it is smaller. Wait until the GPU is free, or write smaller numbers for `gigabytes`, `pretrain_batch` and `teach_batch` in the settings file. |
+| `stopped with an error ..., attempt 1 of 3` | Nothing: the study starts again by itself, up to two times, and goes on where it was. |
 | The run stopped for any other reason | Open an issue with the last 40 lines: `tail -n 40 logs/main-*.out` |
 
 To write the tables, figures and the ZIP again from the finished work (a few minutes): `.venv/bin/eegproof report`

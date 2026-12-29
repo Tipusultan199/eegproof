@@ -124,4 +124,4 @@ People are the unit. Intervals are the middle 95% of 10,000 random samples of pe
 
 ## Changes after this date
 
-None so far.
+**29 December 2026, during the main run. No system had been scored on a test person.** The run stopped in stage 4 of 8, because the memory of the GPU was full. PyTorch keeps a plan in GPU memory for every length of a Fourier transform, and every night has a length of its own. These plans are now removed before each night (`make_room` in [braincodes.py](../src/eegproof/braincodes.py)). No formula, setting or question changed. Stages 1 to 3 (the recordings and the reader) were finished and do not use this part of the program, so they were kept, and the run went on with stage 4. The fingerprint of the study code changed from `f0ba4ac110` to `f3086a2dc3`. The small study on made-up recordings gives the same numbers with both versions. Outside of the study code, the program now tests the memory of the GPU before it starts, and starts again by itself after an error.
