@@ -132,13 +132,13 @@ People are the unit. Intervals are the middle 95% of 10,000 random samples of pe
 
 *How it was corrected.* Every file also has a list of stages of its own, which is close to the majority of the five experts. The program now moves this list along the marks to the place where they agree best (`first_mark` in [sources.py](../src/eegproof/sources.py)). No answer of any system is used for this. The place is clear: there, 67% to 94% of the marks are the same as in the list, and at least 11 points fewer at every place that is more than five minutes away. Two other facts say the same. In 49 of the 51 sleep apnea recordings it is exactly the first epoch that all five experts scored, and in the other two it is two epochs earlier. In both healthy recordings it is epoch 60, and the authors' own evaluation program also skips the first 60 epochs of two healthy recordings.
 
-*What it touched.* Nothing was learned or chosen with these labels, and no answer depends on them. So the stored answers were kept, and the statistics, tables and figures were made again. These were the first, wrong numbers (kappa); the corrected ones are in the results:
+*What it touched.* Nothing was learned or chosen with these labels, and no answer depends on them. So the stored answers were kept, and the statistics, tables and figures were made again. Kappa with the wrong labels, and with the right ones:
 
-| With the wrong labels | Card | BrainCodes, trained further | BrainCodes, frozen | Reader, trained further |
+| | Card | BrainCodes, trained further | BrainCodes, frozen | Reader, trained further |
 |---|---|---|---|---|
-| Dreem, sleep apnea | 0.133 | 0.119 | 0.105 | 0.143 |
-| Dreem, healthy sleepers | 0.707 | 0.688 | 0.592 | 0.741 |
+| Dreem, sleep apnea | 0.133 → **0.710** | 0.119 → **0.680** | 0.105 → **0.593** | 0.143 → **0.750** |
+| Dreem, healthy sleepers | 0.707 → **0.764** | 0.688 → **0.744** | 0.592 → **0.637** | 0.741 → **0.800** |
 
-*What prevents it now.* A comparison of systems does not show such a mistake, because all of them fail in the same way. The report therefore moves the answers of the card and of the reader along the labels of every recording of every test, and names the recordings in which both fit well at another place.
+*What prevents it now.* A comparison of systems does not show such a mistake, because all of them fail in the same way. The report therefore moves the answers of the card and of the reader along the labels of every recording of every test, and names the recordings in which both fit well at another place. With the wrong labels it names 49 of the 53 recordings that were wrong, and no other. With the right ones it names none of the Dreem recordings, and 2 of the 748 in all tests: SN025 and SN027 from The Hague, whose labels seem to be one minute and half a minute late. In these two, the label file and the recording start at the same time, so the labels were left as they were published.
 
 **29 December 2026: the form of the code.** Long lines were broken so that the program is easier to read. Apart from the correction above, the program does the same as before. The fingerprint of the study code changed from `f3086a2dc3`, which gave all answers, to `d5fda688d3`, which wrote the report.

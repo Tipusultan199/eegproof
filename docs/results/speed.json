@@ -1,0 +1,15 @@
+{
+ "processor": "INTEL(R) XEON(R) GOLD 6526Y",
+ "seconds for eight hours": {
+  "card: read the night and answer": 2.068506726047449,
+  "card: work out the guarantee": 0.9652909782894871,
+  "reader": 28.586447931826115,
+  "BrainCodes": 359.1356325298548
+ },
+ "weights": {
+  "card (whole numbers)": 5595,
+  "reader": 6260679,
+  "BrainCodes": 6182983
+ },
+ "kilobytes of the card": 28.4
+}

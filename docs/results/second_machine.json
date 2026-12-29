@@ -1,0 +1,10 @@
+{
+ "GPU": "NVIDIA L40S",
+ "seconds": {
+  "cards": 1017,
+  "curve": 4172,
+  "more": 381,
+  "answers": 949,
+  "attacks": 2774
+ }
+}

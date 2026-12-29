@@ -8,7 +8,31 @@
 
 A network that reads a night of sleep gives an answer for every 30 seconds, and nobody can check why. EEGProof gives an answer *and* its proof: what was measured in microvolts and hertz, and how many points each reading gives. A small checker without any model in it measures again and adds again. It also works out the worst case: could the answer change if every reading were 1% off and the amplifier 20% off? If yes, or if the recording is unlike those the method knows, it says **not proven**, and a person should look.
 
-> **Status: the main run has not finished yet.** The method, the tests and the [analysis plan](docs/ANALYSIS_PLAN.md) are complete. Results will appear here, whatever they are.
+![Agreement with the experts in eight tests](docs/results/figures/accuracy.png)
+
+## Results
+
+Everything about sleep was learned in one hospital in Boston and tested on 517 other people. The questions and the statistics were [fixed in a plan](docs/ANALYSIS_PLAN.md) before the run. BrainCodes is Microsoft Research's open EEG foundation model of October 2026. All numbers are in [docs/results/RESULTS.md](docs/results/RESULTS.md).
+
+| Question | Answer |
+|---|---|
+| Can a card of 100 lines, which a person can read, keep up with a foundation model? | **Nearly.** The Hague: no clear difference to BrainCodes trained further (kappa 0.707 and 0.705). Boston: a little worse (0.719 and 0.734). Sleep apnea: better (0.710 and 0.680). Headband: worse (0.559 and 0.588). In all five tests with frozen BrainCodes, the card is better |
+| And the reader, the network of this project? | It is better than BrainCodes in all five tests in which both can read the same brain channels, by 0.010 to 0.062. With eye and chin it reaches 0.756 in Boston and 0.745 in The Hague |
+| Are proven answers right more often? | **Yes, in all eight tests**: 82% to 90% of them are right, and 55% to 75% of the others. Between 52% and 75% of the answers are proven, but only 37% in the eight nights recorded at home |
+| Does the guarantee hold? | An attacker who knows the card changed **0 of 115,708** guaranteed answers, and 30,928 of 32,293 others |
+| Can a proof be forged? | 148,001 honest sheets passed. A single reading changed by 2% was noticed in 7,041 of 7,051 cases. Every sheet with the readings of another epoch or person, another answer or another card was rejected |
+| Does the proof point at the right place? | When a proof names a sleep spindle, an expert had marked one there in 90% of 67 epochs (a random place: 23%) |
+| Is the ruler useful for other questions? | Brain damage in newborns, four grades: 66% balanced accuracy, frozen BrainCodes 44%. Mental arithmetic: no better than BrainCodes (68% and 69%) |
+| What does it cost? | The card is a file of 28 kB. Eight hours of sleep, with all guarantees, take 3 seconds on one processor core. BrainCodes needs 6 minutes there |
+
+![How often proven answers are right](docs/results/figures/proven.png)
+
+**What did not work, and what to know:**
+
+- **A proof is not the best way to pick the right answers.** Out of equally many answers, those of which a network is most sure are right more often than the proven ones: for the reader by 4 to 8 points in seven of eight tests, for BrainCodes by 1.5 to 3.5 points in four of six. (On sleep apnea there is no clear difference to BrainCodes, and on the headband the card is 5 points better.) But a network's confidence cannot be checked, and a proof can.
+- **Damaged recordings.** In 4 of 18 cases, the answers that were still called proven were less reliable than the plan allows: an amplifier at half or double strength, and a loose contact. In these cases 9% to 20% of the answers were still called proven, instead of 62% to 69%.
+- **Microvolts** helped the card in The Hague (+0.033) but not in Boston.
+- **A mistake of mine.** In the first results the labels of the Dreem recordings stood at the wrong time, and every system seemed to fail there. The plan shows [what was wrong, the first numbers and the corrected ones](docs/ANALYSIS_PLAN.md#changes-after-this-date). The report now looks for such shifts in every recording.
 
 ## Why this problem
 
@@ -29,23 +53,9 @@ verdict:   proven
 1. **The ruler** measures two seconds at a time: how high are the slow waves, how strong is the strongest spindle, how calm is the chin? It is plain NumPy, and nothing in it is learned.
 2. **The points card** gives whole-number points for each reading. It is learned from labelled nights and is a file of a few kilobytes that a person can read.
 3. **The checker** measures again, adds again, and works out the smallest lead that the answer can have if the readings are not exact. A lead above zero is a guarantee, with a [short proof on paper](docs/METHODS.md#5-the-checker-and-why-the-guarantee-holds). Then it asks whether the recording is of a kind that the card knows.
-4. **The reader** is a transformer with 5 million weights that first learned from recordings without labels, and then from the experts. It teaches the card and gives a second opinion. An answer of the reader counts as proven when the card proves the same one.
+4. **The reader** is a transformer with 6 million weights that first learned from recordings without labels, and then from the experts. It teaches the card and gives a second opinion. An answer of the reader counts as proven when the card proves the same one.
 
-*Proven* does not mean *right*. It means that the answer follows from the measurements and that small errors cannot change it. How often proven answers are right is one of the questions of the study.
-
-## The study
-
-Everything about sleep is learned from nights of one hospital in Boston. It is tested on new people from there and on other sets of recordings from Europe and the USA:
-
-| Question | How it is answered |
-|---|---|
-| How good are the answers? | 8 tests with 517 people; in the 6 tests whose electrodes BrainCodes can read, against BrainCodes, frozen and trained further |
-| What is a proof worth? | how often are proven answers right, and do five experts agree more often there? |
-| Does the guarantee hold? | an attacker who knows the card tries to change guaranteed answers; forged sheets; nine kinds of damaged recordings |
-| Does the proof point at the right place? | spindles that two experts marked by hand |
-| Does the ruler help with other questions? | brain damage in newborns, mental arithmetic |
-
-The questions and the statistics were [fixed before the run](docs/ANALYSIS_PLAN.md).
+*Proven* does not mean *right*. It means that the answer follows from the measurements and that small errors cannot change it. How often proven answers are right is one of the questions above.
 
 ## Try it
 
@@ -60,11 +70,18 @@ eegproof try
 
 It ends with tables and a demo page in which the ruler, the card and the checker run in the browser.
 
-The real study needs one GPU and about 130 GB of disk space: [docs/HPC.md](docs/HPC.md).
+Your own recording (EDF), with the cards of the study. Name the channels that you have:
+
+```bash
+eegproof prove night.edf --front F3-M2 --middle C3-M2 --back O1-M2 --chin Chin1-Chin2 --proof night-proof.npz
+eegproof verify night.edf night-proof.npz --front F3-M2 --middle C3-M2 --back O1-M2 --chin Chin1-Chin2
+```
+
+`--epoch 120` explains one answer in words. The real study needs one GPU and about 130 GB of disk space: [docs/HPC.md](docs/HPC.md).
 
 ## Data
 
-All datasets are open and are fetched by the program from their original places. None of them is part of this repository.
+All datasets are open and are fetched by the program from their original places. No recording is part of this repository. One [figure](docs/results/figures/example.png) shows 30 seconds of a night from Boston.
 
 | Dataset | License |
 |---|---|
@@ -80,7 +97,8 @@ All datasets are open and are fetched by the program from their original places.
 ## More
 
 - [docs/METHODS.md](docs/METHODS.md): exactly what the program does, the proof of the guarantee, and the limits
-- [docs/ANALYSIS_PLAN.md](docs/ANALYSIS_PLAN.md): questions and statistics
+- [docs/ANALYSIS_PLAN.md](docs/ANALYSIS_PLAN.md): questions and statistics, fixed before the run, and every change after it
+- [docs/results/RESULTS.md](docs/results/RESULTS.md): all results
 - [docs/HPC.md](docs/HPC.md): running it on a cluster
 
 This is research software and not a medical device. The code is under the [MIT license](LICENSE). It is my own project and is not connected to Microsoft or to the makers of the datasets.

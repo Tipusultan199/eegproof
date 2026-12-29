@@ -1,0 +1,9 @@
+{
+ "GPU": "NVIDIA L40S",
+ "CPU cores used": 8,
+ "Python": "3.13.0",
+ "PyTorch": "2.16.0+cu132",
+ "NumPy": "2.6.0",
+ "Code fingerprint": "f3086a2dc3",
+ "Hours": 7.8
+}

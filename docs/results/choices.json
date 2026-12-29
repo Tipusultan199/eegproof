@@ -1,0 +1,443 @@
+{
+ "full": {
+  "teacher": "reader",
+  "smooth": 0.01,
+  "validation_kappa": 0.7193,
+  "name": "a37ba6de54be",
+  "lines": 100,
+  "tried": [
+   {
+    "teacher": "experts",
+    "smooth": 0.01,
+    "validation_kappa": 0.7177
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.03,
+    "validation_kappa": 0.7144
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.1,
+    "validation_kappa": 0.7089
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.3,
+    "validation_kappa": 0.6981
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.01,
+    "validation_kappa": 0.7193
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.03,
+    "validation_kappa": 0.7165
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.1,
+    "validation_kappa": 0.7085
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.3,
+    "validation_kappa": 0.699
+   }
+  ]
+ },
+ "no eye": {
+  "teacher": "reader",
+  "smooth": 0.01,
+  "validation_kappa": 0.7041,
+  "name": "574e54db4feb",
+  "lines": 100,
+  "tried": [
+   {
+    "teacher": "experts",
+    "smooth": 0.01,
+    "validation_kappa": 0.7021
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.03,
+    "validation_kappa": 0.6981
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.1,
+    "validation_kappa": 0.693
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.3,
+    "validation_kappa": 0.6835
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.01,
+    "validation_kappa": 0.7041
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.03,
+    "validation_kappa": 0.7015
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.1,
+    "validation_kappa": 0.6942
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.3,
+    "validation_kappa": 0.6846
+   }
+  ]
+ },
+ "front": {
+  "teacher": "reader",
+  "smooth": 0.01,
+  "validation_kappa": 0.6847,
+  "name": "7be79bc6366f",
+  "lines": 99,
+  "tried": [
+   {
+    "teacher": "experts",
+    "smooth": 0.01,
+    "validation_kappa": 0.6797
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.03,
+    "validation_kappa": 0.6808
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.1,
+    "validation_kappa": 0.6746
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.3,
+    "validation_kappa": 0.6642
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.01,
+    "validation_kappa": 0.6847
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.03,
+    "validation_kappa": 0.683
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.1,
+    "validation_kappa": 0.677
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.3,
+    "validation_kappa": 0.667
+   }
+  ]
+ },
+ "pairs": {
+  "teacher": "reader",
+  "smooth": 0.01,
+  "validation_kappa": 0.692,
+  "name": "4db44abb067c",
+  "lines": 100,
+  "tried": [
+   {
+    "teacher": "experts",
+    "smooth": 0.01,
+    "validation_kappa": 0.6853
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.03,
+    "validation_kappa": 0.6845
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.1,
+    "validation_kappa": 0.6772
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.3,
+    "validation_kappa": 0.6674
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.01,
+    "validation_kappa": 0.692
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.03,
+    "validation_kappa": 0.6882
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.1,
+    "validation_kappa": 0.6805
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.3,
+    "validation_kappa": 0.6693
+   }
+  ]
+ },
+ "front pair": {
+  "teacher": "reader",
+  "smooth": 0.01,
+  "validation_kappa": 0.6632,
+  "name": "c1f8c61539b4",
+  "lines": 63,
+  "tried": [
+   {
+    "teacher": "experts",
+    "smooth": 0.01,
+    "validation_kappa": 0.6584
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.03,
+    "validation_kappa": 0.6539
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.1,
+    "validation_kappa": 0.6478
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.3,
+    "validation_kappa": 0.6418
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.01,
+    "validation_kappa": 0.6632
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.03,
+    "validation_kappa": 0.6598
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.1,
+    "validation_kappa": 0.6525
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.3,
+    "validation_kappa": 0.6428
+   }
+  ]
+ },
+ "full, no microvolts": {
+  "teacher": "reader",
+  "smooth": 0.01,
+  "validation_kappa": 0.7107,
+  "name": "9a483473b91a",
+  "lines": 100,
+  "tried": [
+   {
+    "teacher": "experts",
+    "smooth": 0.01,
+    "validation_kappa": 0.7087
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.03,
+    "validation_kappa": 0.7049
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.1,
+    "validation_kappa": 0.7013
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.3,
+    "validation_kappa": 0.6916
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.01,
+    "validation_kappa": 0.7107
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.03,
+    "validation_kappa": 0.7072
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.1,
+    "validation_kappa": 0.7006
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.3,
+    "validation_kappa": 0.6914
+   }
+  ]
+ },
+ "no eye, no microvolts": {
+  "teacher": "reader",
+  "smooth": 0.01,
+  "validation_kappa": 0.6975,
+  "name": "479e7e2c6b81",
+  "lines": 100,
+  "tried": [
+   {
+    "teacher": "experts",
+    "smooth": 0.01,
+    "validation_kappa": 0.6931
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.03,
+    "validation_kappa": 0.6911
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.1,
+    "validation_kappa": 0.6862
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.3,
+    "validation_kappa": 0.6783
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.01,
+    "validation_kappa": 0.6975
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.03,
+    "validation_kappa": 0.6942
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.1,
+    "validation_kappa": 0.6883
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.3,
+    "validation_kappa": 0.6789
+   }
+  ]
+ },
+ "front, no microvolts": {
+  "teacher": "reader",
+  "smooth": 0.01,
+  "validation_kappa": 0.6763,
+  "name": "7ac4cd42b65d",
+  "lines": 63,
+  "tried": [
+   {
+    "teacher": "experts",
+    "smooth": 0.01,
+    "validation_kappa": 0.6718
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.03,
+    "validation_kappa": 0.671
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.1,
+    "validation_kappa": 0.6641
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.3,
+    "validation_kappa": 0.6565
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.01,
+    "validation_kappa": 0.6763
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.03,
+    "validation_kappa": 0.6726
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.1,
+    "validation_kappa": 0.6671
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.3,
+    "validation_kappa": 0.6574
+   }
+  ]
+ },
+ "head only": {
+  "teacher": "reader",
+  "smooth": 0.01,
+  "validation_kappa": 0.7035,
+  "name": "3323a73efe47",
+  "lines": 100,
+  "tried": [
+   {
+    "teacher": "experts",
+    "smooth": 0.01,
+    "validation_kappa": 0.7018
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.03,
+    "validation_kappa": 0.701
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.1,
+    "validation_kappa": 0.6945
+   },
+   {
+    "teacher": "experts",
+    "smooth": 0.3,
+    "validation_kappa": 0.6834
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.01,
+    "validation_kappa": 0.7035
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.03,
+    "validation_kappa": 0.7
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.1,
+    "validation_kappa": 0.6924
+   },
+   {
+    "teacher": "reader",
+    "smooth": 0.3,
+    "validation_kappa": 0.6833
+   }
+  ]
+ }
+}

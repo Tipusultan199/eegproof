@@ -48,14 +48,14 @@ tail -f logs/main-*.out
 |---|---|---|
 | 1/8 | fetches the recordings (about 350 GB, of which about 110 GB are kept) and reads them with the ruler; three more datasets (60 GB) come from Zenodo, a slower server, in the background until stage 6 | depends on the connection: 1 to 2 hours at 100 MB/s |
 | 2/8 | the reader learns to fill in hidden pieces | 2.5 hours |
-| 3/8 | the reader learns sleep stages, three times | up to 1.5 hours |
-| 4/8 | BrainCodes, frozen and trained further twice | up to 2.5 hours |
+| 3/8 | the reader learns sleep stages, three times | 1.6 hours |
+| 4/8 | BrainCodes, frozen and trained further twice | 3 hours |
 | 5/8 | the points cards | about 20 minutes |
-| 6/8 | all systems on all tests | about 30 minutes |
+| 6/8 | all systems on all tests | about 1 hour |
 | 7/8 | attacks, spindles, newborns, mental arithmetic, speed, learning curve | about 2 hours |
-| 8/8 | statistics, figures, tables | a few minutes |
+| 8/8 | statistics, figures, tables | 1 minute |
 
-These are estimates from before the first full run.
+Measured in the main run, with 8 CPU cores.
 
 ## 4. Results
 

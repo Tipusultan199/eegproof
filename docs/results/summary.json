@@ -1,0 +1,7643 @@
+{
+ "scores": {
+  "boston": {
+   "title": "Boston, new people",
+   "recordings": 100,
+   "people": 100,
+   "epochs": 89704,
+   "silent": 580,
+   "systems": {
+    "card": {
+     "accuracy": {
+      "value": 0.7877,
+      "interval": [
+       0.7648,
+       0.8066
+      ]
+     },
+     "kappa": {
+      "value": 0.7185,
+      "interval": [
+       0.6876,
+       0.7431
+      ]
+     },
+     "F1": {
+      "value": 0.7776,
+      "interval": [
+       0.7552,
+       0.7948
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7859,
+      "interval": [
+       0.7646,
+       0.8032
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8235,
+      "N1": 0.5815,
+      "N2": 0.8226,
+      "N3": 0.8143,
+      "R": 0.846
+     }
+    },
+    "BrainCodes": {
+     "accuracy": {
+      "value": 0.7977,
+      "interval": [
+       0.7756,
+       0.8168
+      ]
+     },
+     "kappa": {
+      "value": 0.7338,
+      "interval": [
+       0.7044,
+       0.7586
+      ]
+     },
+     "F1": {
+      "value": 0.7931,
+      "interval": [
+       0.7719,
+       0.8107
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.8065,
+      "interval": [
+       0.7857,
+       0.8239
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8525,
+      "N1": 0.6281,
+      "N2": 0.8187,
+      "N3": 0.8087,
+      "R": 0.8575
+     },
+     "kappa of each copy": [
+      0.7348,
+      0.7328
+     ]
+    },
+    "BrainCodes, frozen": {
+     "accuracy": {
+      "value": 0.7518,
+      "interval": [
+       0.7273,
+       0.7733
+      ]
+     },
+     "kappa": {
+      "value": 0.6741,
+      "interval": [
+       0.6422,
+       0.7019
+      ]
+     },
+     "F1": {
+      "value": 0.7399,
+      "interval": [
+       0.7161,
+       0.7606
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7578,
+      "interval": [
+       0.7365,
+       0.7759
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8159,
+      "N1": 0.5438,
+      "N2": 0.7882,
+      "N3": 0.7887,
+      "R": 0.7629
+     }
+    },
+    "reader": {
+     "accuracy": {
+      "value": 0.8151,
+      "interval": [
+       0.7946,
+       0.8323
+      ]
+     },
+     "kappa": {
+      "value": 0.7559,
+      "interval": [
+       0.7283,
+       0.7785
+      ]
+     },
+     "F1": {
+      "value": 0.8105,
+      "interval": [
+       0.7908,
+       0.8264
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.8215,
+      "interval": [
+       0.8019,
+       0.8376
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8565,
+      "N1": 0.6479,
+      "N2": 0.8363,
+      "N3": 0.8295,
+      "R": 0.8826
+     },
+     "kappa of each copy": [
+      0.7574,
+      0.7542,
+      0.7562
+     ]
+    },
+    "reader, frozen": {
+     "accuracy": {
+      "value": 0.787,
+      "interval": [
+       0.7647,
+       0.8056
+      ]
+     },
+     "kappa": {
+      "value": 0.7183,
+      "interval": [
+       0.688,
+       0.7429
+      ]
+     },
+     "F1": {
+      "value": 0.779,
+      "interval": [
+       0.7573,
+       0.7963
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7879,
+      "interval": [
+       0.766,
+       0.806
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8257,
+      "N1": 0.591,
+      "N2": 0.8181,
+      "N3": 0.8176,
+      "R": 0.8427
+     }
+    },
+    "card, no microvolts": {
+     "accuracy": {
+      "value": 0.7868,
+      "interval": [
+       0.766,
+       0.8045
+      ]
+     },
+     "kappa": {
+      "value": 0.7167,
+      "interval": [
+       0.6887,
+       0.7401
+      ]
+     },
+     "F1": {
+      "value": 0.7767,
+      "interval": [
+       0.757,
+       0.7929
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7819,
+      "interval": [
+       0.7615,
+       0.7995
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8271,
+      "N1": 0.5835,
+      "N2": 0.8203,
+      "N3": 0.8068,
+      "R": 0.8459
+     }
+    },
+    "card, head only": {
+     "accuracy": {
+      "value": 0.7764,
+      "interval": [
+       0.7528,
+       0.7965
+      ]
+     },
+     "kappa": {
+      "value": 0.7033,
+      "interval": [
+       0.6722,
+       0.7295
+      ]
+     },
+     "F1": {
+      "value": 0.7631,
+      "interval": [
+       0.7406,
+       0.7814
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7718,
+      "interval": [
+       0.7507,
+       0.7895
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8195,
+      "N1": 0.5569,
+      "N2": 0.8148,
+      "N3": 0.8128,
+      "R": 0.8113
+     }
+    },
+    "reader, head only": {
+     "accuracy": {
+      "value": 0.8054,
+      "interval": [
+       0.7837,
+       0.8234
+      ]
+     },
+     "kappa": {
+      "value": 0.7441,
+      "interval": [
+       0.7155,
+       0.7676
+      ]
+     },
+     "F1": {
+      "value": 0.7994,
+      "interval": [
+       0.7785,
+       0.8162
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.8178,
+      "interval": [
+       0.7986,
+       0.8335
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8584,
+      "N1": 0.638,
+      "N2": 0.8229,
+      "N3": 0.8156,
+      "R": 0.8619
+     },
+     "kappa of each copy": [
+      0.7458,
+      0.7409,
+      0.7458
+     ]
+    }
+   }
+  },
+  "hague": {
+   "title": "The Hague",
+   "recordings": 151,
+   "people": 151,
+   "epochs": 137187,
+   "silent": 56,
+   "systems": {
+    "card": {
+     "accuracy": {
+      "value": 0.7789,
+      "interval": [
+       0.7635,
+       0.7933
+      ]
+     },
+     "kappa": {
+      "value": 0.7069,
+      "interval": [
+       0.687,
+       0.7254
+      ]
+     },
+     "F1": {
+      "value": 0.7475,
+      "interval": [
+       0.7336,
+       0.7605
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7419,
+      "interval": [
+       0.7291,
+       0.7537
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.834,
+      "N1": 0.452,
+      "N2": 0.8046,
+      "N3": 0.7926,
+      "R": 0.8542
+     }
+    },
+    "BrainCodes": {
+     "accuracy": {
+      "value": 0.7765,
+      "interval": [
+       0.7608,
+       0.7911
+      ]
+     },
+     "kappa": {
+      "value": 0.7047,
+      "interval": [
+       0.6842,
+       0.7237
+      ]
+     },
+     "F1": {
+      "value": 0.7578,
+      "interval": [
+       0.7429,
+       0.7711
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.752,
+      "interval": [
+       0.7368,
+       0.7658
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8449,
+      "N1": 0.5183,
+      "N2": 0.7979,
+      "N3": 0.7715,
+      "R": 0.8564
+     },
+     "kappa of each copy": [
+      0.7051,
+      0.7043
+     ]
+    },
+    "BrainCodes, frozen": {
+     "accuracy": {
+      "value": 0.6818,
+      "interval": [
+       0.659,
+       0.704
+      ]
+     },
+     "kappa": {
+      "value": 0.5823,
+      "interval": [
+       0.5532,
+       0.6102
+      ]
+     },
+     "F1": {
+      "value": 0.6353,
+      "interval": [
+       0.6139,
+       0.6554
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.6508,
+      "interval": [
+       0.6323,
+       0.6678
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.7757,
+      "N1": 0.2887,
+      "N2": 0.7025,
+      "N3": 0.7179,
+      "R": 0.6916
+     }
+    },
+    "reader": {
+     "accuracy": {
+      "value": 0.8065,
+      "interval": [
+       0.7939,
+       0.8186
+      ]
+     },
+     "kappa": {
+      "value": 0.7449,
+      "interval": [
+       0.7284,
+       0.7607
+      ]
+     },
+     "F1": {
+      "value": 0.7903,
+      "interval": [
+       0.7788,
+       0.8008
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7857,
+      "interval": [
+       0.7741,
+       0.7967
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8678,
+      "N1": 0.5547,
+      "N2": 0.8217,
+      "N3": 0.8145,
+      "R": 0.8927
+     },
+     "kappa of each copy": [
+      0.7449,
+      0.7486,
+      0.7412
+     ]
+    },
+    "reader, frozen": {
+     "accuracy": {
+      "value": 0.7787,
+      "interval": [
+       0.7642,
+       0.7929
+      ]
+     },
+     "kappa": {
+      "value": 0.7066,
+      "interval": [
+       0.6875,
+       0.7252
+      ]
+     },
+     "F1": {
+      "value": 0.7579,
+      "interval": [
+       0.7442,
+       0.7708
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7462,
+      "interval": [
+       0.7319,
+       0.7602
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8483,
+      "N1": 0.496,
+      "N2": 0.8034,
+      "N3": 0.7956,
+      "R": 0.8459
+     }
+    },
+    "card, no microvolts": {
+     "accuracy": {
+      "value": 0.7548,
+      "interval": [
+       0.7384,
+       0.7704
+      ]
+     },
+     "kappa": {
+      "value": 0.6738,
+      "interval": [
+       0.6524,
+       0.694
+      ]
+     },
+     "F1": {
+      "value": 0.7295,
+      "interval": [
+       0.7136,
+       0.7438
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7206,
+      "interval": [
+       0.7055,
+       0.7345
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8257,
+      "N1": 0.4702,
+      "N2": 0.7832,
+      "N3": 0.7177,
+      "R": 0.8506
+     }
+    },
+    "card, head only": {
+     "accuracy": {
+      "value": 0.7628,
+      "interval": [
+       0.7472,
+       0.7771
+      ]
+     },
+     "kappa": {
+      "value": 0.6826,
+      "interval": [
+       0.6612,
+       0.7019
+      ]
+     },
+     "F1": {
+      "value": 0.7287,
+      "interval": [
+       0.7134,
+       0.7425
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.714,
+      "interval": [
+       0.6982,
+       0.7283
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8347,
+      "N1": 0.4284,
+      "N2": 0.793,
+      "N3": 0.7779,
+      "R": 0.8094
+     }
+    },
+    "reader, head only": {
+     "accuracy": {
+      "value": 0.8105,
+      "interval": [
+       0.7974,
+       0.8231
+      ]
+     },
+     "kappa": {
+      "value": 0.7507,
+      "interval": [
+       0.7336,
+       0.7669
+      ]
+     },
+     "F1": {
+      "value": 0.7905,
+      "interval": [
+       0.7786,
+       0.8014
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7882,
+      "interval": [
+       0.7763,
+       0.7994
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.873,
+      "N1": 0.5381,
+      "N2": 0.8255,
+      "N3": 0.8382,
+      "R": 0.8777
+     },
+     "kappa of each copy": [
+      0.7473,
+      0.7539,
+      0.7509
+     ]
+    }
+   }
+  },
+  "zaragoza": {
+   "title": "Zaragoza, laboratory",
+   "recordings": 128,
+   "people": 100,
+   "epochs": 119727,
+   "silent": 181,
+   "systems": {
+    "card": {
+     "accuracy": {
+      "value": 0.7582,
+      "interval": [
+       0.7417,
+       0.7739
+      ]
+     },
+     "kappa": {
+      "value": 0.6456,
+      "interval": [
+       0.623,
+       0.6669
+      ]
+     },
+     "F1": {
+      "value": 0.6685,
+      "interval": [
+       0.6487,
+       0.6872
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.8224,
+      "interval": [
+       0.8077,
+       0.8365
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8503,
+      "N1": 0.3662,
+      "N2": 0.8083,
+      "N3": 0.4464,
+      "R": 0.8715
+     }
+    },
+    "BrainCodes": {
+     "accuracy": {
+      "value": 0.759,
+      "interval": [
+       0.743,
+       0.7738
+      ]
+     },
+     "kappa": {
+      "value": 0.6482,
+      "interval": [
+       0.6264,
+       0.6687
+      ]
+     },
+     "F1": {
+      "value": 0.6793,
+      "interval": [
+       0.6588,
+       0.6983
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.8405,
+      "interval": [
+       0.8257,
+       0.854
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8601,
+      "N1": 0.4533,
+      "N2": 0.8041,
+      "N3": 0.408,
+      "R": 0.8711
+     },
+     "kappa of each copy": [
+      0.6496,
+      0.6468
+     ]
+    },
+    "BrainCodes, frozen": {
+     "accuracy": {
+      "value": 0.719,
+      "interval": [
+       0.6973,
+       0.7395
+      ]
+     },
+     "kappa": {
+      "value": 0.5883,
+      "interval": [
+       0.5601,
+       0.6155
+      ]
+     },
+     "F1": {
+      "value": 0.6287,
+      "interval": [
+       0.6052,
+       0.6513
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.759,
+      "interval": [
+       0.7407,
+       0.7765
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8249,
+      "N1": 0.3904,
+      "N2": 0.7728,
+      "N3": 0.4421,
+      "R": 0.7135
+     }
+    },
+    "reader": {
+     "accuracy": {
+      "value": 0.7773,
+      "interval": [
+       0.7636,
+       0.7902
+      ]
+     },
+     "kappa": {
+      "value": 0.6739,
+      "interval": [
+       0.6546,
+       0.6922
+      ]
+     },
+     "F1": {
+      "value": 0.6977,
+      "interval": [
+       0.6782,
+       0.716
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.862,
+      "interval": [
+       0.8493,
+       0.8733
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8903,
+      "N1": 0.4499,
+      "N2": 0.8148,
+      "N3": 0.4296,
+      "R": 0.9038
+     },
+     "kappa of each copy": [
+      0.6721,
+      0.6699,
+      0.6798
+     ]
+    },
+    "reader, frozen": {
+     "accuracy": {
+      "value": 0.7444,
+      "interval": [
+       0.7244,
+       0.7637
+      ]
+     },
+     "kappa": {
+      "value": 0.6263,
+      "interval": [
+       0.6004,
+       0.6516
+      ]
+     },
+     "F1": {
+      "value": 0.6536,
+      "interval": [
+       0.6326,
+       0.674
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.8051,
+      "interval": [
+       0.7877,
+       0.8222
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8334,
+      "N1": 0.3164,
+      "N2": 0.809,
+      "N3": 0.463,
+      "R": 0.8463
+     }
+    },
+    "card, no microvolts": {
+     "accuracy": {
+      "value": 0.7538,
+      "interval": [
+       0.7383,
+       0.7687
+      ]
+     },
+     "kappa": {
+      "value": 0.6397,
+      "interval": [
+       0.6181,
+       0.6601
+      ]
+     },
+     "F1": {
+      "value": 0.6653,
+      "interval": [
+       0.6463,
+       0.6832
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.8175,
+      "interval": [
+       0.8025,
+       0.8315
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8511,
+      "N1": 0.3801,
+      "N2": 0.8041,
+      "N3": 0.4206,
+      "R": 0.8706
+     }
+    },
+    "card, head only": {
+     "accuracy": {
+      "value": 0.7625,
+      "interval": [
+       0.7453,
+       0.7782
+      ]
+     },
+     "kappa": {
+      "value": 0.6476,
+      "interval": [
+       0.6237,
+       0.6696
+      ]
+     },
+     "F1": {
+      "value": 0.6676,
+      "interval": [
+       0.6472,
+       0.6863
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.8127,
+      "interval": [
+       0.7955,
+       0.8284
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8404,
+      "N1": 0.3762,
+      "N2": 0.8188,
+      "N3": 0.4537,
+      "R": 0.8488
+     }
+    },
+    "reader, head only": {
+     "accuracy": {
+      "value": 0.7691,
+      "interval": [
+       0.7555,
+       0.7821
+      ]
+     },
+     "kappa": {
+      "value": 0.6641,
+      "interval": [
+       0.6449,
+       0.6826
+      ]
+     },
+     "F1": {
+      "value": 0.6923,
+      "interval": [
+       0.6728,
+       0.7107
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.8584,
+      "interval": [
+       0.846,
+       0.8696
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8873,
+      "N1": 0.4559,
+      "N2": 0.8053,
+      "N3": 0.4125,
+      "R": 0.9006
+     },
+     "kappa of each copy": [
+      0.6627,
+      0.6592,
+      0.6704
+     ]
+    }
+   }
+  },
+  "headband": {
+   "title": "Zaragoza, headband",
+   "recordings": 128,
+   "people": 100,
+   "epochs": 116985,
+   "silent": 2774,
+   "systems": {
+    "card": {
+     "accuracy": {
+      "value": 0.7032,
+      "interval": [
+       0.6808,
+       0.7256
+      ]
+     },
+     "kappa": {
+      "value": 0.5594,
+      "interval": [
+       0.527,
+       0.5911
+      ]
+     },
+     "F1": {
+      "value": 0.599,
+      "interval": [
+       0.5749,
+       0.6224
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7198,
+      "interval": [
+       0.6919,
+       0.7468
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.7856,
+      "N1": 0.2966,
+      "N2": 0.7689,
+      "N3": 0.4022,
+      "R": 0.7416
+     }
+    },
+    "BrainCodes": {
+     "accuracy": {
+      "value": 0.7121,
+      "interval": [
+       0.6949,
+       0.7285
+      ]
+     },
+     "kappa": {
+      "value": 0.588,
+      "interval": [
+       0.5649,
+       0.6102
+      ]
+     },
+     "F1": {
+      "value": 0.6325,
+      "interval": [
+       0.6129,
+       0.6514
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7932,
+      "interval": [
+       0.7772,
+       0.8086
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8263,
+      "N1": 0.376,
+      "N2": 0.7694,
+      "N3": 0.3681,
+      "R": 0.8229
+     },
+     "kappa of each copy": [
+      0.5944,
+      0.5816
+     ]
+    },
+    "reader": {
+     "accuracy": {
+      "value": 0.7436,
+      "interval": [
+       0.7269,
+       0.7592
+      ]
+     },
+     "kappa": {
+      "value": 0.6284,
+      "interval": [
+       0.6058,
+       0.65
+      ]
+     },
+     "F1": {
+      "value": 0.663,
+      "interval": [
+       0.644,
+       0.6815
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.8256,
+      "interval": [
+       0.8106,
+       0.8398
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8428,
+      "N1": 0.4078,
+      "N2": 0.7864,
+      "N3": 0.4109,
+      "R": 0.8673
+     },
+     "kappa of each copy": [
+      0.6346,
+      0.6176,
+      0.6332
+     ]
+    },
+    "card, no microvolts": {
+     "accuracy": {
+      "value": 0.6993,
+      "interval": [
+       0.6755,
+       0.7217
+      ]
+     },
+     "kappa": {
+      "value": 0.5558,
+      "interval": [
+       0.5227,
+       0.5878
+      ]
+     },
+     "F1": {
+      "value": 0.5947,
+      "interval": [
+       0.5695,
+       0.619
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7177,
+      "interval": [
+       0.6894,
+       0.7443
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.789,
+      "N1": 0.282,
+      "N2": 0.767,
+      "N3": 0.3973,
+      "R": 0.7384
+     }
+    }
+   }
+  },
+  "healthy": {
+   "title": "Dreem, healthy sleepers",
+   "recordings": 25,
+   "people": 25,
+   "epochs": 24663,
+   "silent": 2,
+   "systems": {
+    "card": {
+     "accuracy": {
+      "value": 0.8344,
+      "interval": [
+       0.8114,
+       0.855
+      ]
+     },
+     "kappa": {
+      "value": 0.7636,
+      "interval": [
+       0.7312,
+       0.7923
+      ]
+     },
+     "F1": {
+      "value": 0.7693,
+      "interval": [
+       0.741,
+       0.7933
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7771,
+      "interval": [
+       0.7515,
+       0.7991
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8021,
+      "N1": 0.4798,
+      "N2": 0.8671,
+      "N3": 0.8102,
+      "R": 0.8874
+     }
+    },
+    "BrainCodes": {
+     "accuracy": {
+      "value": 0.8186,
+      "interval": [
+       0.7965,
+       0.8403
+      ]
+     },
+     "kappa": {
+      "value": 0.7444,
+      "interval": [
+       0.7126,
+       0.7738
+      ]
+     },
+     "F1": {
+      "value": 0.7661,
+      "interval": [
+       0.7407,
+       0.7887
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7891,
+      "interval": [
+       0.7634,
+       0.8109
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.7611,
+      "N1": 0.5457,
+      "N2": 0.8519,
+      "N3": 0.7674,
+      "R": 0.9043
+     },
+     "kappa of each copy": [
+      0.7422,
+      0.7466
+     ]
+    },
+    "BrainCodes, frozen": {
+     "accuracy": {
+      "value": 0.7515,
+      "interval": [
+       0.7182,
+       0.7814
+      ]
+     },
+     "kappa": {
+      "value": 0.6366,
+      "interval": [
+       0.5859,
+       0.6808
+      ]
+     },
+     "F1": {
+      "value": 0.644,
+      "interval": [
+       0.6015,
+       0.6775
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.6482,
+      "interval": [
+       0.6106,
+       0.6801
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.5982,
+      "N1": 0.2476,
+      "N2": 0.7999,
+      "N3": 0.754,
+      "R": 0.82
+     }
+    },
+    "reader": {
+     "accuracy": {
+      "value": 0.8593,
+      "interval": [
+       0.8382,
+       0.8789
+      ]
+     },
+     "kappa": {
+      "value": 0.8004,
+      "interval": [
+       0.7703,
+       0.8279
+      ]
+     },
+     "F1": {
+      "value": 0.8154,
+      "interval": [
+       0.7932,
+       0.835
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.834,
+      "interval": [
+       0.8141,
+       0.8511
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8325,
+      "N1": 0.6157,
+      "N2": 0.8853,
+      "N3": 0.8285,
+      "R": 0.9152
+     },
+     "kappa of each copy": [
+      0.7981,
+      0.7993,
+      0.8039
+     ]
+    },
+    "reader, frozen": {
+     "accuracy": {
+      "value": 0.8285,
+      "interval": [
+       0.8034,
+       0.8526
+      ]
+     },
+     "kappa": {
+      "value": 0.7548,
+      "interval": [
+       0.7196,
+       0.7878
+      ]
+     },
+     "F1": {
+      "value": 0.7754,
+      "interval": [
+       0.7472,
+       0.8008
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7819,
+      "interval": [
+       0.754,
+       0.8067
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8319,
+      "N1": 0.5144,
+      "N2": 0.8532,
+      "N3": 0.8028,
+      "R": 0.8749
+     }
+    },
+    "card, no microvolts": {
+     "accuracy": {
+      "value": 0.8246,
+      "interval": [
+       0.8028,
+       0.8449
+      ]
+     },
+     "kappa": {
+      "value": 0.75,
+      "interval": [
+       0.7193,
+       0.778
+      ]
+     },
+     "F1": {
+      "value": 0.7596,
+      "interval": [
+       0.731,
+       0.7827
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7691,
+      "interval": [
+       0.7417,
+       0.7918
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.7742,
+      "N1": 0.4837,
+      "N2": 0.8578,
+      "N3": 0.7936,
+      "R": 0.8886
+     }
+    },
+    "card, head only": {
+     "accuracy": {
+      "value": 0.8286,
+      "interval": [
+       0.8044,
+       0.8501
+      ]
+     },
+     "kappa": {
+      "value": 0.7541,
+      "interval": [
+       0.72,
+       0.7841
+      ]
+     },
+     "F1": {
+      "value": 0.7498,
+      "interval": [
+       0.7193,
+       0.774
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7544,
+      "interval": [
+       0.7279,
+       0.7769
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.7876,
+      "N1": 0.4132,
+      "N2": 0.8684,
+      "N3": 0.8185,
+      "R": 0.8613
+     }
+    },
+    "reader, head only": {
+     "accuracy": {
+      "value": 0.8507,
+      "interval": [
+       0.8287,
+       0.8714
+      ]
+     },
+     "kappa": {
+      "value": 0.789,
+      "interval": [
+       0.7578,
+       0.8176
+      ]
+     },
+     "F1": {
+      "value": 0.8047,
+      "interval": [
+       0.781,
+       0.8255
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.8245,
+      "interval": [
+       0.803,
+       0.8433
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8198,
+      "N1": 0.6027,
+      "N2": 0.8799,
+      "N3": 0.8213,
+      "R": 0.8998
+     },
+     "kappa of each copy": [
+      0.7862,
+      0.7889,
+      0.792
+     ]
+    }
+   }
+  },
+  "apnea": {
+   "title": "Dreem, sleep apnea",
+   "recordings": 55,
+   "people": 55,
+   "epochs": 53144,
+   "silent": 92,
+   "systems": {
+    "card": {
+     "accuracy": {
+      "value": 0.7973,
+      "interval": [
+       0.7694,
+       0.8222
+      ]
+     },
+     "kappa": {
+      "value": 0.7097,
+      "interval": [
+       0.671,
+       0.7441
+      ]
+     },
+     "F1": {
+      "value": 0.7187,
+      "interval": [
+       0.6917,
+       0.7443
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7571,
+      "interval": [
+       0.7276,
+       0.7842
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.7313,
+      "N1": 0.3583,
+      "N2": 0.8589,
+      "N3": 0.7805,
+      "R": 0.8648
+     }
+    },
+    "BrainCodes": {
+     "accuracy": {
+      "value": 0.7713,
+      "interval": [
+       0.7409,
+       0.7994
+      ]
+     },
+     "kappa": {
+      "value": 0.68,
+      "interval": [
+       0.6409,
+       0.7168
+      ]
+     },
+     "F1": {
+      "value": 0.701,
+      "interval": [
+       0.6709,
+       0.7293
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7652,
+      "interval": [
+       0.7374,
+       0.7914
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.6827,
+      "N1": 0.3951,
+      "N2": 0.8438,
+      "N3": 0.7282,
+      "R": 0.8549
+     },
+     "kappa of each copy": [
+      0.6762,
+      0.6838
+     ]
+    },
+    "BrainCodes, frozen": {
+     "accuracy": {
+      "value": 0.7161,
+      "interval": [
+       0.6819,
+       0.7491
+      ]
+     },
+     "kappa": {
+      "value": 0.5926,
+      "interval": [
+       0.5462,
+       0.6371
+      ]
+     },
+     "F1": {
+      "value": 0.6109,
+      "interval": [
+       0.5766,
+       0.644
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.6521,
+      "interval": [
+       0.622,
+       0.6811
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.6083,
+      "N1": 0.1952,
+      "N2": 0.793,
+      "N3": 0.7064,
+      "R": 0.7518
+     }
+    },
+    "reader": {
+     "accuracy": {
+      "value": 0.8229,
+      "interval": [
+       0.7999,
+       0.8431
+      ]
+     },
+     "kappa": {
+      "value": 0.7505,
+      "interval": [
+       0.7209,
+       0.7772
+      ]
+     },
+     "F1": {
+      "value": 0.7656,
+      "interval": [
+       0.7445,
+       0.7857
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.8255,
+      "interval": [
+       0.8068,
+       0.8433
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.7879,
+      "N1": 0.4691,
+      "N2": 0.8726,
+      "N3": 0.7782,
+      "R": 0.9203
+     },
+     "kappa of each copy": [
+      0.7508,
+      0.7431,
+      0.7575
+     ]
+    },
+    "reader, frozen": {
+     "accuracy": {
+      "value": 0.7982,
+      "interval": [
+       0.7736,
+       0.821
+      ]
+     },
+     "kappa": {
+      "value": 0.7117,
+      "interval": [
+       0.6795,
+       0.7423
+      ]
+     },
+     "F1": {
+      "value": 0.7208,
+      "interval": [
+       0.6969,
+       0.7444
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7587,
+      "interval": [
+       0.7362,
+       0.7813
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.7447,
+      "N1": 0.3593,
+      "N2": 0.8599,
+      "N3": 0.7758,
+      "R": 0.8646
+     }
+    },
+    "card, no microvolts": {
+     "accuracy": {
+      "value": 0.778,
+      "interval": [
+       0.7476,
+       0.8057
+      ]
+     },
+     "kappa": {
+      "value": 0.6829,
+      "interval": [
+       0.6406,
+       0.721
+      ]
+     },
+     "F1": {
+      "value": 0.6973,
+      "interval": [
+       0.6671,
+       0.7253
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7377,
+      "interval": [
+       0.7076,
+       0.7655
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.71,
+      "N1": 0.338,
+      "N2": 0.8392,
+      "N3": 0.7396,
+      "R": 0.8599
+     }
+    },
+    "card, head only": {
+     "accuracy": {
+      "value": 0.7965,
+      "interval": [
+       0.7692,
+       0.8214
+      ]
+     },
+     "kappa": {
+      "value": 0.7076,
+      "interval": [
+       0.6704,
+       0.7415
+      ]
+     },
+     "F1": {
+      "value": 0.7126,
+      "interval": [
+       0.6847,
+       0.7392
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7474,
+      "interval": [
+       0.7197,
+       0.7739
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.7212,
+      "N1": 0.3528,
+      "N2": 0.8637,
+      "N3": 0.791,
+      "R": 0.8343
+     }
+    },
+    "reader, head only": {
+     "accuracy": {
+      "value": 0.8163,
+      "interval": [
+       0.7939,
+       0.8364
+      ]
+     },
+     "kappa": {
+      "value": 0.7419,
+      "interval": [
+       0.7128,
+       0.7685
+      ]
+     },
+     "F1": {
+      "value": 0.7579,
+      "interval": [
+       0.7363,
+       0.7781
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.8181,
+      "interval": [
+       0.7994,
+       0.8362
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.7867,
+      "N1": 0.4743,
+      "N2": 0.8658,
+      "N3": 0.7605,
+      "R": 0.9021
+     },
+     "kappa of each copy": [
+      0.7444,
+      0.7317,
+      0.7496
+     ]
+    }
+   }
+  },
+  "leiden": {
+   "title": "Leiden (Sleep-EDF)",
+   "recordings": 153,
+   "people": 78,
+   "epochs": 195469,
+   "silent": 0,
+   "systems": {
+    "card": {
+     "accuracy": {
+      "value": 0.7722,
+      "interval": [
+       0.7533,
+       0.7905
+      ]
+     },
+     "kappa": {
+      "value": 0.6916,
+      "interval": [
+       0.6657,
+       0.7164
+      ]
+     },
+     "F1": {
+      "value": 0.7029,
+      "interval": [
+       0.6788,
+       0.725
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7437,
+      "interval": [
+       0.7271,
+       0.7598
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.8895,
+      "N1": 0.4008,
+      "N2": 0.7965,
+      "N3": 0.6737,
+      "R": 0.7538
+     }
+    },
+    "reader": {
+     "accuracy": {
+      "value": 0.8214,
+      "interval": [
+       0.8061,
+       0.8351
+      ]
+     },
+     "kappa": {
+      "value": 0.7579,
+      "interval": [
+       0.7376,
+       0.776
+      ]
+     },
+     "F1": {
+      "value": 0.7636,
+      "interval": [
+       0.7454,
+       0.7799
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.7987,
+      "interval": [
+       0.7866,
+       0.8107
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.9335,
+      "N1": 0.5059,
+      "N2": 0.8216,
+      "N3": 0.7064,
+      "R": 0.8506
+     },
+     "kappa of each copy": [
+      0.7578,
+      0.7544,
+      0.7615
+     ]
+    }
+   }
+  },
+  "home": {
+   "title": "At home (prefSLEEP-8)",
+   "recordings": 8,
+   "people": 8,
+   "epochs": 7775,
+   "silent": 0,
+   "systems": {
+    "card": {
+     "accuracy": {
+      "value": 0.7033,
+      "interval": [
+       0.6388,
+       0.7677
+      ]
+     },
+     "kappa": {
+      "value": 0.5476,
+      "interval": [
+       0.4581,
+       0.6339
+      ]
+     },
+     "F1": {
+      "value": 0.5556,
+      "interval": [
+       0.5076,
+       0.6004
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.6217,
+      "interval": [
+       0.5787,
+       0.6835
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.6086,
+      "N1": 0.166,
+      "N2": 0.7966,
+      "N3": 0.4605,
+      "R": 0.7464
+     }
+    },
+    "reader": {
+     "accuracy": {
+      "value": 0.7002,
+      "interval": [
+       0.6304,
+       0.7724
+      ]
+     },
+     "kappa": {
+      "value": 0.545,
+      "interval": [
+       0.4502,
+       0.6452
+      ]
+     },
+     "F1": {
+      "value": 0.5741,
+      "interval": [
+       0.5116,
+       0.6399
+      ]
+     },
+     "balanced accuracy": {
+      "value": 0.6418,
+      "interval": [
+       0.5739,
+       0.7274
+      ]
+     },
+     "F1 of each stage": {
+      "W": 0.5609,
+      "N1": 0.2531,
+      "N2": 0.7786,
+      "N3": 0.4639,
+      "R": 0.8138
+     },
+     "kappa of each copy": [
+      0.5317,
+      0.5377,
+      0.5654
+     ]
+    }
+   }
+  }
+ },
+ "comparisons": {
+  "main": {
+   "boston: card - BrainCodes": {
+    "value": -0.0153,
+    "interval": [
+     -0.0272,
+     -0.0034
+    ],
+    "p": 0.0136,
+    "p corrected": 0.0272
+   },
+   "boston: card - BrainCodes, frozen": {
+    "value": 0.0444,
+    "interval": [
+     0.0312,
+     0.0588
+    ],
+    "p": 0.0002,
+    "p corrected": 0.0012
+   },
+   "boston: card - reader": {
+    "value": -0.0374,
+    "interval": [
+     -0.05,
+     -0.0264
+    ],
+    "p": 0.0002,
+    "p corrected": 0.0012
+   },
+   "hague: card - BrainCodes": {
+    "value": 0.0022,
+    "interval": [
+     -0.0059,
+     0.0106
+    ],
+    "p": 0.5945,
+    "p corrected": 0.5945
+   },
+   "hague: card - BrainCodes, frozen": {
+    "value": 0.1246,
+    "interval": [
+     0.1052,
+     0.1453
+    ],
+    "p": 0.0002,
+    "p corrected": 0.0012
+   },
+   "hague: card - reader": {
+    "value": -0.038,
+    "interval": [
+     -0.0499,
+     -0.0272
+    ],
+    "p": 0.0002,
+    "p corrected": 0.0012
+   },
+   "zaragoza: card - BrainCodes": {
+    "value": -0.0026,
+    "interval": [
+     -0.0155,
+     0.009
+    ],
+    "p": 0.7029
+   },
+   "zaragoza: card - BrainCodes, frozen": {
+    "value": 0.0574,
+    "interval": [
+     0.0427,
+     0.0729
+    ],
+    "p": 0.0002
+   },
+   "zaragoza: card - reader": {
+    "value": -0.0283,
+    "interval": [
+     -0.0418,
+     -0.0163
+    ],
+    "p": 0.0002
+   },
+   "headband: card - BrainCodes": {
+    "value": -0.0286,
+    "interval": [
+     -0.0503,
+     -0.0066
+    ],
+    "p": 0.0126
+   },
+   "headband: card - reader": {
+    "value": -0.069,
+    "interval": [
+     -0.0937,
+     -0.0453
+    ],
+    "p": 0.0002
+   },
+   "healthy: card - BrainCodes": {
+    "value": 0.0192,
+    "interval": [
+     -0.0037,
+     0.0419
+    ],
+    "p": 0.1
+   },
+   "healthy: card - BrainCodes, frozen": {
+    "value": 0.127,
+    "interval": [
+     0.0977,
+     0.1611
+    ],
+    "p": 0.0002
+   },
+   "healthy: card - reader": {
+    "value": -0.0368,
+    "interval": [
+     -0.0584,
+     -0.0185
+    ],
+    "p": 0.0002
+   },
+   "apnea: card - BrainCodes": {
+    "value": 0.0297,
+    "interval": [
+     0.0131,
+     0.0464
+    ],
+    "p": 0.0006
+   },
+   "apnea: card - BrainCodes, frozen": {
+    "value": 0.1171,
+    "interval": [
+     0.094,
+     0.1409
+    ],
+    "p": 0.0002
+   },
+   "apnea: card - reader": {
+    "value": -0.0408,
+    "interval": [
+     -0.0605,
+     -0.0231
+    ],
+    "p": 0.0002
+   },
+   "leiden: card - reader": {
+    "value": -0.0663,
+    "interval": [
+     -0.0838,
+     -0.0507
+    ],
+    "p": 0.0002
+   },
+   "home: card - reader": {
+    "value": 0.0025,
+    "interval": [
+     -0.0246,
+     0.0295
+    ],
+    "p": 0.8543
+   }
+  },
+  "brain channels only": {
+   "boston: card, head only - BrainCodes": {
+    "value": -0.0305,
+    "interval": [
+     -0.0459,
+     -0.0169
+    ],
+    "p": 0.0002,
+    "p corrected": 0.0008
+   },
+   "boston: reader, head only - BrainCodes": {
+    "value": 0.0104,
+    "interval": [
+     0.0027,
+     0.0183
+    ],
+    "p": 0.007,
+    "p corrected": 0.007
+   },
+   "hague: card, head only - BrainCodes": {
+    "value": -0.0221,
+    "interval": [
+     -0.0319,
+     -0.0122
+    ],
+    "p": 0.0002,
+    "p corrected": 0.0008
+   },
+   "hague: reader, head only - BrainCodes": {
+    "value": 0.046,
+    "interval": [
+     0.0365,
+     0.0564
+    ],
+    "p": 0.0002,
+    "p corrected": 0.0008
+   },
+   "zaragoza: card, head only - BrainCodes": {
+    "value": -0.0006,
+    "interval": [
+     -0.0124,
+     0.0104
+    ],
+    "p": 0.9351
+   },
+   "zaragoza: reader, head only - BrainCodes": {
+    "value": 0.0159,
+    "interval": [
+     0.0061,
+     0.0266
+    ],
+    "p": 0.0008
+   },
+   "healthy: card, head only - BrainCodes": {
+    "value": 0.0097,
+    "interval": [
+     -0.0162,
+     0.034
+    ],
+    "p": 0.4472
+   },
+   "healthy: reader, head only - BrainCodes": {
+    "value": 0.0446,
+    "interval": [
+     0.0271,
+     0.0627
+    ],
+    "p": 0.0002
+   },
+   "apnea: card, head only - BrainCodes": {
+    "value": 0.0275,
+    "interval": [
+     0.0104,
+     0.0448
+    ],
+    "p": 0.001
+   },
+   "apnea: reader, head only - BrainCodes": {
+    "value": 0.0618,
+    "interval": [
+     0.0441,
+     0.0796
+    ],
+    "p": 0.0002
+   }
+  },
+  "microvolts": {
+   "boston: card - card, no microvolts": {
+    "value": 0.0018,
+    "interval": [
+     -0.0067,
+     0.0094
+    ],
+    "p": 0.6583,
+    "p corrected": 0.6583
+   },
+   "hague: card - card, no microvolts": {
+    "value": 0.0332,
+    "interval": [
+     0.026,
+     0.04
+    ],
+    "p": 0.0002,
+    "p corrected": 0.0004
+   },
+   "zaragoza: card - card, no microvolts": {
+    "value": 0.0059,
+    "interval": [
+     -0.0005,
+     0.0119
+    ],
+    "p": 0.0704
+   },
+   "headband: card - card, no microvolts": {
+    "value": 0.0036,
+    "interval": [
+     -0.0036,
+     0.0111
+    ],
+    "p": 0.3512
+   },
+   "healthy: card - card, no microvolts": {
+    "value": 0.0136,
+    "interval": [
+     0.0064,
+     0.0207
+    ],
+    "p": 0.0004
+   },
+   "apnea: card - card, no microvolts": {
+    "value": 0.0268,
+    "interval": [
+     0.018,
+     0.0358
+    ],
+    "p": 0.0002
+   }
+  }
+ },
+ "proven": {
+  "boston": {
+   "proven": {
+    "value": 0.6839,
+    "interval": [
+     0.6433,
+     0.7181
+    ]
+   },
+   "proven answers right": {
+    "value": 0.8666,
+    "interval": [
+     0.8448,
+     0.8824
+    ]
+   },
+   "other answers right": {
+    "value": 0.6169,
+    "interval": [
+     0.5809,
+     0.6483
+    ]
+   },
+   "proven answers right - others": {
+    "value": 0.2498,
+    "interval": [
+     0.2162,
+     0.2867
+    ]
+   },
+   "all answers right": {
+    "value": 0.7877,
+    "interval": [
+     0.7648,
+     0.8066
+    ]
+   },
+   "guarantee alone": {
+    "share": {
+     "value": 0.7606,
+     "interval": [
+      0.7429,
+      0.7767
+     ]
+    },
+    "right": {
+     "value": 0.8621,
+     "interval": [
+      0.8403,
+      0.8792
+     ]
+    }
+   },
+   "after getting to know the laboratory": {
+    "share": {
+     "value": 0.6968,
+     "interval": [
+      0.656,
+      0.7309
+     ]
+    },
+    "right": {
+     "value": 0.867,
+     "interval": [
+      0.8456,
+      0.8827
+     ]
+    }
+   },
+   "usual nights": 0.95,
+   "reader with proof": {
+    "proven": {
+     "value": 0.6568,
+     "interval": [
+      0.6166,
+      0.6915
+     ]
+    },
+    "proven answers right": {
+     "value": 0.8848,
+     "interval": [
+      0.8623,
+      0.9004
+     ]
+    },
+    "other answers right": {
+     "value": 0.6853,
+     "interval": [
+      0.6581,
+      0.7099
+     ]
+    },
+    "all answers right": {
+     "value": 0.8163,
+     "interval": [
+      0.796,
+      0.8335
+     ]
+    }
+   },
+   "reader, equally many answers it is most sure of, right": {
+    "value": 0.9074,
+    "interval": [
+     0.8895,
+     0.9213
+    ]
+   },
+   "proven answers right - reader's": {
+    "value": -0.0408,
+    "interval": [
+     -0.0494,
+     -0.0313
+    ]
+   },
+   "BrainCodes, equally many answers it is most sure of, right": {
+    "value": 0.8962,
+    "interval": [
+     0.8828,
+     0.9079
+    ]
+   },
+   "proven answers right - BrainCodes's": {
+    "value": -0.0295,
+    "interval": [
+     -0.0468,
+     -0.0158
+    ]
+   },
+   "proven, for each answer": {
+    "W": 0.6835,
+    "N1": 0.5269,
+    "N2": 0.7567,
+    "N3": 0.5617,
+    "R": 0.7685
+   }
+  },
+  "hague": {
+   "proven": {
+    "value": 0.6683,
+    "interval": [
+     0.6351,
+     0.6984
+    ]
+   },
+   "proven answers right": {
+    "value": 0.8595,
+    "interval": [
+     0.8476,
+     0.8713
+    ]
+   },
+   "other answers right": {
+    "value": 0.6166,
+    "interval": [
+     0.5892,
+     0.6422
+    ]
+   },
+   "proven answers right - others": {
+    "value": 0.2429,
+    "interval": [
+     0.2177,
+     0.2702
+    ]
+   },
+   "all answers right": {
+    "value": 0.7789,
+    "interval": [
+     0.7635,
+     0.7933
+    ]
+   },
+   "guarantee alone": {
+    "share": {
+     "value": 0.7502,
+     "interval": [
+      0.7368,
+      0.7626
+     ]
+    },
+    "right": {
+     "value": 0.8565,
+     "interval": [
+      0.843,
+      0.8692
+     ]
+    }
+   },
+   "after getting to know the laboratory": {
+    "share": {
+     "value": 0.7003,
+     "interval": [
+      0.6722,
+      0.725
+     ]
+    },
+    "right": {
+     "value": 0.8603,
+     "interval": [
+      0.8486,
+      0.8719
+     ]
+    }
+   },
+   "usual nights": 0.9338,
+   "reader with proof": {
+    "proven": {
+     "value": 0.6329,
+     "interval": [
+      0.6007,
+      0.6629
+     ]
+    },
+    "proven answers right": {
+     "value": 0.8828,
+     "interval": [
+      0.8717,
+      0.8935
+     ]
+    },
+    "other answers right": {
+     "value": 0.6743,
+     "interval": [
+      0.6523,
+      0.6957
+     ]
+    },
+    "all answers right": {
+     "value": 0.8062,
+     "interval": [
+      0.7935,
+      0.8186
+     ]
+    }
+   },
+   "reader, equally many answers it is most sure of, right": {
+    "value": 0.9076,
+    "interval": [
+     0.8957,
+     0.9186
+    ]
+   },
+   "proven answers right - reader's": {
+    "value": -0.0481,
+    "interval": [
+     -0.0551,
+     -0.0407
+    ]
+   },
+   "BrainCodes, equally many answers it is most sure of, right": {
+    "value": 0.8801,
+    "interval": [
+     0.8664,
+     0.8931
+    ]
+   },
+   "proven answers right - BrainCodes's": {
+    "value": -0.0206,
+    "interval": [
+     -0.0292,
+     -0.0113
+    ]
+   },
+   "proven, for each answer": {
+    "W": 0.628,
+    "N1": 0.441,
+    "N2": 0.7381,
+    "N3": 0.5502,
+    "R": 0.7724
+   }
+  },
+  "zaragoza": {
+   "proven": {
+    "value": 0.5526,
+    "interval": [
+     0.4886,
+     0.6152
+    ]
+   },
+   "proven answers right": {
+    "value": 0.8304,
+    "interval": [
+     0.8142,
+     0.8457
+    ]
+   },
+   "other answers right": {
+    "value": 0.6692,
+    "interval": [
+     0.6359,
+     0.6965
+    ]
+   },
+   "proven answers right - others": {
+    "value": 0.1612,
+    "interval": [
+     0.1323,
+     0.1948
+    ]
+   },
+   "all answers right": {
+    "value": 0.7582,
+    "interval": [
+     0.7417,
+     0.7739
+    ]
+   },
+   "guarantee alone": {
+    "share": {
+     "value": 0.7957,
+     "interval": [
+      0.7812,
+      0.8096
+     ]
+    },
+    "right": {
+     "value": 0.8239,
+     "interval": [
+      0.8085,
+      0.8383
+     ]
+    }
+   },
+   "after getting to know the laboratory": {
+    "share": {
+     "value": 0.6748,
+     "interval": [
+      0.6187,
+      0.7272
+     ]
+    },
+    "right": {
+     "value": 0.8264,
+     "interval": [
+      0.8111,
+      0.841
+     ]
+    }
+   },
+   "usual nights": 0.7734,
+   "reader with proof": {
+    "proven": {
+     "value": 0.5321,
+     "interval": [
+      0.4698,
+      0.5929
+     ]
+    },
+    "proven answers right": {
+     "value": 0.8463,
+     "interval": [
+      0.8306,
+      0.8611
+     ]
+    },
+    "other answers right": {
+     "value": 0.6956,
+     "interval": [
+      0.6656,
+      0.7214
+     ]
+    },
+    "all answers right": {
+     "value": 0.7758,
+     "interval": [
+      0.7614,
+      0.7892
+     ]
+    }
+   },
+   "reader, equally many answers it is most sure of, right": {
+    "value": 0.8699,
+    "interval": [
+     0.8539,
+     0.8843
+    ]
+   },
+   "proven answers right - reader's": {
+    "value": -0.0395,
+    "interval": [
+     -0.0513,
+     -0.028
+    ]
+   },
+   "BrainCodes, equally many answers it is most sure of, right": {
+    "value": 0.8454,
+    "interval": [
+     0.8269,
+     0.8623
+    ]
+   },
+   "proven answers right - BrainCodes's": {
+    "value": -0.015,
+    "interval": [
+     -0.0281,
+     -0.002
+    ]
+   },
+   "proven, for each answer": {
+    "W": 0.4853,
+    "N1": 0.3744,
+    "N2": 0.6399,
+    "N3": 0.428,
+    "R": 0.6145
+   }
+  },
+  "headband": {
+   "proven": {
+    "value": 0.5223,
+    "interval": [
+     0.4806,
+     0.5612
+    ]
+   },
+   "proven answers right": {
+    "value": 0.8434,
+    "interval": [
+     0.8267,
+     0.8599
+    ]
+   },
+   "other answers right": {
+    "value": 0.5499,
+    "interval": [
+     0.522,
+     0.5781
+    ]
+   },
+   "proven answers right - others": {
+    "value": 0.2934,
+    "interval": [
+     0.2684,
+     0.3186
+    ]
+   },
+   "all answers right": {
+    "value": 0.7032,
+    "interval": [
+     0.6808,
+     0.7256
+    ]
+   },
+   "guarantee alone": {
+    "share": {
+     "value": 0.6529,
+     "interval": [
+      0.6316,
+      0.6738
+     ]
+    },
+    "right": {
+     "value": 0.8016,
+     "interval": [
+      0.7782,
+      0.8242
+     ]
+    }
+   },
+   "after getting to know the laboratory": {
+    "share": {
+     "value": 0.5973,
+     "interval": [
+      0.5617,
+      0.6308
+     ]
+    },
+    "right": {
+     "value": 0.8185,
+     "interval": [
+      0.7988,
+      0.8378
+     ]
+    }
+   },
+   "usual nights": 0.9062,
+   "reader with proof": {
+    "proven": {
+     "value": 0.495,
+     "interval": [
+      0.4535,
+      0.5342
+     ]
+    },
+    "proven answers right": {
+     "value": 0.8627,
+     "interval": [
+      0.8469,
+      0.8778
+     ]
+    },
+    "other answers right": {
+     "value": 0.6364,
+     "interval": [
+      0.6065,
+      0.6651
+     ]
+    },
+    "all answers right": {
+     "value": 0.7484,
+     "interval": [
+      0.7316,
+      0.7642
+     ]
+    }
+   },
+   "reader, equally many answers it is most sure of, right": {
+    "value": 0.8504,
+    "interval": [
+     0.8292,
+     0.8699
+    ]
+   },
+   "proven answers right - reader's": {
+    "value": -0.007,
+    "interval": [
+     -0.0222,
+     0.0104
+    ]
+   },
+   "BrainCodes, equally many answers it is most sure of, right": {
+    "value": 0.7958,
+    "interval": [
+     0.7737,
+     0.817
+    ]
+   },
+   "proven answers right - BrainCodes's": {
+    "value": 0.0475,
+    "interval": [
+     0.0314,
+     0.0644
+    ]
+   },
+   "proven, for each answer": {
+    "W": 0.4705,
+    "N1": 0.2202,
+    "N2": 0.6453,
+    "N3": 0.4016,
+    "R": 0.5127
+   }
+  },
+  "healthy": {
+   "proven": {
+    "value": 0.5846,
+    "interval": [
+     0.4575,
+     0.7012
+    ]
+   },
+   "proven answers right": {
+    "value": 0.8959,
+    "interval": [
+     0.87,
+     0.9174
+    ]
+   },
+   "other answers right": {
+    "value": 0.748,
+    "interval": [
+     0.6831,
+     0.7949
+    ]
+   },
+   "proven answers right - others": {
+    "value": 0.1479,
+    "interval": [
+     0.0971,
+     0.2138
+    ]
+   },
+   "all answers right": {
+    "value": 0.8344,
+    "interval": [
+     0.8114,
+     0.855
+    ]
+   },
+   "guarantee alone": {
+    "share": {
+     "value": 0.8159,
+     "interval": [
+      0.7949,
+      0.8343
+     ]
+    },
+    "right": {
+     "value": 0.9019,
+     "interval": [
+      0.8809,
+      0.9196
+     ]
+    }
+   },
+   "after getting to know the laboratory": {
+    "share": {
+     "value": 0.7063,
+     "interval": [
+      0.6007,
+      0.7897
+     ]
+    },
+    "right": {
+     "value": 0.9026,
+     "interval": [
+      0.8801,
+      0.9215
+     ]
+    }
+   },
+   "usual nights": 0.8,
+   "reader with proof": {
+    "proven": {
+     "value": 0.5642,
+     "interval": [
+      0.441,
+      0.6781
+     ]
+    },
+    "proven answers right": {
+     "value": 0.9177,
+     "interval": [
+      0.8929,
+      0.9384
+     ]
+    },
+    "other answers right": {
+     "value": 0.7796,
+     "interval": [
+      0.724,
+      0.8227
+     ]
+    },
+    "all answers right": {
+     "value": 0.8575,
+     "interval": [
+      0.835,
+      0.878
+     ]
+    }
+   },
+   "reader, equally many answers it is most sure of, right": {
+    "value": 0.9699,
+    "interval": [
+     0.9541,
+     0.982
+    ]
+   },
+   "proven answers right - reader's": {
+    "value": -0.074,
+    "interval": [
+     -0.0892,
+     -0.0606
+    ]
+   },
+   "BrainCodes, equally many answers it is most sure of, right": {
+    "value": 0.9306,
+    "interval": [
+     0.91,
+     0.9486
+    ]
+   },
+   "proven answers right - BrainCodes's": {
+    "value": -0.0347,
+    "interval": [
+     -0.0525,
+     -0.0145
+    ]
+   },
+   "experts": {
+    "two experts agree, all answers": {
+     "value": 0.7905,
+     "interval": [
+      0.7557,
+      0.8181
+     ]
+    },
+    "two experts agree, proven": {
+     "value": 0.8278,
+     "interval": [
+      0.8015,
+      0.8529
+     ]
+    },
+    "two experts agree, others": {
+     "value": 0.7381,
+     "interval": [
+      0.6826,
+      0.7822
+     ]
+    },
+    "card agrees with an expert, all answers": {
+     "value": 0.7906,
+     "interval": [
+      0.7658,
+      0.8136
+     ]
+    },
+    "card agrees with an expert, proven": {
+     "value": 0.8497,
+     "interval": [
+      0.8224,
+      0.8739
+     ]
+    },
+    "card agrees with an expert, others": {
+     "value": 0.7074,
+     "interval": [
+      0.6559,
+      0.7495
+     ]
+    }
+   },
+   "proven, for each answer": {
+    "W": 0.595,
+    "N1": 0.3719,
+    "N2": 0.6308,
+    "N3": 0.3924,
+    "R": 0.7008
+   }
+  },
+  "apnea": {
+   "proven": {
+    "value": 0.6679,
+    "interval": [
+     0.5978,
+     0.7302
+    ]
+   },
+   "proven answers right": {
+    "value": 0.877,
+    "interval": [
+     0.8548,
+     0.8958
+    ]
+   },
+   "other answers right": {
+    "value": 0.6369,
+    "interval": [
+     0.5851,
+     0.6833
+    ]
+   },
+   "proven answers right - others": {
+    "value": 0.2401,
+    "interval": [
+     0.1979,
+     0.287
+    ]
+   },
+   "all answers right": {
+    "value": 0.7973,
+    "interval": [
+     0.7694,
+     0.8222
+    ]
+   },
+   "guarantee alone": {
+    "share": {
+     "value": 0.7978,
+     "interval": [
+      0.7763,
+      0.8178
+     ]
+    },
+    "right": {
+     "value": 0.8745,
+     "interval": [
+      0.8535,
+      0.8928
+     ]
+    }
+   },
+   "after getting to know the laboratory": {
+    "share": {
+     "value": 0.7158,
+     "interval": [
+      0.6538,
+      0.7681
+     ]
+    },
+    "right": {
+     "value": 0.8784,
+     "interval": [
+      0.8565,
+      0.8967
+     ]
+    }
+   },
+   "usual nights": 0.8909,
+   "reader with proof": {
+    "proven": {
+     "value": 0.6372,
+     "interval": [
+      0.5679,
+      0.6996
+     ]
+    },
+    "proven answers right": {
+     "value": 0.9054,
+     "interval": [
+      0.89,
+      0.9191
+     ]
+    },
+    "other answers right": {
+     "value": 0.6795,
+     "interval": [
+      0.6365,
+      0.7164
+     ]
+    },
+    "all answers right": {
+     "value": 0.8235,
+     "interval": [
+      0.7993,
+      0.8448
+     ]
+    }
+   },
+   "reader, equally many answers it is most sure of, right": {
+    "value": 0.9344,
+    "interval": [
+     0.921,
+     0.9462
+    ]
+   },
+   "proven answers right - reader's": {
+    "value": -0.0574,
+    "interval": [
+     -0.0732,
+     -0.0421
+    ]
+   },
+   "BrainCodes, equally many answers it is most sure of, right": {
+    "value": 0.8838,
+    "interval": [
+     0.8596,
+     0.9055
+    ]
+   },
+   "proven answers right - BrainCodes's": {
+    "value": -0.0068,
+    "interval": [
+     -0.025,
+     0.0134
+    ]
+   },
+   "experts": {
+    "two experts agree, all answers": {
+     "value": 0.7751,
+     "interval": [
+      0.7516,
+      0.7958
+     ]
+    },
+    "two experts agree, proven": {
+     "value": 0.8112,
+     "interval": [
+      0.7881,
+      0.8314
+     ]
+    },
+    "two experts agree, others": {
+     "value": 0.7023,
+     "interval": [
+      0.6734,
+      0.7287
+     ]
+    },
+    "card agrees with an expert, all answers": {
+     "value": 0.7552,
+     "interval": [
+      0.7286,
+      0.7791
+     ]
+    },
+    "card agrees with an expert, proven": {
+     "value": 0.828,
+     "interval": [
+      0.806,
+      0.8474
+     ]
+    },
+    "card agrees with an expert, others": {
+     "value": 0.6087,
+     "interval": [
+      0.5631,
+      0.6493
+     ]
+    }
+   },
+   "proven, for each answer": {
+    "W": 0.6329,
+    "N1": 0.4114,
+    "N2": 0.7329,
+    "N3": 0.4989,
+    "R": 0.7802
+   }
+  },
+  "leiden": {
+   "proven": {
+    "value": 0.7453,
+    "interval": [
+     0.7027,
+     0.7836
+    ]
+   },
+   "proven answers right": {
+    "value": 0.8269,
+    "interval": [
+     0.81,
+     0.8427
+    ]
+   },
+   "other answers right": {
+    "value": 0.6122,
+    "interval": [
+     0.5794,
+     0.6427
+    ]
+   },
+   "proven answers right - others": {
+    "value": 0.2146,
+    "interval": [
+     0.186,
+     0.2451
+    ]
+   },
+   "all answers right": {
+    "value": 0.7722,
+    "interval": [
+     0.7533,
+     0.7905
+    ]
+   },
+   "guarantee alone": {
+    "share": {
+     "value": 0.8435,
+     "interval": [
+      0.8296,
+      0.8571
+     ]
+    },
+    "right": {
+     "value": 0.8259,
+     "interval": [
+      0.8089,
+      0.8416
+     ]
+    }
+   },
+   "after getting to know the laboratory": {
+    "share": {
+     "value": 0.7776,
+     "interval": [
+      0.7382,
+      0.8116
+     ]
+    },
+    "right": {
+     "value": 0.8272,
+     "interval": [
+      0.8094,
+      0.8434
+     ]
+    }
+   },
+   "usual nights": 0.9346,
+   "reader with proof": {
+    "proven": {
+     "value": 0.6942,
+     "interval": [
+      0.6513,
+      0.7344
+     ]
+    },
+    "proven answers right": {
+     "value": 0.8693,
+     "interval": [
+      0.8561,
+      0.8818
+     ]
+    },
+    "other answers right": {
+     "value": 0.7119,
+     "interval": [
+      0.6827,
+      0.7379
+     ]
+    },
+    "all answers right": {
+     "value": 0.8212,
+     "interval": [
+      0.8058,
+      0.8348
+     ]
+    }
+   },
+   "reader, equally many answers it is most sure of, right": {
+    "value": 0.9037,
+    "interval": [
+     0.8925,
+     0.914
+    ]
+   },
+   "proven answers right - reader's": {
+    "value": -0.0769,
+    "interval": [
+     -0.0906,
+     -0.0645
+    ]
+   },
+   "proven, for each answer": {
+    "W": 0.7726,
+    "N1": 0.4781,
+    "N2": 0.8134,
+    "N3": 0.6972,
+    "R": 0.7053
+   }
+  },
+  "home": {
+   "proven": {
+    "value": 0.3709,
+    "interval": [
+     0.1008,
+     0.6587
+    ]
+   },
+   "proven answers right": {
+    "value": 0.819,
+    "interval": [
+     0.7218,
+     0.8785
+    ]
+   },
+   "other answers right": {
+    "value": 0.635,
+    "interval": [
+     0.5746,
+     0.6836
+    ]
+   },
+   "proven answers right - others": {
+    "value": 0.184,
+    "interval": [
+     0.0797,
+     0.2646
+    ]
+   },
+   "all answers right": {
+    "value": 0.7033,
+    "interval": [
+     0.6388,
+     0.7677
+    ]
+   },
+   "guarantee alone": {
+    "share": {
+     "value": 0.7464,
+     "interval": [
+      0.6582,
+      0.8233
+     ]
+    },
+    "right": {
+     "value": 0.7865,
+     "interval": [
+      0.7331,
+      0.836
+     ]
+    }
+   },
+   "after getting to know the laboratory": {
+    "share": {
+     "value": 0.6417,
+     "interval": [
+      0.4297,
+      0.806
+     ]
+    },
+    "right": {
+     "value": 0.7827,
+     "interval": [
+      0.7201,
+      0.8398
+     ]
+    }
+   },
+   "usual nights": 0.5,
+   "reader with proof": {
+    "proven": {
+     "value": 0.332,
+     "interval": [
+      0.0904,
+      0.5864
+     ]
+    },
+    "proven answers right": {
+     "value": 0.8454,
+     "interval": [
+      0.734,
+      0.915
+     ]
+    },
+    "other answers right": {
+     "value": 0.6159,
+     "interval": [
+      0.5518,
+      0.6701
+     ]
+    },
+    "all answers right": {
+     "value": 0.6921,
+     "interval": [
+      0.6194,
+      0.7679
+     ]
+    }
+   },
+   "reader, equally many answers it is most sure of, right": {
+    "value": 0.8846,
+    "interval": [
+     0.8097,
+     0.9375
+    ]
+   },
+   "proven answers right - reader's": {
+    "value": -0.0656,
+    "interval": [
+     -0.1069,
+     -0.0282
+    ]
+   },
+   "proven, for each answer": {
+    "W": 0.2335,
+    "N1": 0.1224,
+    "N2": 0.4236,
+    "N3": 0.3064,
+    "R": 0.4265
+   }
+  }
+ },
+ "attacks": {
+  "within the limits": {
+   "all": {
+    "proven": 115708,
+    "proven_changed": 0,
+    "others": 32293,
+    "others_changed": 30928,
+    "recordings": 148
+   },
+   "boston": {
+    "proven": 14477,
+    "proven_changed": 0,
+    "others": 4016,
+    "others_changed": 3826
+   },
+   "hague": {
+    "proven": 13296,
+    "proven_changed": 0,
+    "others": 4732,
+    "others_changed": 4527
+   },
+   "zaragoza": {
+    "proven": 15884,
+    "proven_changed": 0,
+    "others": 3698,
+    "others_changed": 3543
+   },
+   "headband": {
+    "proven": 12467,
+    "proven_changed": 0,
+    "others": 6076,
+    "others_changed": 5504
+   },
+   "healthy": {
+    "proven": 16155,
+    "proven_changed": 0,
+    "others": 3667,
+    "others_changed": 3557
+   },
+   "apnea": {
+    "proven": 15408,
+    "proven_changed": 0,
+    "others": 3855,
+    "others_changed": 3725
+   },
+   "leiden": {
+    "proven": 22184,
+    "proven_changed": 0,
+    "others": 4257,
+    "others_changed": 4254
+   },
+   "home": {
+    "proven": 5837,
+    "proven_changed": 0,
+    "others": 1992,
+    "others_changed": 1992
+   }
+  },
+  "forged sheets": {
+   "honest sheets": {
+    "rejected": 0,
+    "of": 148001
+   },
+   "one reading changed by 2 %": {
+    "rejected": 7041,
+    "of": 7051
+   },
+   "the sheet of another epoch": {
+    "rejected": 7052,
+    "of": 7052
+   },
+   "the sheet of another person": {
+    "rejected": 7035,
+    "of": 7035
+   },
+   "another answer": {
+    "rejected": 7035,
+    "of": 7035
+   },
+   "another card": {
+    "rejected": 148001,
+    "of": 148001
+   }
+  },
+  "disturbed": {
+   "boston": {
+    "none": {
+     "card": {
+      "right": {
+       "value": 0.7891,
+       "interval": [
+        0.7507,
+        0.8189
+       ]
+      },
+      "kappa": {
+       "value": 0.7219,
+       "interval": [
+        0.6713,
+        0.7603
+       ]
+      },
+      "changed": {
+       "value": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "sure": {
+       "value": 0.6906,
+       "interval": [
+        0.6263,
+        0.7431
+       ]
+      },
+      "sure and right": {
+       "value": 0.884,
+       "interval": [
+        0.8657,
+        0.8998
+       ]
+      },
+      "changed although proven before": 0
+     },
+     "card, guarantee alone": {
+      "right": {
+       "value": 0.7891,
+       "interval": [
+        0.7507,
+        0.8189
+       ]
+      },
+      "kappa": {
+       "value": 0.7219,
+       "interval": [
+        0.6713,
+        0.7603
+       ]
+      },
+      "changed": {
+       "value": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "sure": {
+       "value": 0.7617,
+       "interval": [
+        0.7365,
+        0.7855
+       ]
+      },
+      "sure and right": {
+       "value": 0.8659,
+       "interval": [
+        0.835,
+        0.8907
+       ]
+      }
+     },
+     "reader": {
+      "right": {
+       "value": 0.8211,
+       "interval": [
+        0.7974,
+        0.8427
+       ]
+      },
+      "kappa": {
+       "value": 0.7645,
+       "interval": [
+        0.7331,
+        0.7924
+       ]
+      },
+      "changed": {
+       "value": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "sure": {
+       "value": 0.6909,
+       "interval": [
+        0.6529,
+        0.7235
+       ]
+      },
+      "sure and right": {
+       "value": 0.9079,
+       "interval": [
+        0.8869,
+        0.926
+       ]
+      }
+     },
+     "BrainCodes": {
+      "right": {
+       "value": 0.7994,
+       "interval": [
+        0.7669,
+        0.8278
+       ]
+      },
+      "kappa": {
+       "value": 0.7363,
+       "interval": [
+        0.694,
+        0.7735
+       ]
+      },
+      "changed": {
+       "value": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "sure": {
+       "value": 0.6911,
+       "interval": [
+        0.6512,
+        0.7268
+       ]
+      },
+      "sure and right": {
+       "value": 0.8928,
+       "interval": [
+        0.869,
+        0.9136
+       ]
+      }
+     }
+    },
+    "amplifier 20 % too low": {
+     "card": {
+      "right": {
+       "value": 0.792,
+       "interval": [
+        0.757,
+        0.8208
+       ]
+      },
+      "kappa": {
+       "value": 0.7244,
+       "interval": [
+        0.6765,
+        0.7621
+       ]
+      },
+      "changed": {
+       "value": 0.0525,
+       "interval": [
+        0.0464,
+        0.0588
+       ]
+      },
+      "sure": {
+       "value": 0.6606,
+       "interval": [
+        0.5815,
+        0.7278
+       ]
+      },
+      "sure and right": {
+       "value": 0.8781,
+       "interval": [
+        0.8581,
+        0.8951
+       ]
+      },
+      "changed although proven before": 0
+     },
+     "card, guarantee alone": {
+      "right": {
+       "value": 0.792,
+       "interval": [
+        0.757,
+        0.8208
+       ]
+      },
+      "kappa": {
+       "value": 0.7244,
+       "interval": [
+        0.6765,
+        0.7621
+       ]
+      },
+      "changed": {
+       "value": 0.0525,
+       "interval": [
+        0.0464,
+        0.0588
+       ]
+      },
+      "sure": {
+       "value": 0.7753,
+       "interval": [
+        0.7526,
+        0.7962
+       ]
+      },
+      "sure and right": {
+       "value": 0.861,
+       "interval": [
+        0.8313,
+        0.8855
+       ]
+      }
+     },
+     "reader": {
+      "right": {
+       "value": 0.8208,
+       "interval": [
+        0.7962,
+        0.8427
+       ]
+      },
+      "kappa": {
+       "value": 0.7633,
+       "interval": [
+        0.731,
+        0.7916
+       ]
+      },
+      "changed": {
+       "value": 0.0365,
+       "interval": [
+        0.0316,
+        0.0419
+       ]
+      },
+      "sure": {
+       "value": 0.6744,
+       "interval": [
+        0.6352,
+        0.7076
+       ]
+      },
+      "sure and right": {
+       "value": 0.9129,
+       "interval": [
+        0.8934,
+        0.9293
+       ]
+      }
+     },
+     "BrainCodes": {
+      "right": {
+       "value": 0.7992,
+       "interval": [
+        0.7667,
+        0.8276
+       ]
+      },
+      "kappa": {
+       "value": 0.7361,
+       "interval": [
+        0.6939,
+        0.7733
+       ]
+      },
+      "changed": {
+       "value": 0.0013,
+       "interval": [
+        0.001,
+        0.0016
+       ]
+      },
+      "sure": {
+       "value": 0.6903,
+       "interval": [
+        0.6502,
+        0.7261
+       ]
+      },
+      "sure and right": {
+       "value": 0.8932,
+       "interval": [
+        0.8694,
+        0.9139
+       ]
+      }
+     }
+    },
+    "amplifier 20 % too high": {
+     "card": {
+      "right": {
+       "value": 0.7784,
+       "interval": [
+        0.7378,
+        0.8099
+       ]
+      },
+      "kappa": {
+       "value": 0.7089,
+       "interval": [
+        0.6564,
+        0.7483
+       ]
+      },
+      "changed": {
+       "value": 0.0464,
+       "interval": [
+        0.0409,
+        0.052
+       ]
+      },
+      "sure": {
+       "value": 0.6536,
+       "interval": [
+        0.5746,
+        0.7212
+       ]
+      },
+      "sure and right": {
+       "value": 0.8728,
+       "interval": [
+        0.852,
+        0.8909
+       ]
+      },
+      "changed although proven before": 0
+     },
+     "card, guarantee alone": {
+      "right": {
+       "value": 0.7784,
+       "interval": [
+        0.7378,
+        0.8099
+       ]
+      },
+      "kappa": {
+       "value": 0.7089,
+       "interval": [
+        0.6564,
+        0.7483
+       ]
+      },
+      "changed": {
+       "value": 0.0464,
+       "interval": [
+        0.0409,
+        0.052
+       ]
+      },
+      "sure": {
+       "value": 0.7649,
+       "interval": [
+        0.7383,
+        0.7897
+       ]
+      },
+      "sure and right": {
+       "value": 0.8565,
+       "interval": [
+        0.8248,
+        0.8823
+       ]
+      }
+     },
+     "reader": {
+      "right": {
+       "value": 0.812,
+       "interval": [
+        0.7871,
+        0.8346
+       ]
+      },
+      "kappa": {
+       "value": 0.7535,
+       "interval": [
+        0.7208,
+        0.7824
+       ]
+      },
+      "changed": {
+       "value": 0.0315,
+       "interval": [
+        0.0269,
+        0.0364
+       ]
+      },
+      "sure": {
+       "value": 0.7009,
+       "interval": [
+        0.6658,
+        0.7312
+       ]
+      },
+      "sure and right": {
+       "value": 0.8955,
+       "interval": [
+        0.872,
+        0.916
+       ]
+      }
+     },
+     "BrainCodes": {
+      "right": {
+       "value": 0.7993,
+       "interval": [
+        0.7667,
+        0.8278
+       ]
+      },
+      "kappa": {
+       "value": 0.7362,
+       "interval": [
+        0.6935,
+        0.7734
+       ]
+      },
+      "changed": {
+       "value": 0.0012,
+       "interval": [
+        0.0008,
+        0.0018
+       ]
+      },
+      "sure": {
+       "value": 0.6909,
+       "interval": [
+        0.6509,
+        0.7266
+       ]
+      },
+      "sure and right": {
+       "value": 0.8926,
+       "interval": [
+        0.8686,
+        0.9136
+       ]
+      }
+     }
+    },
+    "amplifier at half": {
+     "card": {
+      "right": {
+       "value": 0.7702,
+       "interval": [
+        0.7382,
+        0.7983
+       ]
+      },
+      "kappa": {
+       "value": 0.6939,
+       "interval": [
+        0.6502,
+        0.7309
+       ]
+      },
+      "changed": {
+       "value": 0.1157,
+       "interval": [
+        0.1002,
+        0.1322
+       ]
+      },
+      "sure": {
+       "value": 0.1959,
+       "interval": [
+        0.0997,
+        0.3009
+       ]
+      },
+      "sure and right": {
+       "value": 0.8155,
+       "interval": [
+        0.7305,
+        0.8739
+       ]
+      },
+      "changed although proven before": 970
+     },
+     "card, guarantee alone": {
+      "right": {
+       "value": 0.7702,
+       "interval": [
+        0.7382,
+        0.7983
+       ]
+      },
+      "kappa": {
+       "value": 0.6939,
+       "interval": [
+        0.6502,
+        0.7309
+       ]
+      },
+      "changed": {
+       "value": 0.1157,
+       "interval": [
+        0.1002,
+        0.1322
+       ]
+      },
+      "sure": {
+       "value": 0.8044,
+       "interval": [
+        0.7875,
+        0.8213
+       ]
+      },
+      "sure and right": {
+       "value": 0.832,
+       "interval": [
+        0.8023,
+        0.8578
+       ]
+      }
+     },
+     "reader": {
+      "right": {
+       "value": 0.7962,
+       "interval": [
+        0.7687,
+        0.8216
+       ]
+      },
+      "kappa": {
+       "value": 0.7292,
+       "interval": [
+        0.6921,
+        0.7624
+       ]
+      },
+      "changed": {
+       "value": 0.1036,
+       "interval": [
+        0.0857,
+        0.124
+       ]
+      },
+      "sure": {
+       "value": 0.6478,
+       "interval": [
+        0.6094,
+        0.6825
+       ]
+      },
+      "sure and right": {
+       "value": 0.901,
+       "interval": [
+        0.8797,
+        0.9192
+       ]
+      }
+     },
+     "BrainCodes": {
+      "right": {
+       "value": 0.7989,
+       "interval": [
+        0.7662,
+        0.8276
+       ]
+      },
+      "kappa": {
+       "value": 0.7357,
+       "interval": [
+        0.6931,
+        0.7731
+       ]
+      },
+      "changed": {
+       "value": 0.0023,
+       "interval": [
+        0.0017,
+        0.0029
+       ]
+      },
+      "sure": {
+       "value": 0.6907,
+       "interval": [
+        0.6508,
+        0.7262
+       ]
+      },
+      "sure and right": {
+       "value": 0.8928,
+       "interval": [
+        0.869,
+        0.9136
+       ]
+      }
+     }
+    },
+    "amplifier at double": {
+     "card": {
+      "right": {
+       "value": 0.7401,
+       "interval": [
+        0.6983,
+        0.7759
+       ]
+      },
+      "kappa": {
+       "value": 0.6617,
+       "interval": [
+        0.6086,
+        0.7061
+       ]
+      },
+      "changed": {
+       "value": 0.1295,
+       "interval": [
+        0.1129,
+        0.1467
+       ]
+      },
+      "sure": {
+       "value": 0.1743,
+       "interval": [
+        0.0825,
+        0.2736
+       ]
+      },
+      "sure and right": {
+       "value": 0.7639,
+       "interval": [
+        0.6773,
+        0.8323
+       ]
+      },
+      "changed although proven before": 1290
+     },
+     "card, guarantee alone": {
+      "right": {
+       "value": 0.7401,
+       "interval": [
+        0.6983,
+        0.7759
+       ]
+      },
+      "kappa": {
+       "value": 0.6617,
+       "interval": [
+        0.6086,
+        0.7061
+       ]
+      },
+      "changed": {
+       "value": 0.1295,
+       "interval": [
+        0.1129,
+        0.1467
+       ]
+      },
+      "sure": {
+       "value": 0.7988,
+       "interval": [
+        0.775,
+        0.8213
+       ]
+      },
+      "sure and right": {
+       "value": 0.8057,
+       "interval": [
+        0.7689,
+        0.837
+       ]
+      }
+     },
+     "reader": {
+      "right": {
+       "value": 0.7423,
+       "interval": [
+        0.7094,
+        0.7705
+       ]
+      },
+      "kappa": {
+       "value": 0.6682,
+       "interval": [
+        0.6256,
+        0.7033
+       ]
+      },
+      "changed": {
+       "value": 0.1466,
+       "interval": [
+        0.1284,
+        0.1672
+       ]
+      },
+      "sure": {
+       "value": 0.7008,
+       "interval": [
+        0.6673,
+        0.7298
+       ]
+      },
+      "sure and right": {
+       "value": 0.8199,
+       "interval": [
+        0.7903,
+        0.8456
+       ]
+      }
+     },
+     "BrainCodes": {
+      "right": {
+       "value": 0.7993,
+       "interval": [
+        0.7668,
+        0.8278
+       ]
+      },
+      "kappa": {
+       "value": 0.7362,
+       "interval": [
+        0.6939,
+        0.7735
+       ]
+      },
+      "changed": {
+       "value": 0.0006,
+       "interval": [
+        0.0003,
+        0.0011
+       ]
+      },
+      "sure": {
+       "value": 0.6908,
+       "interval": [
+        0.6509,
+        0.7265
+       ]
+      },
+      "sure and right": {
+       "value": 0.8928,
+       "interval": [
+        0.869,
+        0.9136
+       ]
+      }
+     }
+    },
+    "noise 5 uV": {
+     "card": {
+      "right": {
+       "value": 0.7598,
+       "interval": [
+        0.7188,
+        0.7954
+       ]
+      },
+      "kappa": {
+       "value": 0.6785,
+       "interval": [
+        0.6235,
+        0.7237
+       ]
+      },
+      "changed": {
+       "value": 0.1099,
+       "interval": [
+        0.0929,
+        0.1289
+       ]
+      },
+      "sure": {
+       "value": 0.6598,
+       "interval": [
+        0.5992,
+        0.7096
+       ]
+      },
+      "sure and right": {
+       "value": 0.8662,
+       "interval": [
+        0.8395,
+        0.8882
+       ]
+      },
+      "changed although proven before": 1261
+     },
+     "card, guarantee alone": {
+      "right": {
+       "value": 0.7598,
+       "interval": [
+        0.7188,
+        0.7954
+       ]
+      },
+      "kappa": {
+       "value": 0.6785,
+       "interval": [
+        0.6235,
+        0.7237
+       ]
+      },
+      "changed": {
+       "value": 0.1099,
+       "interval": [
+        0.0929,
+        0.1289
+       ]
+      },
+      "sure": {
+       "value": 0.7071,
+       "interval": [
+        0.6748,
+        0.738
+       ]
+      },
+      "sure and right": {
+       "value": 0.8523,
+       "interval": [
+        0.8193,
+        0.8799
+       ]
+      }
+     },
+     "reader": {
+      "right": {
+       "value": 0.812,
+       "interval": [
+        0.7838,
+        0.8364
+       ]
+      },
+      "kappa": {
+       "value": 0.7503,
+       "interval": [
+        0.711,
+        0.7825
+       ]
+      },
+      "changed": {
+       "value": 0.0706,
+       "interval": [
+        0.0574,
+        0.0857
+       ]
+      },
+      "sure": {
+       "value": 0.6365,
+       "interval": [
+        0.596,
+        0.673
+       ]
+      },
+      "sure and right": {
+       "value": 0.916,
+       "interval": [
+        0.8956,
+        0.9332
+       ]
+      }
+     },
+     "BrainCodes": {
+      "right": {
+       "value": 0.7328,
+       "interval": [
+        0.6878,
+        0.7738
+       ]
+      },
+      "kappa": {
+       "value": 0.6459,
+       "interval": [
+        0.5878,
+        0.6982
+       ]
+      },
+      "changed": {
+       "value": 0.1744,
+       "interval": [
+        0.1393,
+        0.2131
+       ]
+      },
+      "sure": {
+       "value": 0.5697,
+       "interval": [
+        0.5209,
+        0.6162
+       ]
+      },
+      "sure and right": {
+       "value": 0.861,
+       "interval": [
+        0.8331,
+        0.885
+       ]
+      }
+     }
+    },
+    "noise 15 uV": {
+     "card": {
+      "right": {
+       "value": 0.5396,
+       "interval": [
+        0.4925,
+        0.5835
+       ]
+      },
+      "kappa": {
+       "value": 0.3904,
+       "interval": [
+        0.3401,
+        0.4379
+       ]
+      },
+      "changed": {
+       "value": 0.3762,
+       "interval": [
+        0.3362,
+        0.4179
+       ]
+      },
+      "sure": {
+       "value": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "sure and right": {
+       "value": null,
+       "interval": [
+        null,
+        null
+       ]
+      },
+      "changed although proven before": 9054
+     },
+     "card, guarantee alone": {
+      "right": {
+       "value": 0.5396,
+       "interval": [
+        0.4925,
+        0.5835
+       ]
+      },
+      "kappa": {
+       "value": 0.3904,
+       "interval": [
+        0.3401,
+        0.4379
+       ]
+      },
+      "changed": {
+       "value": 0.3762,
+       "interval": [
+        0.3362,
+        0.4179
+       ]
+      },
+      "sure": {
+       "value": 0.6538,
+       "interval": [
+        0.6249,
+        0.6817
+       ]
+      },
+      "sure and right": {
+       "value": 0.6133,
+       "interval": [
+        0.5522,
+        0.6702
+       ]
+      }
+     },
+     "reader": {
+      "right": {
+       "value": 0.7124,
+       "interval": [
+        0.6682,
+        0.7514
+       ]
+      },
+      "kappa": {
+       "value": 0.6065,
+       "interval": [
+        0.5476,
+        0.6577
+       ]
+      },
+      "changed": {
+       "value": 0.2511,
+       "interval": [
+        0.2147,
+        0.2915
+       ]
+      },
+      "sure": {
+       "value": 0.4409,
+       "interval": [
+        0.3994,
+        0.4817
+       ]
+      },
+      "sure and right": {
+       "value": 0.8625,
+       "interval": [
+        0.8102,
+        0.9012
+       ]
+      }
+     },
+     "BrainCodes": {
+      "right": {
+       "value": 0.2851,
+       "interval": [
+        0.2472,
+        0.3246
+       ]
+      },
+      "kappa": {
+       "value": 0.103,
+       "interval": [
+        0.0703,
+        0.1376
+       ]
+      },
+      "changed": {
+       "value": 0.6678,
+       "interval": [
+        0.6243,
+        0.7107
+       ]
+      },
+      "sure": {
+       "value": 0.3603,
+       "interval": [
+        0.3098,
+        0.4102
+       ]
+      },
+      "sure and right": {
+       "value": 0.5461,
+       "interval": [
+        0.486,
+        0.6068
+       ]
+      }
+     }
+    },
+    "sweat": {
+     "card": {
+      "right": {
+       "value": 0.7101,
+       "interval": [
+        0.6671,
+        0.7458
+       ]
+      },
+      "kappa": {
+       "value": 0.618,
+       "interval": [
+        0.563,
+        0.6614
+       ]
+      },
+      "changed": {
+       "value": 0.1875,
+       "interval": [
+        0.1682,
+        0.2071
+       ]
+      },
+      "sure": {
+       "value": 0.4035,
+       "interval": [
+        0.3109,
+        0.4959
+       ]
+      },
+      "sure and right": {
+       "value": 0.8642,
+       "interval": [
+        0.8424,
+        0.8844
+       ]
+      },
+      "changed although proven before": 3098
+     },
+     "card, guarantee alone": {
+      "right": {
+       "value": 0.7101,
+       "interval": [
+        0.6671,
+        0.7458
+       ]
+      },
+      "kappa": {
+       "value": 0.618,
+       "interval": [
+        0.563,
+        0.6614
+       ]
+      },
+      "changed": {
+       "value": 0.1875,
+       "interval": [
+        0.1682,
+        0.2071
+       ]
+      },
+      "sure": {
+       "value": 0.6202,
+       "interval": [
+        0.5878,
+        0.6522
+       ]
+      },
+      "sure and right": {
+       "value": 0.8239,
+       "interval": [
+        0.7808,
+        0.8587
+       ]
+      }
+     },
+     "reader": {
+      "right": {
+       "value": 0.7407,
+       "interval": [
+        0.7095,
+        0.7686
+       ]
+      },
+      "kappa": {
+       "value": 0.6669,
+       "interval": [
+        0.6248,
+        0.7034
+       ]
+      },
+      "changed": {
+       "value": 0.1623,
+       "interval": [
+        0.1393,
+        0.1854
+       ]
+      },
+      "sure": {
+       "value": 0.5606,
+       "interval": [
+        0.5293,
+        0.59
+       ]
+      },
+      "sure and right": {
+       "value": 0.8598,
+       "interval": [
+        0.8293,
+        0.8865
+       ]
+      }
+     },
+     "BrainCodes": {
+      "right": {
+       "value": 0.7976,
+       "interval": [
+        0.7649,
+        0.8263
+       ]
+      },
+      "kappa": {
+       "value": 0.7342,
+       "interval": [
+        0.6916,
+        0.7715
+       ]
+      },
+      "changed": {
+       "value": 0.01,
+       "interval": [
+        0.0078,
+        0.0124
+       ]
+      },
+      "sure": {
+       "value": 0.688,
+       "interval": [
+        0.6475,
+        0.7243
+       ]
+      },
+      "sure and right": {
+       "value": 0.8913,
+       "interval": [
+        0.8673,
+        0.9123
+       ]
+      }
+     }
+    },
+    "left side lost": {
+     "card": {
+      "right": {
+       "value": 0.7774,
+       "interval": [
+        0.7474,
+        0.8035
+       ]
+      },
+      "kappa": {
+       "value": 0.708,
+       "interval": [
+        0.669,
+        0.741
+       ]
+      },
+      "changed": {
+       "value": 0.0807,
+       "interval": [
+        0.0588,
+        0.1114
+       ]
+      },
+      "sure": {
+       "value": 0.6604,
+       "interval": [
+        0.5961,
+        0.7136
+       ]
+      },
+      "sure and right": {
+       "value": 0.8728,
+       "interval": [
+        0.8528,
+        0.8901
+       ]
+      },
+      "changed although proven before": 552
+     },
+     "card, guarantee alone": {
+      "right": {
+       "value": 0.7774,
+       "interval": [
+        0.7474,
+        0.8035
+       ]
+      },
+      "kappa": {
+       "value": 0.708,
+       "interval": [
+        0.669,
+        0.741
+       ]
+      },
+      "changed": {
+       "value": 0.0807,
+       "interval": [
+        0.0588,
+        0.1114
+       ]
+      },
+      "sure": {
+       "value": 0.7468,
+       "interval": [
+        0.7226,
+        0.7701
+       ]
+      },
+      "sure and right": {
+       "value": 0.8578,
+       "interval": [
+        0.8297,
+        0.8816
+       ]
+      }
+     },
+     "reader": {
+      "right": {
+       "value": 0.8172,
+       "interval": [
+        0.7925,
+        0.8396
+       ]
+      },
+      "kappa": {
+       "value": 0.7594,
+       "interval": [
+        0.7267,
+        0.7881
+       ]
+      },
+      "changed": {
+       "value": 0.0289,
+       "interval": [
+        0.0242,
+        0.0341
+       ]
+      },
+      "sure": {
+       "value": 0.682,
+       "interval": [
+        0.6508,
+        0.7114
+       ]
+      },
+      "sure and right": {
+       "value": 0.9108,
+       "interval": [
+        0.8903,
+        0.928
+       ]
+      }
+     },
+     "BrainCodes": {
+      "right": {
+       "value": 0.7961,
+       "interval": [
+        0.7669,
+        0.8234
+       ]
+      },
+      "kappa": {
+       "value": 0.731,
+       "interval": [
+        0.6924,
+        0.7658
+       ]
+      },
+      "changed": {
+       "value": 0.067,
+       "interval": [
+        0.0469,
+        0.0935
+       ]
+      },
+      "sure": {
+       "value": 0.6542,
+       "interval": [
+        0.6157,
+        0.6901
+       ]
+      },
+      "sure and right": {
+       "value": 0.8966,
+       "interval": [
+        0.8741,
+        0.9162
+       ]
+      }
+     }
+    },
+    "loose contact": {
+     "card": {
+      "right": {
+       "value": 0.7729,
+       "interval": [
+        0.7407,
+        0.8008
+       ]
+      },
+      "kappa": {
+       "value": 0.6987,
+       "interval": [
+        0.6555,
+        0.7355
+       ]
+      },
+      "changed": {
+       "value": 0.1195,
+       "interval": [
+        0.1049,
+        0.1356
+       ]
+      },
+      "sure": {
+       "value": 0.1744,
+       "interval": [
+        0.1346,
+        0.2147
+       ]
+      },
+      "sure and right": {
+       "value": 0.8525,
+       "interval": [
+        0.8311,
+        0.8737
+       ]
+      },
+      "changed although proven before": 1167
+     },
+     "card, guarantee alone": {
+      "right": {
+       "value": 0.7729,
+       "interval": [
+        0.7407,
+        0.8008
+       ]
+      },
+      "kappa": {
+       "value": 0.6987,
+       "interval": [
+        0.6555,
+        0.7355
+       ]
+      },
+      "changed": {
+       "value": 0.1195,
+       "interval": [
+        0.1049,
+        0.1356
+       ]
+      },
+      "sure": {
+       "value": 0.7701,
+       "interval": [
+        0.7482,
+        0.7907
+       ]
+      },
+      "sure and right": {
+       "value": 0.8418,
+       "interval": [
+        0.813,
+        0.867
+       ]
+      }
+     },
+     "reader": {
+      "right": {
+       "value": 0.7784,
+       "interval": [
+        0.7396,
+        0.8118
+       ]
+      },
+      "kappa": {
+       "value": 0.7048,
+       "interval": [
+        0.6525,
+        0.7478
+       ]
+      },
+      "changed": {
+       "value": 0.1136,
+       "interval": [
+        0.0909,
+        0.1434
+       ]
+      },
+      "sure": {
+       "value": 0.6316,
+       "interval": [
+        0.5958,
+        0.6643
+       ]
+      },
+      "sure and right": {
+       "value": 0.8857,
+       "interval": [
+        0.8566,
+        0.9101
+       ]
+      }
+     },
+     "BrainCodes": {
+      "right": {
+       "value": 0.6343,
+       "interval": [
+        0.5919,
+        0.675
+       ]
+      },
+      "kappa": {
+       "value": 0.5071,
+       "interval": [
+        0.4565,
+        0.5564
+       ]
+      },
+      "changed": {
+       "value": 0.298,
+       "interval": [
+        0.2583,
+        0.3406
+       ]
+      },
+      "sure": {
+       "value": 0.62,
+       "interval": [
+        0.5788,
+        0.658
+       ]
+      },
+      "sure and right": {
+       "value": 0.7284,
+       "interval": [
+        0.6776,
+        0.7743
+       ]
+      }
+     }
+    }
+   },
+   "hague": {
+    "none": {
+     "card": {
+      "right": {
+       "value": 0.7513,
+       "interval": [
+        0.7081,
+        0.787
+       ]
+      },
+      "kappa": {
+       "value": 0.6712,
+       "interval": [
+        0.6165,
+        0.7161
+       ]
+      },
+      "changed": {
+       "value": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "sure": {
+       "value": 0.6218,
+       "interval": [
+        0.5344,
+        0.6968
+       ]
+      },
+      "sure and right": {
+       "value": 0.8568,
+       "interval": [
+        0.8358,
+        0.8766
+       ]
+      },
+      "changed although proven before": 0
+     },
+     "card, guarantee alone": {
+      "right": {
+       "value": 0.7513,
+       "interval": [
+        0.7081,
+        0.787
+       ]
+      },
+      "kappa": {
+       "value": 0.6712,
+       "interval": [
+        0.6165,
+        0.7161
+       ]
+      },
+      "changed": {
+       "value": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "sure": {
+       "value": 0.7383,
+       "interval": [
+        0.7072,
+        0.7653
+       ]
+      },
+      "sure and right": {
+       "value": 0.8327,
+       "interval": [
+        0.7967,
+        0.8626
+       ]
+      }
+     },
+     "reader": {
+      "right": {
+       "value": 0.7881,
+       "interval": [
+        0.7609,
+        0.8126
+       ]
+      },
+      "kappa": {
+       "value": 0.7223,
+       "interval": [
+        0.6866,
+        0.7533
+       ]
+      },
+      "changed": {
+       "value": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "sure": {
+       "value": 0.622,
+       "interval": [
+        0.5833,
+        0.6547
+       ]
+      },
+      "sure and right": {
+       "value": 0.9038,
+       "interval": [
+        0.876,
+        0.9259
+       ]
+      }
+     },
+     "BrainCodes": {
+      "right": {
+       "value": 0.7427,
+       "interval": [
+        0.6996,
+        0.7778
+       ]
+      },
+      "kappa": {
+       "value": 0.6622,
+       "interval": [
+        0.6069,
+        0.7065
+       ]
+      },
+      "changed": {
+       "value": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "sure": {
+       "value": 0.6222,
+       "interval": [
+        0.5804,
+        0.6592
+       ]
+      },
+      "sure and right": {
+       "value": 0.8662,
+       "interval": [
+        0.8289,
+        0.8948
+       ]
+      }
+     }
+    },
+    "amplifier 20 % too low": {
+     "card": {
+      "right": {
+       "value": 0.735,
+       "interval": [
+        0.6931,
+        0.7699
+       ]
+      },
+      "kappa": {
+       "value": 0.649,
+       "interval": [
+        0.5957,
+        0.6933
+       ]
+      },
+      "changed": {
+       "value": 0.0617,
+       "interval": [
+        0.0536,
+        0.0708
+       ]
+      },
+      "sure": {
+       "value": 0.5851,
+       "interval": [
+        0.4866,
+        0.6714
+       ]
+      },
+      "sure and right": {
+       "value": 0.8271,
+       "interval": [
+        0.8048,
+        0.8477
+       ]
+      },
+      "changed although proven before": 0
+     },
+     "card, guarantee alone": {
+      "right": {
+       "value": 0.735,
+       "interval": [
+        0.6931,
+        0.7699
+       ]
+      },
+      "kappa": {
+       "value": 0.649,
+       "interval": [
+        0.5957,
+        0.6933
+       ]
+      },
+      "changed": {
+       "value": 0.0617,
+       "interval": [
+        0.0536,
+        0.0708
+       ]
+      },
+      "sure": {
+       "value": 0.7389,
+       "interval": [
+        0.7086,
+        0.7651
+       ]
+      },
+      "sure and right": {
+       "value": 0.8106,
+       "interval": [
+        0.7744,
+        0.8413
+       ]
+      }
+     },
+     "reader": {
+      "right": {
+       "value": 0.7703,
+       "interval": [
+        0.7434,
+        0.7945
+       ]
+      },
+      "kappa": {
+       "value": 0.6984,
+       "interval": [
+        0.6631,
+        0.7292
+       ]
+      },
+      "changed": {
+       "value": 0.0497,
+       "interval": [
+        0.0396,
+        0.0647
+       ]
+      },
+      "sure": {
+       "value": 0.6091,
+       "interval": [
+        0.5714,
+        0.6413
+       ]
+      },
+      "sure and right": {
+       "value": 0.8861,
+       "interval": [
+        0.858,
+        0.9085
+       ]
+      }
+     },
+     "BrainCodes": {
+      "right": {
+       "value": 0.7428,
+       "interval": [
+        0.6998,
+        0.7778
+       ]
+      },
+      "kappa": {
+       "value": 0.6622,
+       "interval": [
+        0.6072,
+        0.7064
+       ]
+      },
+      "changed": {
+       "value": 0.0027,
+       "interval": [
+        0.0022,
+        0.0032
+       ]
+      },
+      "sure": {
+       "value": 0.6213,
+       "interval": [
+        0.5795,
+        0.6583
+       ]
+      },
+      "sure and right": {
+       "value": 0.8662,
+       "interval": [
+        0.8288,
+        0.8949
+       ]
+      }
+     }
+    },
+    "amplifier 20 % too high": {
+     "card": {
+      "right": {
+       "value": 0.7547,
+       "interval": [
+        0.7102,
+        0.7915
+       ]
+      },
+      "kappa": {
+       "value": 0.6763,
+       "interval": [
+        0.6205,
+        0.7224
+       ]
+      },
+      "changed": {
+       "value": 0.0479,
+       "interval": [
+        0.0425,
+        0.0543
+       ]
+      },
+      "sure": {
+       "value": 0.5823,
+       "interval": [
+        0.4898,
+        0.6639
+       ]
+      },
+      "sure and right": {
+       "value": 0.8684,
+       "interval": [
+        0.8471,
+        0.888
+       ]
+      },
+      "changed although proven before": 0
+     },
+     "card, guarantee alone": {
+      "right": {
+       "value": 0.7547,
+       "interval": [
+        0.7102,
+        0.7915
+       ]
+      },
+      "kappa": {
+       "value": 0.6763,
+       "interval": [
+        0.6205,
+        0.7224
+       ]
+      },
+      "changed": {
+       "value": 0.0479,
+       "interval": [
+        0.0425,
+        0.0543
+       ]
+      },
+      "sure": {
+       "value": 0.7428,
+       "interval": [
+        0.7131,
+        0.7687
+       ]
+      },
+      "sure and right": {
+       "value": 0.8413,
+       "interval": [
+        0.8037,
+        0.8718
+       ]
+      }
+     },
+     "reader": {
+      "right": {
+       "value": 0.7961,
+       "interval": [
+        0.7671,
+        0.8221
+       ]
+      },
+      "kappa": {
+       "value": 0.7332,
+       "interval": [
+        0.6958,
+        0.7659
+       ]
+      },
+      "changed": {
+       "value": 0.0441,
+       "interval": [
+        0.038,
+        0.052
+       ]
+      },
+      "sure": {
+       "value": 0.6284,
+       "interval": [
+        0.5883,
+        0.6605
+       ]
+      },
+      "sure and right": {
+       "value": 0.9079,
+       "interval": [
+        0.8789,
+        0.932
+       ]
+      }
+     },
+     "BrainCodes": {
+      "right": {
+       "value": 0.7425,
+       "interval": [
+        0.6994,
+        0.7776
+       ]
+      },
+      "kappa": {
+       "value": 0.6619,
+       "interval": [
+        0.6067,
+        0.7062
+       ]
+      },
+      "changed": {
+       "value": 0.0022,
+       "interval": [
+        0.0017,
+        0.0026
+       ]
+      },
+      "sure": {
+       "value": 0.622,
+       "interval": [
+        0.58,
+        0.6591
+       ]
+      },
+      "sure and right": {
+       "value": 0.8661,
+       "interval": [
+        0.8286,
+        0.8948
+       ]
+      }
+     }
+    },
+    "amplifier at half": {
+     "card": {
+      "right": {
+       "value": 0.6882,
+       "interval": [
+        0.6472,
+        0.7222
+       ]
+      },
+      "kappa": {
+       "value": 0.5848,
+       "interval": [
+        0.5329,
+        0.6287
+       ]
+      },
+      "changed": {
+       "value": 0.1588,
+       "interval": [
+        0.1403,
+        0.179
+       ]
+      },
+      "sure": {
+       "value": 0.1732,
+       "interval": [
+        0.0815,
+        0.2729
+       ]
+      },
+      "sure and right": {
+       "value": 0.7747,
+       "interval": [
+        0.7368,
+        0.8123
+       ]
+      },
+      "changed although proven before": 1812
+     },
+     "card, guarantee alone": {
+      "right": {
+       "value": 0.6882,
+       "interval": [
+        0.6472,
+        0.7222
+       ]
+      },
+      "kappa": {
+       "value": 0.5848,
+       "interval": [
+        0.5329,
+        0.6287
+       ]
+      },
+      "changed": {
+       "value": 0.1588,
+       "interval": [
+        0.1403,
+        0.179
+       ]
+      },
+      "sure": {
+       "value": 0.7636,
+       "interval": [
+        0.7384,
+        0.7859
+       ]
+      },
+      "sure and right": {
+       "value": 0.7512,
+       "interval": [
+        0.7102,
+        0.7858
+       ]
+      }
+     },
+     "reader": {
+      "right": {
+       "value": 0.7217,
+       "interval": [
+        0.6953,
+        0.7461
+       ]
+      },
+      "kappa": {
+       "value": 0.6342,
+       "interval": [
+        0.5993,
+        0.6657
+       ]
+      },
+      "changed": {
+       "value": 0.1319,
+       "interval": [
+        0.1108,
+        0.1612
+       ]
+      },
+      "sure": {
+       "value": 0.5878,
+       "interval": [
+        0.557,
+        0.6158
+       ]
+      },
+      "sure and right": {
+       "value": 0.8283,
+       "interval": [
+        0.7984,
+        0.8546
+       ]
+      }
+     },
+     "BrainCodes": {
+      "right": {
+       "value": 0.7428,
+       "interval": [
+        0.6997,
+        0.7778
+       ]
+      },
+      "kappa": {
+       "value": 0.6623,
+       "interval": [
+        0.607,
+        0.7065
+       ]
+      },
+      "changed": {
+       "value": 0.0035,
+       "interval": [
+        0.0028,
+        0.0042
+       ]
+      },
+      "sure": {
+       "value": 0.6224,
+       "interval": [
+        0.5805,
+        0.6596
+       ]
+      },
+      "sure and right": {
+       "value": 0.8662,
+       "interval": [
+        0.8286,
+        0.8948
+       ]
+      }
+     }
+    },
+    "amplifier at double": {
+     "card": {
+      "right": {
+       "value": 0.7475,
+       "interval": [
+        0.7029,
+        0.7839
+       ]
+      },
+      "kappa": {
+       "value": 0.6697,
+       "interval": [
+        0.6145,
+        0.7144
+       ]
+      },
+      "changed": {
+       "value": 0.1235,
+       "interval": [
+        0.1079,
+        0.1414
+       ]
+      },
+      "sure": {
+       "value": 0.0886,
+       "interval": [
+        0.0202,
+        0.166
+       ]
+      },
+      "sure and right": {
+       "value": 0.8835,
+       "interval": [
+        0.821,
+        0.9481
+       ]
+      },
+      "changed although proven before": 877
+     },
+     "card, guarantee alone": {
+      "right": {
+       "value": 0.7475,
+       "interval": [
+        0.7029,
+        0.7839
+       ]
+      },
+      "kappa": {
+       "value": 0.6697,
+       "interval": [
+        0.6145,
+        0.7144
+       ]
+      },
+      "changed": {
+       "value": 0.1235,
+       "interval": [
+        0.1079,
+        0.1414
+       ]
+      },
+      "sure": {
+       "value": 0.7592,
+       "interval": [
+        0.733,
+        0.7832
+       ]
+      },
+      "sure and right": {
+       "value": 0.8295,
+       "interval": [
+        0.7864,
+        0.8624
+       ]
+      }
+     },
+     "reader": {
+      "right": {
+       "value": 0.7413,
+       "interval": [
+        0.7097,
+        0.772
+       ]
+      },
+      "kappa": {
+       "value": 0.6642,
+       "interval": [
+        0.6234,
+        0.7024
+       ]
+      },
+      "changed": {
+       "value": 0.1929,
+       "interval": [
+        0.1753,
+        0.2116
+       ]
+      },
+      "sure": {
+       "value": 0.6093,
+       "interval": [
+        0.5612,
+        0.6521
+       ]
+      },
+      "sure and right": {
+       "value": 0.8575,
+       "interval": [
+        0.8185,
+        0.8903
+       ]
+      }
+     },
+     "BrainCodes": {
+      "right": {
+       "value": 0.7427,
+       "interval": [
+        0.6996,
+        0.7778
+       ]
+      },
+      "kappa": {
+       "value": 0.6622,
+       "interval": [
+        0.6069,
+        0.7065
+       ]
+      },
+      "changed": {
+       "value": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "sure": {
+       "value": 0.6222,
+       "interval": [
+        0.5804,
+        0.6592
+       ]
+      },
+      "sure and right": {
+       "value": 0.8662,
+       "interval": [
+        0.8289,
+        0.8948
+       ]
+      }
+     }
+    },
+    "noise 5 uV": {
+     "card": {
+      "right": {
+       "value": 0.7219,
+       "interval": [
+        0.6794,
+        0.7559
+       ]
+      },
+      "kappa": {
+       "value": 0.6266,
+       "interval": [
+        0.5718,
+        0.6713
+       ]
+      },
+      "changed": {
+       "value": 0.1192,
+       "interval": [
+        0.101,
+        0.1392
+       ]
+      },
+      "sure": {
+       "value": 0.5967,
+       "interval": [
+        0.5122,
+        0.6683
+       ]
+      },
+      "sure and right": {
+       "value": 0.8366,
+       "interval": [
+        0.8156,
+        0.8563
+       ]
+      },
+      "changed although proven before": 1141
+     },
+     "card, guarantee alone": {
+      "right": {
+       "value": 0.7219,
+       "interval": [
+        0.6794,
+        0.7559
+       ]
+      },
+      "kappa": {
+       "value": 0.6266,
+       "interval": [
+        0.5718,
+        0.6713
+       ]
+      },
+      "changed": {
+       "value": 0.1192,
+       "interval": [
+        0.101,
+        0.1392
+       ]
+      },
+      "sure": {
+       "value": 0.7084,
+       "interval": [
+        0.6822,
+        0.7335
+       ]
+      },
+      "sure and right": {
+       "value": 0.8084,
+       "interval": [
+        0.7684,
+        0.8406
+       ]
+      }
+     },
+     "reader": {
+      "right": {
+       "value": 0.7476,
+       "interval": [
+        0.7182,
+        0.7744
+       ]
+      },
+      "kappa": {
+       "value": 0.6671,
+       "interval": [
+        0.6279,
+        0.7017
+       ]
+      },
+      "changed": {
+       "value": 0.0911,
+       "interval": [
+        0.077,
+        0.1067
+       ]
+      },
+      "sure": {
+       "value": 0.5516,
+       "interval": [
+        0.5105,
+        0.5868
+       ]
+      },
+      "sure and right": {
+       "value": 0.8843,
+       "interval": [
+        0.854,
+        0.9095
+       ]
+      }
+     },
+     "BrainCodes": {
+      "right": {
+       "value": 0.6413,
+       "interval": [
+        0.5931,
+        0.6824
+       ]
+      },
+      "kappa": {
+       "value": 0.5318,
+       "interval": [
+        0.4711,
+        0.5829
+       ]
+      },
+      "changed": {
+       "value": 0.1898,
+       "interval": [
+        0.1585,
+        0.2279
+       ]
+      },
+      "sure": {
+       "value": 0.527,
+       "interval": [
+        0.4829,
+        0.5693
+       ]
+      },
+      "sure and right": {
+       "value": 0.7775,
+       "interval": [
+        0.7358,
+        0.8106
+       ]
+      }
+     }
+    },
+    "noise 15 uV": {
+     "card": {
+      "right": {
+       "value": 0.5434,
+       "interval": [
+        0.4954,
+        0.5862
+       ]
+      },
+      "kappa": {
+       "value": 0.399,
+       "interval": [
+        0.3429,
+        0.4507
+       ]
+      },
+      "changed": {
+       "value": 0.387,
+       "interval": [
+        0.3449,
+        0.4316
+       ]
+      },
+      "sure": {
+       "value": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "sure and right": {
+       "value": null,
+       "interval": [
+        null,
+        null
+       ]
+      },
+      "changed although proven before": 8998
+     },
+     "card, guarantee alone": {
+      "right": {
+       "value": 0.5434,
+       "interval": [
+        0.4954,
+        0.5862
+       ]
+      },
+      "kappa": {
+       "value": 0.399,
+       "interval": [
+        0.3429,
+        0.4507
+       ]
+      },
+      "changed": {
+       "value": 0.387,
+       "interval": [
+        0.3449,
+        0.4316
+       ]
+      },
+      "sure": {
+       "value": 0.6003,
+       "interval": [
+        0.5699,
+        0.629
+       ]
+      },
+      "sure and right": {
+       "value": 0.613,
+       "interval": [
+        0.5408,
+        0.6774
+       ]
+      }
+     },
+     "reader": {
+      "right": {
+       "value": 0.6119,
+       "interval": [
+        0.5752,
+        0.6453
+       ]
+      },
+      "kappa": {
+       "value": 0.4802,
+       "interval": [
+        0.4318,
+        0.5233
+       ]
+      },
+      "changed": {
+       "value": 0.2768,
+       "interval": [
+        0.2452,
+        0.3109
+       ]
+      },
+      "sure": {
+       "value": 0.3641,
+       "interval": [
+        0.3127,
+        0.4133
+       ]
+      },
+      "sure and right": {
+       "value": 0.7828,
+       "interval": [
+        0.7464,
+        0.8139
+       ]
+      }
+     },
+     "BrainCodes": {
+      "right": {
+       "value": 0.2763,
+       "interval": [
+        0.2327,
+        0.3206
+       ]
+      },
+      "kappa": {
+       "value": 0.1182,
+       "interval": [
+        0.0769,
+        0.1626
+       ]
+      },
+      "changed": {
+       "value": 0.7037,
+       "interval": [
+        0.6505,
+        0.7526
+       ]
+      },
+      "sure": {
+       "value": 0.33,
+       "interval": [
+        0.2819,
+        0.3804
+       ]
+      },
+      "sure and right": {
+       "value": 0.5177,
+       "interval": [
+        0.4374,
+        0.591
+       ]
+      }
+     }
+    },
+    "sweat": {
+     "card": {
+      "right": {
+       "value": 0.7137,
+       "interval": [
+        0.6682,
+        0.7518
+       ]
+      },
+      "kappa": {
+       "value": 0.6253,
+       "interval": [
+        0.5703,
+        0.6718
+       ]
+      },
+      "changed": {
+       "value": 0.1877,
+       "interval": [
+        0.1714,
+        0.2059
+       ]
+      },
+      "sure": {
+       "value": 0.1832,
+       "interval": [
+        0.0999,
+        0.2705
+       ]
+      },
+      "sure and right": {
+       "value": 0.8706,
+       "interval": [
+        0.8232,
+        0.9149
+       ]
+      },
+      "changed although proven before": 2797
+     },
+     "card, guarantee alone": {
+      "right": {
+       "value": 0.7137,
+       "interval": [
+        0.6682,
+        0.7518
+       ]
+      },
+      "kappa": {
+       "value": 0.6253,
+       "interval": [
+        0.5703,
+        0.6718
+       ]
+      },
+      "changed": {
+       "value": 0.1877,
+       "interval": [
+        0.1714,
+        0.2059
+       ]
+      },
+      "sure": {
+       "value": 0.579,
+       "interval": [
+        0.5426,
+        0.615
+       ]
+      },
+      "sure and right": {
+       "value": 0.8319,
+       "interval": [
+        0.7883,
+        0.8679
+       ]
+      }
+     },
+     "reader": {
+      "right": {
+       "value": 0.7039,
+       "interval": [
+        0.6621,
+        0.7416
+       ]
+      },
+      "kappa": {
+       "value": 0.6212,
+       "interval": [
+        0.5694,
+        0.6673
+       ]
+      },
+      "changed": {
+       "value": 0.1617,
+       "interval": [
+        0.1357,
+        0.1902
+       ]
+      },
+      "sure": {
+       "value": 0.4833,
+       "interval": [
+        0.4488,
+        0.5148
+       ]
+      },
+      "sure and right": {
+       "value": 0.8348,
+       "interval": [
+        0.7851,
+        0.8768
+       ]
+      }
+     },
+     "BrainCodes": {
+      "right": {
+       "value": 0.7433,
+       "interval": [
+        0.7001,
+        0.7784
+       ]
+      },
+      "kappa": {
+       "value": 0.663,
+       "interval": [
+        0.6077,
+        0.7075
+       ]
+      },
+      "changed": {
+       "value": 0.015,
+       "interval": [
+        0.0128,
+        0.0174
+       ]
+      },
+      "sure": {
+       "value": 0.6176,
+       "interval": [
+        0.5764,
+        0.6542
+       ]
+      },
+      "sure and right": {
+       "value": 0.8681,
+       "interval": [
+        0.8303,
+        0.8968
+       ]
+      }
+     }
+    },
+    "left side lost": {
+     "card": {
+      "right": {
+       "value": 0.7417,
+       "interval": [
+        0.695,
+        0.7793
+       ]
+      },
+      "kappa": {
+       "value": 0.6587,
+       "interval": [
+        0.6003,
+        0.7062
+       ]
+      },
+      "changed": {
+       "value": 0.0366,
+       "interval": [
+        0.0264,
+        0.0514
+       ]
+      },
+      "sure": {
+       "value": 0.6134,
+       "interval": [
+        0.5269,
+        0.6874
+       ]
+      },
+      "sure and right": {
+       "value": 0.8541,
+       "interval": [
+        0.8334,
+        0.8732
+       ]
+      },
+      "changed although proven before": 58
+     },
+     "card, guarantee alone": {
+      "right": {
+       "value": 0.7417,
+       "interval": [
+        0.695,
+        0.7793
+       ]
+      },
+      "kappa": {
+       "value": 0.6587,
+       "interval": [
+        0.6003,
+        0.7062
+       ]
+      },
+      "changed": {
+       "value": 0.0366,
+       "interval": [
+        0.0264,
+        0.0514
+       ]
+      },
+      "sure": {
+       "value": 0.7324,
+       "interval": [
+        0.7001,
+        0.76
+       ]
+      },
+      "sure and right": {
+       "value": 0.8274,
+       "interval": [
+        0.7887,
+        0.8591
+       ]
+      }
+     },
+     "reader": {
+      "right": {
+       "value": 0.7765,
+       "interval": [
+        0.7482,
+        0.802
+       ]
+      },
+      "kappa": {
+       "value": 0.7074,
+       "interval": [
+        0.6707,
+        0.7396
+       ]
+      },
+      "changed": {
+       "value": 0.0429,
+       "interval": [
+        0.031,
+        0.0575
+       ]
+      },
+      "sure": {
+       "value": 0.5987,
+       "interval": [
+        0.5542,
+        0.6365
+       ]
+      },
+      "sure and right": {
+       "value": 0.8987,
+       "interval": [
+        0.8708,
+        0.921
+       ]
+      }
+     },
+     "BrainCodes": {
+      "right": {
+       "value": 0.7249,
+       "interval": [
+        0.6783,
+        0.7638
+       ]
+      },
+      "kappa": {
+       "value": 0.638,
+       "interval": [
+        0.5776,
+        0.6872
+       ]
+      },
+      "changed": {
+       "value": 0.0579,
+       "interval": [
+        0.0437,
+        0.0757
+       ]
+      },
+      "sure": {
+       "value": 0.6031,
+       "interval": [
+        0.5569,
+        0.644
+       ]
+      },
+      "sure and right": {
+       "value": 0.8573,
+       "interval": [
+        0.8187,
+        0.887
+       ]
+      }
+     }
+    },
+    "loose contact": {
+     "card": {
+      "right": {
+       "value": 0.7003,
+       "interval": [
+        0.6581,
+        0.7369
+       ]
+      },
+      "kappa": {
+       "value": 0.6036,
+       "interval": [
+        0.5505,
+        0.6492
+       ]
+      },
+      "changed": {
+       "value": 0.1271,
+       "interval": [
+        0.109,
+        0.1459
+       ]
+      },
+      "sure": {
+       "value": 0.0894,
+       "interval": [
+        0.0563,
+        0.1259
+       ]
+      },
+      "sure and right": {
+       "value": 0.7656,
+       "interval": [
+        0.7019,
+        0.8136
+       ]
+      },
+      "changed although proven before": 1135
+     },
+     "card, guarantee alone": {
+      "right": {
+       "value": 0.7003,
+       "interval": [
+        0.6581,
+        0.7369
+       ]
+      },
+      "kappa": {
+       "value": 0.6036,
+       "interval": [
+        0.5505,
+        0.6492
+       ]
+      },
+      "changed": {
+       "value": 0.1271,
+       "interval": [
+        0.109,
+        0.1459
+       ]
+      },
+      "sure": {
+       "value": 0.7489,
+       "interval": [
+        0.72,
+        0.7739
+       ]
+      },
+      "sure and right": {
+       "value": 0.7661,
+       "interval": [
+        0.728,
+        0.7997
+       ]
+      }
+     },
+     "reader": {
+      "right": {
+       "value": 0.7078,
+       "interval": [
+        0.6757,
+        0.7362
+       ]
+      },
+      "kappa": {
+       "value": 0.6129,
+       "interval": [
+        0.5734,
+        0.6479
+       ]
+      },
+      "changed": {
+       "value": 0.1628,
+       "interval": [
+        0.1324,
+        0.1985
+       ]
+      },
+      "sure": {
+       "value": 0.5494,
+       "interval": [
+        0.5111,
+        0.5833
+       ]
+      },
+      "sure and right": {
+       "value": 0.8435,
+       "interval": [
+        0.8103,
+        0.8709
+       ]
+      }
+     },
+     "BrainCodes": {
+      "right": {
+       "value": 0.5139,
+       "interval": [
+        0.4678,
+        0.5553
+       ]
+      },
+      "kappa": {
+       "value": 0.3592,
+       "interval": [
+        0.3076,
+        0.4065
+       ]
+      },
+      "changed": {
+       "value": 0.4176,
+       "interval": [
+        0.3848,
+        0.4524
+       ]
+      },
+      "sure": {
+       "value": 0.6051,
+       "interval": [
+        0.5693,
+        0.642
+       ]
+      },
+      "sure and right": {
+       "value": 0.5845,
+       "interval": [
+        0.5148,
+        0.6475
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "evidence": {
+  "one expert": {
+   "card": {
+    "value": 0.8955,
+    "interval": [
+     0.775,
+     0.9767
+    ]
+   },
+   "reader": {
+    "value": 0.5224,
+    "interval": [
+     0.4528,
+     0.5769
+    ]
+   },
+   "chance": {
+    "value": 0.2259,
+    "interval": [
+     0.1983,
+     0.2521
+    ]
+   },
+   "epochs": 67
+  },
+  "both experts": {
+   "card": {
+    "value": 0.791,
+    "interval": [
+     0.5645,
+     0.9296
+    ]
+   },
+   "reader": {
+    "value": 0.3731,
+    "interval": [
+     0.2632,
+     0.4375
+    ]
+   },
+   "chance": {
+    "value": 0.1457,
+    "interval": [
+     0.1078,
+     0.1745
+    ]
+   },
+   "epochs": 67
+  },
+  "area under the curve": {
+   "spindle reading in microvolts": 0.9059,
+   "spindle share of the height": 0.7813,
+   "reader, hiding each place": 0.5792
+  },
+  "experts": {
+   "places": 13920,
+   "marked": 0.1485,
+   "second_marks_what_first_marks": 0.7976
+  }
+ },
+ "newborns": {
+  "hours": 169,
+  "babies": 53,
+  "systems": {
+   "ruler": {
+    "right": {
+     "value": 0.7771,
+     "interval": [
+      0.7,
+      0.8514
+     ]
+    },
+    "balanced": {
+     "value": 0.6644,
+     "interval": [
+      0.5807,
+      0.7532
+     ]
+    },
+    "one_grade_off_or_less": 0.9763
+   },
+   "ruler without microvolts": {
+    "right": {
+     "value": 0.6884,
+     "interval": [
+      0.6093,
+      0.7669
+     ]
+    },
+    "balanced": {
+     "value": 0.6122,
+     "interval": [
+      0.5225,
+      0.7029
+     ]
+    },
+    "one_grade_off_or_less": 0.9448
+   },
+   "points card": {
+    "right": {
+     "value": 0.8087,
+     "interval": [
+      0.7388,
+      0.875
+     ]
+    },
+    "balanced": {
+     "value": 0.6713,
+     "interval": [
+      0.5706,
+      0.7835
+     ]
+    },
+    "one_grade_off_or_less": 0.9882
+   },
+   "BrainCodes": {
+    "right": {
+     "value": 0.6233,
+     "interval": [
+      0.54,
+      0.7091
+     ]
+    },
+    "balanced": {
+     "value": 0.4398,
+     "interval": [
+      0.3561,
+      0.5229
+     ]
+    },
+    "one_grade_off_or_less": 0.9408
+   },
+   "BrainCodes and loudness": {
+    "right": {
+     "value": 0.6351,
+     "interval": [
+      0.5517,
+      0.7208
+     ]
+    },
+    "balanced": {
+     "value": 0.4743,
+     "interval": [
+      0.3783,
+      0.5601
+     ]
+    },
+    "one_grade_off_or_less": 0.9428
+   }
+  },
+  "differences in balanced accuracy": {
+   "ruler - ruler without microvolts": {
+    "value": 0.0522,
+    "interval": [
+     -0.0232,
+     0.1276
+    ],
+    "p": 0.1538
+   },
+   "ruler - BrainCodes": {
+    "value": 0.2246,
+    "interval": [
+     0.1319,
+     0.3153
+    ],
+    "p": 0.0002
+   },
+   "BrainCodes and loudness - BrainCodes": {
+    "value": 0.0346,
+    "interval": [
+     0.0,
+     0.0808
+    ],
+    "p": 0.0516
+   },
+   "points card - BrainCodes": {
+    "value": 0.2316,
+    "interval": [
+     0.1305,
+     0.3549
+    ],
+    "p": 0.0002
+   }
+  },
+  "points card": {
+   "proven": 0.5838,
+   "proven_right": 0.8818,
+   "others_right": 0.7062
+  }
+ },
+ "arithmetic": {
+  "windows": 1707,
+  "people": 36,
+  "tested_as_published": 4,
+  "published split": {
+   "ruler": {
+    "value": 0.7118,
+    "interval": [
+     0.6424,
+     0.7639
+    ]
+   },
+   "BrainCodes": {
+    "value": 0.7535,
+    "interval": [
+     0.6875,
+     0.8299
+    ]
+   },
+   "ruler - BrainCodes": {
+    "value": -0.0417,
+    "interval": [
+     -0.1319,
+     0.0486
+    ],
+    "p": 0.4624
+   }
+  },
+  "everybody": {
+   "ruler": {
+    "value": 0.6794,
+    "interval": [
+     0.6308,
+     0.7281
+    ]
+   },
+   "BrainCodes": {
+    "value": 0.6908,
+    "interval": [
+     0.635,
+     0.7459
+    ]
+   },
+   "ruler - BrainCodes": {
+    "value": -0.0114,
+    "interval": [
+     -0.0719,
+     0.0482
+    ],
+    "p": 0.7293
+   }
+  }
+ },
+ "curve": {
+  "boston": {
+   "card": {
+    "10": {
+     "value": 0.6141,
+     "interval": [
+      0.5863,
+      0.6389
+     ]
+    },
+    "30": {
+     "value": 0.6672,
+     "interval": [
+      0.6385,
+      0.6917
+     ]
+    },
+    "100": {
+     "value": 0.6991,
+     "interval": [
+      0.6693,
+      0.7239
+     ]
+    },
+    "300": {
+     "value": 0.7152,
+     "interval": [
+      0.684,
+      0.7404
+     ]
+    },
+    "794": {
+     "value": 0.7185,
+     "interval": [
+      0.6876,
+      0.7431
+     ]
+    }
+   },
+   "card taught by the reader": {
+    "10": {
+     "value": 0.6772,
+     "interval": [
+      0.6453,
+      0.7048
+     ]
+    },
+    "30": {
+     "value": 0.6978,
+     "interval": [
+      0.6682,
+      0.7224
+     ]
+    },
+    "100": {
+     "value": 0.7091,
+     "interval": [
+      0.678,
+      0.7348
+     ]
+    },
+    "300": {
+     "value": 0.7139,
+     "interval": [
+      0.6827,
+      0.7394
+     ]
+    }
+   },
+   "reader": {
+    "10": {
+     "value": 0.6658,
+     "interval": [
+      0.6372,
+      0.6914
+     ]
+    },
+    "30": {
+     "value": 0.7054,
+     "interval": [
+      0.6794,
+      0.7277
+     ]
+    },
+    "100": {
+     "value": 0.7508,
+     "interval": [
+      0.7245,
+      0.7717
+     ]
+    },
+    "300": {
+     "value": 0.7525,
+     "interval": [
+      0.725,
+      0.775
+     ]
+    },
+    "794": {
+     "value": 0.7559,
+     "interval": [
+      0.7283,
+      0.7785
+     ]
+    }
+   },
+   "reader, frozen": {
+    "10": {
+     "value": 0.5894,
+     "interval": [
+      0.5553,
+      0.6191
+     ]
+    },
+    "30": {
+     "value": 0.6486,
+     "interval": [
+      0.615,
+      0.6776
+     ]
+    },
+    "100": {
+     "value": 0.6901,
+     "interval": [
+      0.6544,
+      0.7195
+     ]
+    },
+    "300": {
+     "value": 0.71,
+     "interval": [
+      0.6779,
+      0.7363
+     ]
+    },
+    "794": {
+     "value": 0.7183,
+     "interval": [
+      0.688,
+      0.7429
+     ]
+    }
+   },
+   "BrainCodes, frozen": {
+    "10": {
+     "value": 0.5222,
+     "interval": [
+      0.489,
+      0.5529
+     ]
+    },
+    "30": {
+     "value": 0.6012,
+     "interval": [
+      0.5687,
+      0.6302
+     ]
+    },
+    "100": {
+     "value": 0.6583,
+     "interval": [
+      0.6262,
+      0.6863
+     ]
+    },
+    "300": {
+     "value": 0.666,
+     "interval": [
+      0.6346,
+      0.6933
+     ]
+    },
+    "794": {
+     "value": 0.6741,
+     "interval": [
+      0.6422,
+      0.7019
+     ]
+    }
+   },
+   "BrainCodes": {
+    "794": {
+     "value": 0.7338,
+     "interval": [
+      0.7044,
+      0.7586
+     ]
+    }
+   }
+  },
+  "hague": {
+   "card": {
+    "10": {
+     "value": 0.5955,
+     "interval": [
+      0.5745,
+      0.6155
+     ]
+    },
+    "30": {
+     "value": 0.6585,
+     "interval": [
+      0.6374,
+      0.6778
+     ]
+    },
+    "100": {
+     "value": 0.6807,
+     "interval": [
+      0.6589,
+      0.7002
+     ]
+    },
+    "300": {
+     "value": 0.6926,
+     "interval": [
+      0.6717,
+      0.7115
+     ]
+    },
+    "794": {
+     "value": 0.7069,
+     "interval": [
+      0.687,
+      0.7254
+     ]
+    }
+   },
+   "card taught by the reader": {
+    "10": {
+     "value": 0.6747,
+     "interval": [
+      0.6537,
+      0.6943
+     ]
+    },
+    "30": {
+     "value": 0.6833,
+     "interval": [
+      0.6631,
+      0.702
+     ]
+    },
+    "100": {
+     "value": 0.6957,
+     "interval": [
+      0.6749,
+      0.7148
+     ]
+    },
+    "300": {
+     "value": 0.703,
+     "interval": [
+      0.682,
+      0.7223
+     ]
+    }
+   },
+   "reader": {
+    "10": {
+     "value": 0.6625,
+     "interval": [
+      0.641,
+      0.6823
+     ]
+    },
+    "30": {
+     "value": 0.7027,
+     "interval": [
+      0.6836,
+      0.7206
+     ]
+    },
+    "100": {
+     "value": 0.7219,
+     "interval": [
+      0.7024,
+      0.7395
+     ]
+    },
+    "300": {
+     "value": 0.7346,
+     "interval": [
+      0.7162,
+      0.752
+     ]
+    },
+    "794": {
+     "value": 0.7449,
+     "interval": [
+      0.7284,
+      0.7607
+     ]
+    }
+   },
+   "reader, frozen": {
+    "10": {
+     "value": 0.5849,
+     "interval": [
+      0.5598,
+      0.608
+     ]
+    },
+    "30": {
+     "value": 0.6496,
+     "interval": [
+      0.6273,
+      0.6703
+     ]
+    },
+    "100": {
+     "value": 0.6822,
+     "interval": [
+      0.659,
+      0.7032
+     ]
+    },
+    "300": {
+     "value": 0.6995,
+     "interval": [
+      0.677,
+      0.7201
+     ]
+    },
+    "794": {
+     "value": 0.7066,
+     "interval": [
+      0.6875,
+      0.7252
+     ]
+    }
+   },
+   "BrainCodes, frozen": {
+    "10": {
+     "value": 0.4243,
+     "interval": [
+      0.3974,
+      0.4501
+     ]
+    },
+    "30": {
+     "value": 0.4524,
+     "interval": [
+      0.4255,
+      0.479
+     ]
+    },
+    "100": {
+     "value": 0.3859,
+     "interval": [
+      0.3603,
+      0.4118
+     ]
+    },
+    "300": {
+     "value": 0.4368,
+     "interval": [
+      0.408,
+      0.4653
+     ]
+    },
+    "794": {
+     "value": 0.5823,
+     "interval": [
+      0.5532,
+      0.6102
+     ]
+    }
+   },
+   "BrainCodes": {
+    "794": {
+     "value": 0.7047,
+     "interval": [
+      0.6842,
+      0.7237
+     ]
+    }
+   }
+  }
+ },
+ "moved": {
+  "boston": {
+   "recordings": 100,
+   "better_elsewhere": {}
+  },
+  "hague": {
+   "recordings": 151,
+   "better_elsewhere": {
+    "SN025": {
+     "epochs": 2,
+     "kappa there": 0.8224,
+     "kappa here": 0.6036
+    },
+    "SN027": {
+     "epochs": 1,
+     "kappa there": 0.6774,
+     "kappa here": 0.6193
+    }
+   }
+  },
+  "zaragoza": {
+   "recordings": 128,
+   "better_elsewhere": {}
+  },
+  "headband": {
+   "recordings": 128,
+   "better_elsewhere": {}
+  },
+  "healthy": {
+   "recordings": 25,
+   "better_elsewhere": {}
+  },
+  "apnea": {
+   "recordings": 55,
+   "better_elsewhere": {}
+  },
+  "leiden": {
+   "recordings": 153,
+   "better_elsewhere": {}
+  },
+  "home": {
+   "recordings": 8,
+   "better_elsewhere": {}
+  }
+ },
+ "missing": [],
+ "left_out": [],
+ "speed": {
+  "processor": "INTEL(R) XEON(R) GOLD 6526Y",
+  "seconds for eight hours": {
+   "card: read the night and answer": 2.0685,
+   "card: work out the guarantee": 0.9653,
+   "reader": 28.5864,
+   "BrainCodes": 359.1356
+  },
+  "weights": {
+   "card (whole numbers)": 5595,
+   "reader": 6260679,
+   "BrainCodes": 6182983
+  },
+  "kilobytes of the card": 28.4
+ },
+ "machine": {
+  "GPU": "NVIDIA L40S",
+  "CPU cores used": 8,
+  "Python": "3.13.0",
+  "PyTorch": "2.16.0+cu132",
+  "NumPy": "2.6.0",
+  "Code fingerprint": "f3086a2dc3",
+  "Hours": 7.8
+ },
+ "choices": {
+  "full": {
+   "teacher": "reader",
+   "smooth": 0.01,
+   "validation_kappa": 0.7193,
+   "name": "a37ba6de54be",
+   "lines": 100,
+   "tried": [
+    {
+     "teacher": "experts",
+     "smooth": 0.01,
+     "validation_kappa": 0.7177
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.03,
+     "validation_kappa": 0.7144
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.1,
+     "validation_kappa": 0.7089
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.3,
+     "validation_kappa": 0.6981
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.01,
+     "validation_kappa": 0.7193
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.03,
+     "validation_kappa": 0.7165
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.1,
+     "validation_kappa": 0.7085
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.3,
+     "validation_kappa": 0.699
+    }
+   ]
+  },
+  "no eye": {
+   "teacher": "reader",
+   "smooth": 0.01,
+   "validation_kappa": 0.7041,
+   "name": "574e54db4feb",
+   "lines": 100,
+   "tried": [
+    {
+     "teacher": "experts",
+     "smooth": 0.01,
+     "validation_kappa": 0.7021
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.03,
+     "validation_kappa": 0.6981
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.1,
+     "validation_kappa": 0.693
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.3,
+     "validation_kappa": 0.6835
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.01,
+     "validation_kappa": 0.7041
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.03,
+     "validation_kappa": 0.7015
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.1,
+     "validation_kappa": 0.6942
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.3,
+     "validation_kappa": 0.6846
+    }
+   ]
+  },
+  "front": {
+   "teacher": "reader",
+   "smooth": 0.01,
+   "validation_kappa": 0.6847,
+   "name": "7be79bc6366f",
+   "lines": 99,
+   "tried": [
+    {
+     "teacher": "experts",
+     "smooth": 0.01,
+     "validation_kappa": 0.6797
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.03,
+     "validation_kappa": 0.6808
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.1,
+     "validation_kappa": 0.6746
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.3,
+     "validation_kappa": 0.6642
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.01,
+     "validation_kappa": 0.6847
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.03,
+     "validation_kappa": 0.683
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.1,
+     "validation_kappa": 0.677
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.3,
+     "validation_kappa": 0.667
+    }
+   ]
+  },
+  "pairs": {
+   "teacher": "reader",
+   "smooth": 0.01,
+   "validation_kappa": 0.692,
+   "name": "4db44abb067c",
+   "lines": 100,
+   "tried": [
+    {
+     "teacher": "experts",
+     "smooth": 0.01,
+     "validation_kappa": 0.6853
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.03,
+     "validation_kappa": 0.6845
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.1,
+     "validation_kappa": 0.6772
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.3,
+     "validation_kappa": 0.6674
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.01,
+     "validation_kappa": 0.692
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.03,
+     "validation_kappa": 0.6882
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.1,
+     "validation_kappa": 0.6805
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.3,
+     "validation_kappa": 0.6693
+    }
+   ]
+  },
+  "front pair": {
+   "teacher": "reader",
+   "smooth": 0.01,
+   "validation_kappa": 0.6632,
+   "name": "c1f8c61539b4",
+   "lines": 63,
+   "tried": [
+    {
+     "teacher": "experts",
+     "smooth": 0.01,
+     "validation_kappa": 0.6584
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.03,
+     "validation_kappa": 0.6539
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.1,
+     "validation_kappa": 0.6478
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.3,
+     "validation_kappa": 0.6418
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.01,
+     "validation_kappa": 0.6632
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.03,
+     "validation_kappa": 0.6598
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.1,
+     "validation_kappa": 0.6525
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.3,
+     "validation_kappa": 0.6428
+    }
+   ]
+  },
+  "full, no microvolts": {
+   "teacher": "reader",
+   "smooth": 0.01,
+   "validation_kappa": 0.7107,
+   "name": "9a483473b91a",
+   "lines": 100,
+   "tried": [
+    {
+     "teacher": "experts",
+     "smooth": 0.01,
+     "validation_kappa": 0.7087
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.03,
+     "validation_kappa": 0.7049
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.1,
+     "validation_kappa": 0.7013
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.3,
+     "validation_kappa": 0.6916
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.01,
+     "validation_kappa": 0.7107
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.03,
+     "validation_kappa": 0.7072
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.1,
+     "validation_kappa": 0.7006
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.3,
+     "validation_kappa": 0.6914
+    }
+   ]
+  },
+  "no eye, no microvolts": {
+   "teacher": "reader",
+   "smooth": 0.01,
+   "validation_kappa": 0.6975,
+   "name": "479e7e2c6b81",
+   "lines": 100,
+   "tried": [
+    {
+     "teacher": "experts",
+     "smooth": 0.01,
+     "validation_kappa": 0.6931
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.03,
+     "validation_kappa": 0.6911
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.1,
+     "validation_kappa": 0.6862
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.3,
+     "validation_kappa": 0.6783
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.01,
+     "validation_kappa": 0.6975
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.03,
+     "validation_kappa": 0.6942
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.1,
+     "validation_kappa": 0.6883
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.3,
+     "validation_kappa": 0.6789
+    }
+   ]
+  },
+  "front, no microvolts": {
+   "teacher": "reader",
+   "smooth": 0.01,
+   "validation_kappa": 0.6763,
+   "name": "7ac4cd42b65d",
+   "lines": 63,
+   "tried": [
+    {
+     "teacher": "experts",
+     "smooth": 0.01,
+     "validation_kappa": 0.6718
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.03,
+     "validation_kappa": 0.671
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.1,
+     "validation_kappa": 0.6641
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.3,
+     "validation_kappa": 0.6565
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.01,
+     "validation_kappa": 0.6763
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.03,
+     "validation_kappa": 0.6726
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.1,
+     "validation_kappa": 0.6671
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.3,
+     "validation_kappa": 0.6574
+    }
+   ]
+  },
+  "head only": {
+   "teacher": "reader",
+   "smooth": 0.01,
+   "validation_kappa": 0.7035,
+   "name": "3323a73efe47",
+   "lines": 100,
+   "tried": [
+    {
+     "teacher": "experts",
+     "smooth": 0.01,
+     "validation_kappa": 0.7018
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.03,
+     "validation_kappa": 0.701
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.1,
+     "validation_kappa": 0.6945
+    },
+    {
+     "teacher": "experts",
+     "smooth": 0.3,
+     "validation_kappa": 0.6834
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.01,
+     "validation_kappa": 0.7035
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.03,
+     "validation_kappa": 0.7
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.1,
+     "validation_kappa": 0.6924
+    },
+    {
+     "teacher": "reader",
+     "smooth": 0.3,
+     "validation_kappa": 0.6833
+    }
+   ]
+  }
+ },
+ "nights": {
+  "test": 100,
+  "check": 100,
+  "train": 794,
+  "unlabelled": 989
+ },
+ "card": {
+  "name": "a37ba6de54be",
+  "lines": 100,
+  "reach": 10
+ },
+ "version": "d5fda688d3"
+}
