@@ -1,6 +1,5 @@
 """The whole study in small, on made-up recordings (some minutes). Its numbers mean nothing; what counts is that every step works."""
 
-import inspect
 import json
 import os
 import subprocess
@@ -9,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+import torch
 
 from eegproof import cli, fake
 from eegproof.config import Config
@@ -178,14 +178,22 @@ def test_the_study_starts_again_after_an_error(tmp_path, fails, code):
     assert ("finished at" in r.stdout) == (code == 0)
 
 
-def test_the_program_for_a_second_machine_fits_to_the_study():
-    """It stands inside of a shell script and does three stages with a class that is built on Study."""
+def test_a_second_machine_gives_the_same_answers(place):
+    """The program inside of hpc/second_machine.sh does whole stages with a class that is built on Study, and loads each network when it is needed."""
     text = (Path(__file__).parents[1] / "hpc" / "second_machine.sh").read_text(encoding="utf-8")
     names = {"__name__": "second"}
     exec(compile(text.split("<< 'PROGRAM'\n")[1].split("\nPROGRAM\n")[0], "second_machine.sh", "exec"), names)
-    assert issubclass(names["Second"], Study) and callable(names["main"])
-    assert """self._nets["BrainCodes frozen body"]""" in inspect.getsource(Study._described)  # the only network that it makes itself
-    assert "_nets" not in inspect.getsource(Study.cards) + inspect.getsource(Study.more)
+    first, second = (kind(Config.load(place / "try.yaml"), place / "data", place / "results", "cpu") for kind in (Study, names["Second"]))
+    for name, net in first._nets.items():
+        a, b = net.state_dict(), second._nets[name].state_dict()
+        assert a.keys() == b.keys() and all(torch.equal(a[k], b[k]) for k in a)
+    gone = {f: dict(np.load(f)) for f in sorted((place / "results" / "raw" / "answers").glob("*/home.npz"))}
+    for f in gone:
+        f.unlink()
+    second.answers()
+    for f, before in gone.items():
+        after = dict(np.load(f))
+        assert after.keys() == before.keys() and all(np.array_equal(after[k], before[k]) for k in before)
 
 
 def test_recordings_of_another_version_are_refused(tmp_path):
