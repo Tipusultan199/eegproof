@@ -14,7 +14,7 @@ from eegproof import cli, fake, prepare, web
 from eegproof.config import Config
 from eegproof.edf import Edf
 from eegproof.signals import PAIRS, Recording, pack, pairs, recorded, to_100hz
-from eegproof.sources import SOURCES
+from eegproof.sources import SOURCES, first_mark
 
 
 @pytest.fixture(scope="module")
@@ -62,6 +62,32 @@ def test_the_stages_are_the_ones_that_were_written(root):
             x = r.volts()[0]
             slow = np.array([x[e * 3000 : (e + 1) * 3000].std() for e in range(len(r.y))])
             assert slow[r.y == 3].min() > 1.3 * np.median(slow[(r.y == 0) | (r.y == 1)])
+
+
+def test_marks_of_a_whole_recording_find_their_place_in_a_part_of_it(root):
+    """Dreem: the experts scored more than the files hold."""
+    pytest.importorskip("h5py")
+    s = SOURCES["dod"](str(root / "dod"))
+    for item, before in (("dodh/dodh-0", 0), ("dodo/dodo-0", 9)):
+        assert [len(m) for m in s._experts[item]] == [before + 30 + 4] * 5
+        (r,) = s.read(item)
+        assert r.y.tolist() == [m[before : before + 30] for m in s._experts[item]]
+        y, x = prepare.one_opinion(r.y), r.volts()[0]
+        slow = np.array([x[e * 3000 : (e + 1) * 3000].std() for e in range(len(y))])
+        assert np.median(slow[y == 3]) > 1.3 * np.median(slow[(y == 0) | (y == 1)])
+
+
+def test_marks_that_do_not_belong_to_the_recording_are_refused():
+    rng = np.random.default_rng(5)
+    whole = np.repeat(rng.integers(0, 5, 200), rng.integers(1, 12, 200))
+    marks = np.where(rng.random((5, len(whole))) < 0.2, rng.integers(-1, 5, (5, len(whole))), whole)
+    for first in (0, 1, 137, len(whole) - 600):
+        assert first_mark(whole[first : first + 600], marks) == first
+        assert first_mark(whole[first : first + 600], marks[:, first : first + 600]) == 0
+    other = np.repeat(rng.integers(0, 5, 200), rng.integers(1, 12, 200))[:600]
+    for m in (marks, marks[:, :600]):
+        with pytest.raises(ValueError, match="fit nowhere"):
+            first_mark(other, m)
 
 
 def test_challenge_nights_without_stages(root):

@@ -58,6 +58,29 @@ def test_no_guaranteed_answer_was_changed(place):
     assert all(r[k][0] == r[k][1] for r in forged for k in ("another answer", "another card"))
 
 
+def test_labels_that_start_at_another_time_are_noticed(place):
+    from sklearn.metrics import cohen_kappa_score
+
+    from eegproof.evaluate import Evaluation, best_start
+
+    e = Evaluation(place / "data", place / "results")
+    assert {k: v["recordings"] for k, v in e.moved().items()} == {k: len(t["names"]) for k, t in e.tests.items()}
+    # answers that are mostly right, and labels that start 6 epochs too early or 6 too late
+    y = np.repeat([0, 1, 2, 3, 2, 4, 2, 3, 2, 4, 0], [7, 2, 9, 8, 5, 6, 11, 4, 9, 9, 5]).astype(np.int8)
+    good = np.where(np.arange(len(y)) % 8 == 3, (y + 1) % 5, y)
+    epochs, there, here = best_start(good, y)
+    assert epochs == 0 and there == here == pytest.approx(cohen_kappa_score(good, y))
+    epochs, there, here = best_start(good, np.where(np.arange(len(y)) < 20, -1, np.roll(y, 6)))
+    assert epochs == 6 and there > 0.75 and here < 0.2
+    points = lambda v: 2.0 * np.eye(5)[v]
+    e.tests = {"boston": dict(names=["a", "b", "c", "d"], y=[y, np.roll(y, 6), np.roll(y, -6), y])}
+    e.answers = lambda system, test: [[points(good)] * 3 + [points(np.full(len(y), 2))]]
+    got = e.moved()["boston"]
+    assert got["recordings"] == 4 and {k: v["epochs"] for k, v in got["better_elsewhere"].items()} == {"b": 6, "c": -6}
+    text = (place / "results" / "RESULTS.md").read_text(encoding="utf-8")
+    assert "Do the labels start at the same time as the recordings?" in text
+
+
 def test_nobody_is_in_two_parts(place):
     from eegproof import prepare
 
@@ -223,7 +246,7 @@ def test_the_main_run_goes_on_with_this_version():
     If the study code changes again without a new line in SAME, everything would start from the beginning.
     """
     assert cli.SAME["f0ba4ac110"] == cli.SAME["f3086a2dc3"] == cli.code_id()
-    assert cli.SAME["d62bdad5c5"] == cli.code_id(cli.DATA_CODE)  # the stored recordings are kept, too
+    assert "d62bdad5c5" not in cli.SAME  # recordings that were stored with the wrong Dreem labels are refused
 
 
 @pytest.mark.skipif(os.name == "nt", reason="needs a shell")
@@ -280,6 +303,8 @@ def test_recordings_of_another_version_are_refused(tmp_path, monkeypatch):
     (tmp_path / "code.txt").write_text("another")
     with pytest.raises(SystemExit, match="another version"):
         cli._fetch(Config(), tmp_path, [])
+    with pytest.raises(SystemExit, match="another version"):
+        cli.finish(tmp_path, tmp_path / "results")
     monkeypatch.setattr(cli, "SAME", {"another": cli.code_id(cli.DATA_CODE)})  # unless it stores the same numbers
     cli._fetch(Config(), tmp_path, [])
     assert (tmp_path / "code.txt").read_text() == cli.code_id(cli.DATA_CODE)

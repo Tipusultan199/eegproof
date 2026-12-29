@@ -36,6 +36,22 @@ def _share(people: list[str], up: list[np.ndarray], down: list[np.ndarray]) -> d
     return S.ratio(people, [int(u.sum()) for u in up], [int(d.sum()) for d in down])
 
 
+def best_start(answer: np.ndarray, y: np.ndarray) -> tuple[int, float, float]:
+    """The answers of a system for one recording are moved along the labels, by up to half of the recording.
+
+    -> (epochs, kappa there, kappa without moving) for the place where they fit best.
+    """
+    n = len(y)
+    count = lambda labels, answers: np.correlate(labels * 1.0, answers * 1.0, "full")
+    every, scored = np.ones(n), y >= 0
+    total = np.maximum(count(scored, every), 1)
+    right = sum(count(y == k, answer == k) for k in range(5)) / total
+    chance = sum(count(y == k, every) * count(scored, answer == k) for k in range(5)) / total**2
+    kappa = np.where(total >= max(1, scored.sum() / 2), (right - chance) / np.maximum(1 - chance, 1e-9), 0)
+    best = int(kappa.argmax())
+    return best - (n - 1), float(kappa[best]), float(kappa[n - 1])
+
+
 def _round(v, digits: int = 4):
     if isinstance(v, dict):
         return {str(k): _round(w, digits) for k, w in v.items()}
@@ -435,6 +451,25 @@ class Evaluation:
                     out[test].setdefault(s, {})[every] = S.score(people, c, KAPPA)
         return out
 
+    def moved(self, well: float = 0.4, better: float = 0.05) -> dict[str, dict]:
+        """Do the labels start with the recording?
+
+        If they do not, every system fails there in the same way, and a comparison of systems does not show it. A
+        recording is named if the answers of the card and of the reader both fit well at the same other place, and
+        better than where the labels are.
+        """
+        out = {}
+        for test, t in self.tests.items():
+            systems = [c[0] for s in ("card", "reader") if (c := self.answers(s, test))]
+            found = {}
+            for i, (name, y) in enumerate(zip(t["names"], t["y"])):
+                places = [best_start(c[i].argmax(1), y) for c in systems]
+                same = np.ptp([p for p, _, _ in places]) <= 1
+                if same and all(there >= max(well, here + better) for _, there, here in places):
+                    found[name] = dict(zip(("epochs", "kappa there", "kappa here"), places[-1]))
+            out[test] = dict(recordings=len(t["names"]), better_elsewhere=found)
+        return out
+
     def left_out(self) -> list[str]:
         """Recordings that arrived but could not be read."""
         files = [self.data / s / "left_out.txt" for s in self.cfg.sources]
@@ -459,6 +494,7 @@ class Evaluation:
                 newborns=self.newborns(),
                 arithmetic=self.arithmetic(),
                 curve=self.curve(),
+                moved=self.moved(),
                 missing=self.missing(),
                 left_out=self.left_out(),
                 speed=read("speed.json"),

@@ -251,8 +251,11 @@ def dod(root: Path, people: int, epochs: int, rng) -> None:
                             f[f"signals/eeg/{c}"] = v
                         f["signals/emg/EMG"] = x["chin"]
                     z.writestr(f"{part}/{name}.h5", raw.getvalue())
+                    # the experts scored more than the file holds: some time before it (not all of them) and after it
+                    before = 9 if part == "dodo" else 0
                     for e in range(1, 6):
                         vote = np.where(rng.random(len(y)) < 0.15, rng.integers(-1, 5, len(y)), y).tolist()
+                        vote = [-1 if e > 1 else 0] * before + vote + [0] * 4
                         info = tarfile.TarInfo(f"repo/scorers/{part}/scorer_{e}/{name}.json")
                         data = json.dumps(vote).encode()
                         info.size = len(data)

@@ -40,8 +40,8 @@ STUDY_CODE = (
     "tamper",
     "training",
 )
-# earlier versions of the code -> this one, which makes the same numbers (docs/ANALYSIS_PLAN.md, changes)
-SAME = {"f0ba4ac110": "89cbd6c085", "f3086a2dc3": "89cbd6c085", "d62bdad5c5": "60d971eaa9"}
+# earlier versions of the code -> this one, which gives the same answers (docs/ANALYSIS_PLAN.md, changes)
+SAME = {"f0ba4ac110": "d5fda688d3", "f3086a2dc3": "d5fda688d3"}
 
 
 def code_id(names: tuple[str, ...] = STUDY_CODE) -> str:
@@ -65,8 +65,8 @@ def _settle(out: Path, cfg) -> None:
             return
         if SAME.get(before["code"]) == mine["code"] and before | {"code": mine["code"]} == mine:
             print(
-                f"  started with version {before['code']} of the study code; version {mine['code']} makes the same"
-                " numbers, so everything finished is kept"
+                f"  started with version {before['code']} of the study code; version {mine['code']} gives the same"
+                " answers, so everything finished is kept"
             )
             path.write_text(json.dumps(mine, indent=1), encoding="utf-8")
             return
@@ -106,18 +106,23 @@ def _some(cfg, source: str):
     return (lambda items: items[: cfg.few]) if cfg.few else None
 
 
-def _fetch(cfg, folder: Path, sources: list[str]) -> None:
-    from . import prepare
-
+def _stored(folder: Path) -> None:
+    """Signals and labels that another version of the program stored are not used, because they can be different."""
     note, mine = folder / "code.txt", code_id(DATA_CODE)
-    folder.mkdir(parents=True, exist_ok=True)
     before = note.read_text().strip() if note.exists() else mine
     if mine not in (before, SAME.get(before)):
         raise SystemExit(
             f"The recordings in {folder} were stored by another version of this program. Move that folder away, or use"
             " --data with a new one."
         )
-    note.write_text(mine)
+
+
+def _fetch(cfg, folder: Path, sources: list[str]) -> None:
+    from . import prepare
+
+    folder.mkdir(parents=True, exist_ok=True)
+    _stored(folder)
+    (folder / "code.txt").write_text(code_id(DATA_CODE))
     trouble = []
     for s in sources:
         for pause in (*PAUSES, None):
@@ -255,8 +260,9 @@ def _machine(spent: dict) -> dict:
 def finish(folder: Path, out: Path, name: str | None = None) -> None:
     from .report import report
 
+    _stored(folder)
     _stage("8/8 statistics, figures and tables")
-    report(out, folder)
+    report(out, folder, code_id())
     pack(out, name)
 
 

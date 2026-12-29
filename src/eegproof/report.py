@@ -490,6 +490,20 @@ def tables(s: dict) -> str:
         ]
     if s["left_out"]:
         t += [f"Recordings that could not be read and are missing in all numbers: {'; '.join(s['left_out'])}.", ""]
+    found = [
+        f"{name} (moved by {q['epochs']:+d} epochs: {q['kappa there']:.2f} instead of {q['kappa here']:.2f})"
+        for v in s["moved"].values()
+        for name, q in v["better_elsewhere"].items()
+    ]
+    t += [
+        (
+            "Do the labels start at the same time as the recordings? To test this, the answers of the card and of the"
+            f" reader were moved along the labels. In {len(found)} of"
+            f" {sum(v['recordings'] for v in s['moved'].values())} recordings both fit well at the same other place"
+            f" (kappa 0.4 or more, and at least 0.05 better){': ' + '; '.join(found) if found else ''}."
+        ),
+        "",
+    ]
     t += ["<details><summary>Accuracy, average F1 and balanced accuracy</summary>", ""]
     for what in (NAMES[0], NAMES[2], NAMES[3]):
         t += [
@@ -882,7 +896,10 @@ def tables(s: dict) -> str:
             ],
         ),
     ]
-    t += ["## The computer", "", *_table(["", ""], [[k, q] for k, q in (s["machine"] or {}).items()])]
+    computer = dict(s["machine"] or {})
+    if computer.get("Code fingerprint") != s["version"]:
+        computer["Code fingerprint of the labels, tables and figures"] = s["version"]
+    t += ["## The computer", "", *_table(["", ""], [[k, q] for k, q in computer.items()])]
     t += [
         "## The data",
         "",
@@ -891,9 +908,10 @@ def tables(s: dict) -> str:
     return "\n".join(t)
 
 
-def report(out: Path, folder: Path) -> dict:
+def report(out: Path, folder: Path, version: str = "") -> dict:
+    """``version``: fingerprint of the code that writes this report"""
     e = Evaluation(folder, out)
-    s = json.loads(json.dumps(e.everything()))
+    s = json.loads(json.dumps(e.everything() | {"version": version}))
     (out / "summary.json").write_text(json.dumps(s, indent=1), encoding="utf-8")
     if not (out / "demo_clip.npz").exists() and (out / "raw" / "answers" / "reader 0" / "boston.npz").exists():
         demo.clip(folder, out, e.tests["boston"]["names"], e.tests["boston"]["y"], e.safe("boston"))

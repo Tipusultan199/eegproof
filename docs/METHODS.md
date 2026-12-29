@@ -34,6 +34,10 @@ Leiden and the recordings at home measure between two electrodes on the head ins
 
 An epoch in which no electrode on the head recorded anything gets no label.
 
+The experts of the Dreem nights scored whole recordings, but most of the files start later, when the light was turned off. The files do not say when that was. They do have a list of stages of their own, close to the majority of the five experts. The program moves this list along the experts' marks to the place where they agree best, and refuses a recording if this place is not clear.
+
+After the study, the report checks every recording of every test: do the answers of the card and of the reader fit better if they are moved along the labels? If the labels started at the wrong time, all systems would fail in the same way, and a comparison between them would not show it.
+
 ## 2. The ruler
 
 [ruler.py](../src/eegproof/ruler.py)

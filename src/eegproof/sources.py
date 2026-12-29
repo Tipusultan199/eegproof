@@ -36,6 +36,25 @@ def _epochs(seconds: float, spans: list[tuple[float, float, int]]) -> np.ndarray
     return y
 
 
+def first_mark(own: np.ndarray, marks: np.ndarray) -> int:
+    """Which mark of the experts belongs to the first epoch of a file that holds only a part of the recording?
+
+    ``own``: the stages that the file itself has, one for each of its epochs; ``marks``: (experts, epochs of the whole
+    recording), -1 where nobody scored. The file's list is moved along the marks to the place where they agree best.
+    This place has to be clear, or the recording cannot be used.
+    """
+    n, fits = len(own), []
+    for first in range(marks.shape[1] - n + 1):
+        part = marks[:, first : first + n]
+        scored = (part >= 0) & (own >= 0)
+        fits.append(((part == own) & scored).sum() / max(scored.sum(), n))
+    best = int(np.argmax(fits))
+    elsewhere = [f for i, f in enumerate(fits) if abs(i - best) > 10]
+    if fits[best] < 0.65 or fits[best] - max(elsewhere, default=0) < 0.05:
+        raise ValueError(f"the marks of the experts fit nowhere clearly (best place: {fits[best]:.0%} the same)")
+    return best
+
+
 class Source:
     name = title = root = licence = link = ""
     connections = 1  # to the server, for each recording
@@ -190,7 +209,12 @@ class Bitbrain(Source):
 
 
 class Dreem(Source):
-    """Dreem Open Datasets: 25 healthy sleepers and 55 people with sleep apnea. Five experts scored every night."""
+    """Dreem Open Datasets: 25 healthy sleepers and 55 people with sleep apnea. Five experts scored every night.
+
+    The experts scored whole recordings, but most files hold only the part from lights off to lights on, and do not say
+    where it starts. Each file has a list of stages of its own, though, which is close to the majority of the five.
+    ``first_mark`` finds the start with it.
+    """
 
     name, title = "dod", "Dreem Open Datasets (France and USA)"
     root = f"{ZENODO}/15900394/files"
@@ -227,6 +251,15 @@ class Dreem(Source):
                     out.setdefault(f"{p[-3]}/{p[-1][:-5]}", []).append(json.loads(tar.extractfile(f).read()))
         return out
 
+    def labels(self, item: str, own: np.ndarray) -> np.ndarray:
+        """(experts, epochs of the file); ``own``: the list of stages in the file"""
+        rows = self._experts[item]
+        marks = np.full((len(rows), max(len(own), *map(len, rows))), -1, np.int8)
+        for row, m in zip(marks, rows):
+            row[: len(m)] = [v if v in (0, 1, 2, 3, 4) else -1 for v in m]
+        first = first_mark(own, marks)
+        return marks[:, first : first + len(own)]
+
     def items(self) -> list[str]:
         there = (n[:-3] for m in self._members.values() for n in m if n.endswith(".h5"))
         return sorted(n for n in there if n in self._experts)  # one more recording has no marks from the experts
@@ -246,12 +279,9 @@ class Dreem(Source):
                 if way:
                     x[place] = get(way[0]) if len(way) == 1 else get(way[0]) + way[1] * get(way[2])
             x["chin"] = get("EMG")
-            n = min(f["hypnogram"].shape[0], len(x["chin"]) // (30 * RATE))
-        y = np.full((5, n), -1, np.int8)
-        for row, m in zip(y, self._experts[item]):
-            m = np.array([v if v in (0, 1, 2, 3, 4) else -1 for v in m[:n]], np.int8)
-            row[: len(m)] = m
-        return [Recording(f"{part}_{name}", name, tuple(x), pack(np.stack(list(x.values()))[:, : n * 30 * RATE]), y)]
+            y = self.labels(item, f["hypnogram"][:])[:, : len(x["chin"]) // (30 * RATE)]
+        signals = pack(np.stack(list(x.values()))[:, : y.shape[1] * 30 * RATE])
+        return [Recording(f"{part}_{name}", name, tuple(x), signals, y)]
 
 
 class SleepEdf(Source):
